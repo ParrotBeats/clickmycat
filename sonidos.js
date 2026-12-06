@@ -307,5 +307,29 @@
   setInterval(poll, 150);
   new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('lucky')) play('suerte-aparece'); }).observe(document.body, { childList: true }); // aparece el gato dorado
 
+  // ---------- Sin sonido en segundo plano: al cerrar / minimizar el navegador o apagar la pantalla, todo el audio se pausa.
+  // (Antes el sonido podía quedar activo y volver a sonar solo, por ejemplo al conectar unos audífonos o un parlante bluetooth)
+  const _init2 = Snd.init.bind(Snd);
+  Snd.init = function () { if (document.hidden) return; _init2(); };                         // en segundo plano nada reactiva el audio
+  function pausarAudio() {
+    try {
+      if (lay.catnip) layStop('catnip', 0.05);                                               // la canción del Catnip no se pausa a medias: al volver entra donde toca
+      const c = Snd.ctx; if (c && c.state === 'running') c.suspend();
+    } catch (e) {}
+  }
+  function reanudarAudio() {
+    try {
+      const c = Snd.ctx; if (!c || document.hidden) return;
+      const volver = () => { try { if (mus.k === 'catnip' && !lay.catnip && Date.now() < S.nip.until) layStart('catnip'); else sync(); } catch (e) {} };
+      if (c.state !== 'running') c.resume().then(volver, volver); else volver();
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { document.hidden ? pausarAudio() : reanudarAudio(); });
+  window.addEventListener('pagehide', pausarAudio);
+  window.addEventListener('pageshow', () => { if (!document.hidden) reanudarAudio(); });
+  try { if (Snd.ctx) Snd.ctx.onstatechange = () => { if (document.hidden && Snd.ctx.state === 'running') pausarAudio(); }; } catch (e) {}   // si el sistema reactiva el audio con el juego en segundo plano, se vuelve a pausar
+  const _init3 = Snd.init;
+  Snd.init = function () { _init3(); try { if (Snd.ctx && !Snd.ctx.onstatechange) Snd.ctx.onstatechange = () => { if (document.hidden && Snd.ctx.state === 'running') pausarAudio(); }; } catch (e) {} };
+
   try { Snd.init(); } catch (e) {}   // empieza a cargar los archivos desde el principio
 })();
