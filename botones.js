@@ -2,7 +2,7 @@
    PURR TYCOON - Botones simétricos: CATNIP (derecha) y RULETA (izquierda)
    - Catnip: ícono 🌿 + letrero "CATNIP x7" + precio abajo.
    - Ruleta: ruleta dibujada de verdad + letrero "RULETA" + abajo "¡GRATIS!" si tienes el
-     giro gratis, o el precio del siguiente giro con diamantes (💎 5, 8, 12). Ya no tiene
+     giro gratis, o 🎬 si puedes girar viendo un anuncio. Ya no tiene
      cuenta atrás: la única cuenta atrás del juego es la de REINICIO (arriba, junto a tus monedas).
    Este archivo se carga DESPUÉS de app.js. No toques nada aquí.
    ===================================================================== */
@@ -49,9 +49,9 @@
 
   // ---- Texto de abajo de la ruleta: "¡GRATIS!" si tienes el giro gratis; si no, el precio del siguiente giro con diamantes (o 🎬 si ya los usaste todos)
   function tick() {
-    const es = lang === 'es', free = S.daily.free < 1, el = $('wheelTime'), canD = S.daily.dSpins < DSPIN_CAP;
+    const es = lang === 'es', free = S.daily.free < 1, el = $('wheelTime'), adLeft = AD_CFG.spins - S.daily.adSpins;
     $('wheelLab').textContent = es ? 'Ruleta' : 'Wheel';
-    el.textContent = free ? (es ? '¡GRATIS!' : 'FREE!') : canD ? '💎 ' + dspinPrice(S.daily.dSpins) : '🎬';
+    el.textContent = free ? (es ? '¡GRATIS!' : 'FREE!') : adLeft > 0 ? '🎬' : (es ? 'MAÑANA' : 'TOMORROW');
     el.classList.toggle('free', free);
   }
   tick(); setInterval(tick, 250);
