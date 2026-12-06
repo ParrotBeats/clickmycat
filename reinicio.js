@@ -1,4 +1,3 @@
-/* =====================================================================
    PURR TYCOON - REINICIO DIARIO (la única cuenta atrás del juego) y texto de la ruleta
    - Arriba, entre tus monedas y tus diamantes, se ve una cuenta atrás pequeña (sin recuadro) hasta
      las 00:00 de TU hora local (la de tu zona horaria).
@@ -36,9 +35,9 @@
   // Truco: el juego calcula "falta = wheelAt + 24 h - ahora", así que se guarda wheelAt = medianoche - 24 h.
   wheelReset = function () {
     const d = S.daily, td = today();
-    const stale = S.wheelDay ? S.wheelDay !== td : !!(S.wheelAt && dayKey(S.wheelAt) !== td); // partidas guardadas con la regla vieja: si el giro fue de otro día, se reinicia
+    const stale = S.wheelDay ? dayNum(td) > dayNum(S.wheelDay) : !!(S.wheelAt && dayKey(S.wheelAt) !== td); // partidas guardadas con la regla vieja: si el giro fue de otro día, se reinicia
     if (stale) { d.free = 0; d.adSpins = 0; d.dSpins = 0; d.dbl = 0; }
-    S.wheelDay = td;
+    if (!S.wheelDay || dayNum(td) > dayNum(S.wheelDay)) S.wheelDay = td; // el día de la ruleta solo avanza, nunca retrocede
     S.wheelAt = d.free >= 1 ? midnightAfter(now()) - WHEEL_MS : 0;
   };
 
@@ -113,8 +112,9 @@
     }
     place();
     const td = today();
-    if (td !== lastDay) {                                                    // pasó la medianoche con el juego abierto
-      lastDay = td; try { dailyReset(); renderAll(); toast(t('rsNew')); confetti(); } catch (e) {}
+    if (td !== lastDay) {
+      const fwd = dayNum(td) > dayNum(lastDay); lastDay = td;                // solo avisa si el día AVANZÓ (pasó la medianoche con el juego abierto); si la hora del servidor hizo un salto hacia atrás, no hace nada
+      if (fwd) { try { dailyReset(); renderAll(); toast(t('rsNew')); confetti(); } catch (e) {} }
     }
   }
   tick(); setInterval(tick, 500);
