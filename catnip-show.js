@@ -41,10 +41,13 @@ body.nipout .x7{top:calc(50% - var(--cat)/2 - 4px);left:calc(50% + var(--cat)/2 
 body.nipout .combo{top:calc(50% - var(--cat)/2 - 34px)}
 /* Letrero "Catnip / Producción x7" (abajo, bajo el gato) */
 #nipClock{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:3;display:none;pointer-events:none;text-transform:uppercase;font-family:Impact,Haettenschweiler,"Arial Black","Arial Narrow Bold",sans-serif;line-height:1}
-body.nipout #nipClock{display:block;animation:niptin .5s cubic-bezier(.2,1.4,.4,1) both}
-#nipClock .tl{display:flex;flex-direction:column;align-items:center;gap:1px;background:#111;color:#ffe600;border:3px solid #ffe600;padding:3px 14px 4px;box-shadow:3px 3px 0 #ff2e93;letter-spacing:.06em;white-space:nowrap}
-#nipClock b{font-size:24px;font-weight:400;letter-spacing:.1em}
-#nipClock i{font-style:normal;font-size:14px;color:#fff}
+body.nipout #nipClock{display:block}
+#nipClock .rws{display:flex;flex-direction:column;align-items:center;gap:3px}
+#nipClock .tl{display:block;background:#111;color:#ffe600;border:2px solid #ffe600;padding:2px 10px 3px;box-shadow:2px 2px 0 #ff2e93;letter-spacing:.05em;white-space:nowrap;font-size:min(3.6vw,14px);line-height:1.05;opacity:0;animation:niptin .45s cubic-bezier(.2,1.4,.4,1) both}
+#nipClock .tl b{font-weight:400;color:#fff;letter-spacing:.04em}
+#nipClock .t2{animation-delay:.35s;color:#00ff9d;border-color:#00ff9d}
+#nipClock .t3{animation-delay:.7s;background:#ffe600;color:#111;border-color:#111;box-shadow:2px 2px 0 #ff2e93;font-size:min(4.2vw,16px)}
+#nipClock .t3 b{color:#111}
 /* Cuenta atrás de 60 s (arriba del texto del combo / "¡Gato feliz!") */
 #nipNum{position:absolute;left:50%;bottom:calc(50% + var(--cat)/2 + 40px);translate:-50% 0;z-index:3;display:none;pointer-events:none;font-family:Impact,Haettenschweiler,"Arial Black","Arial Narrow Bold",sans-serif;font-size:52px;line-height:1;color:#fff;-webkit-text-stroke:3px #111;paint-order:stroke fill;text-shadow:3px 3px 0 #ff2e93,6px 6px 0 #00e5ff;padding:0 .1em;font-variant-numeric:tabular-nums}
 body.nipout #nipNum.on{display:block;animation:nippop .45s cubic-bezier(.2,1.5,.4,1) both}
@@ -65,7 +68,7 @@ body.nipshow .nipgl{display:inline;transform-box:fill-box;transform-origin:50% 5
 #nipMic{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;display:none;overflow:visible}
 body.nipshow #nipMic{display:block;animation:nipmicin .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes nipmicin{from{opacity:0;transform:translateY(46px) scale(.92)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){body.nipshow .nipgl,body.nipshow #nipMic,body.nipout #nipClock,body.nipout #nipNum.on{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body.nipshow .nipgl,body.nipshow #nipMic,body.nipout #nipClock .tl,body.nipout #nipNum.on{animation:none!important;opacity:1}}
 `;
   document.head.appendChild(st);
 
@@ -110,11 +113,18 @@ body.nipshow #nipMic{display:block;animation:nipmicin .45s cubic-bezier(.2,1.4,.
   }
 
   // ---------- Letrero "Catnip / Producción x7" (abajo) y cuenta atrás de 60 s (arriba, aparece al empezar el x7)
-  const tm = document.createElement('div'); tm.id = 'nipClock'; tm.innerHTML = '<span class="tl"><b></b><i></i></span>'; stage.appendChild(tm);
+  const tm = document.createElement('div'); tm.id = 'nipClock'; tm.innerHTML = '<div class="rws"><span class="tl t1"><b></b></span><span class="tl t2"><b></b></span><span class="tl t3"><b></b></span></div>'; stage.appendChild(tm);
   const nm = document.createElement('div'); nm.id = 'nipNum'; nm.textContent = String(SEG_X7); stage.appendChild(nm);
-  const l1 = tm.querySelector('b'), l2 = tm.querySelector('i'); let tShown = -1, tLang = '', nOn = false;
+  const rws = tm.querySelectorAll('.tl'); let tShown = -1, pKey = '', nOn = false;
+  function prodTexts() {                                      // producción normal · producción que aporta el Catnip · producción total
+    const es = lang === 'es', a = base, c = base * (NIP_MULT - 1), tot = base * NIP_MULT;
+    const key = lang + '|' + fmt(a) + '|' + fmt(c) + '|' + fmt(tot); if (key === pKey) return; pKey = key;
+    rws[0].innerHTML = `${es ? 'Producción' : 'Production'}: <b>${fmt(a)}</b> ${es ? 'monedas/s' : 'coins/s'}`;
+    rws[1].innerHTML = `${es ? 'Producción Catnip' : 'Catnip production'}: <b>${fmt(c)}</b>/s`;
+    rws[2].innerHTML = `${es ? 'Producción total' : 'Total production'}: <b>${fmt(tot)}</b> ${es ? 'monedas/s' : 'coins/s'}`;
+  }
   function timer(p) {
-    if (tLang !== lang) { tLang = lang; l1.textContent = 'Catnip'; l2.textContent = (lang === 'es' ? 'Producción' : 'Production') + ' x7'; }
+    prodTexts();
     const on = p >= B0, left = Math.max(0, Math.min(SEG_X7, Math.ceil(B1 - p - 1e-6)));
     if (on !== nOn) { nOn = on; nm.classList.toggle('on', on); }
     const n = on ? left : SEG_X7;
@@ -158,7 +168,7 @@ body.nipshow #nipMic{display:block;animation:nipmicin .45s cubic-bezier(.2,1.4,.
   // ---------- Aviso final: mismo formato (fondo blanco) que el aviso de la patita de la suerte
   function endToast(x) {
     const es = lang === 'es';
-    try { toast(es ? `🌿 ¡Felicidades! Produjiste ${fmt(x)} monedas con el Catnip` : `🌿 Congratulations! You produced ${fmt(x)} coins with Catnip`); } catch (e) {}
+    try { toast(x < 1 ? (es ? '🌿 Catnip terminado. ¡Compra edificios para que el x7 rinda más!' : '🌿 Catnip is over. Buy buildings to make the x7 count more!') : es ? `🌿 ¡Felicidades! Produjiste ${fmt(x)} monedas con el Catnip` : `🌿 Congratulations! You produced ${fmt(x)} coins with Catnip`); } catch (e) {}
     try { confetti(); } catch (e) {}
   }
 
@@ -179,7 +189,11 @@ body.nipshow #nipMic{display:block;animation:nipmicin .45s cubic-bezier(.2,1.4,.
   }
   function leave(p) {                                        // empieza el compás 27: termina el x7
     sing = false; beatOn = false; cl.remove('nipshow'); stage.classList.remove('nipbeat'); goIn(); resetNum();
-    if (sess.startAll != null && p < BEND + 0.6) endToast(Math.max(0, S.all - sess.startAll));
+    if (p < BEND + 0.6) finalToast();
+  }
+  function finalToast() {                                    // el aviso sale UNA sola vez; cuenta lo producido mientras el x7 estuvo realmente activo
+    if (!sess || sess.toasted || sess.startAll == null) return; sess.toasted = true;
+    endToast(Math.max(0, (sess.lastAll != null ? sess.lastAll : S.all) - sess.startAll));
   }
   function stop() {
     if (sing) { sing = false; cl.remove('nipshow'); }
@@ -187,6 +201,12 @@ body.nipshow #nipMic{display:block;animation:nipmicin .45s cubic-bezier(.2,1.4,.
   }
   function frame() {
     raf = 0; if (!sess) return;
+    if (Date.now() < S.nip.until) {                                                   // el x7 está activo de verdad (no depende de la música)
+      if (sess.startAll == null && !sess.unknown) sess.startAll = S.all;
+      sess.lastAll = S.all; sess.seen = true; sess.endAt = 0;
+    } else if (sess.seen && !sess.toasted) {                                           // el x7 terminó y la música todavía no avisó: a los 2.5 s sale el aviso igual
+      if (!sess.endAt) sess.endAt = performance.now(); else if (performance.now() - sess.endAt > 2500) finalToast();
+    }
     const p = pos(); signTop(); timer(p);
     if (p >= B0 && p < B1) {
       if (!sing) enter();
