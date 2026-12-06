@@ -28,8 +28,16 @@
   window.addEventListener('load', function () { setTimeout(function () { if (!document.getElementById('catPick')) add('movil.js NO se aplicó: revisa que el archivo movil.js esté en la misma carpeta que index.html'); }, 1500); });
 })();
 </script>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="solidos.css">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="solidos.css?v=5">
+<style>
+/* Pie de página (enlaces legales). Va al final de la página, no toca el diseño del juego */
+.legal-foot{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 10px 10px;font:12px/1.2 system-ui,sans-serif}
+.legal-foot a{color:#cbbfff;text-decoration:none}
+.legal-foot a:hover{text-decoration:underline}
+/* Espacio reservado para anuncios de navegador (Monetag). Oculto hasta que se active */
+#ad-slot{display:none;justify-content:center;margin:6px auto}
+</style>
 </head>
 <body class="notranslate" translate="no">
 <div id="app">
@@ -136,6 +144,15 @@
     </div>
   </main>
 
+  <!-- Pie de página legal (requerido por las redes de anuncios) -->
+  <footer class="legal-foot">
+    <a href="privacidad.html">Privacidad</a>
+    <a href="privacidad.html#contacto">Contacto</a>
+  </footer>
+
+  <!-- Espacio para anuncios de navegador (Monetag). Se activa más adelante -->
+  <div id="ad-slot"></div>
+
   <div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
   <!-- Secret Word mini-game -->
   <div class="wlg" id="wlg" hidden>
@@ -186,20 +203,20 @@
   <div class="house" id="house" hidden><div class="hbox"><button id="houseX" aria-label="Close">✕</button><small id="houseTag"></small><div class="hlogo" id="houseLogo"></div><h3 id="houseTitle"></h3><p id="houseText"></p><button id="houseGo" class="go" disabled></button><a id="houseLink" target="_blank" rel="noopener" hidden></a></div></div>
   <div id="toast"></div>
 </div>
-<script src="app.js"></script>
-<script src="sonidos.js"></script>
-<script src="piramides.js"></script>
-<script src="botones.js"></script>
-<script src="catnip-cuenta.js"></script>
-<script src="numeros.js"></script>
-<script src="puntos-cajas.js"></script>
-<script src="damas.js"></script>
-<script src="sudoku.js"></script>
-<script src="minijuegos.js"></script>
-<script src="alinea4.js"></script>
-<script src="movil.js"></script>
-<script src="tutorial.js"></script>
-<script src="reinicio.js"></script>
-<script src="catnip-show.js"></script>
+<script src="app.js?v=5"></script>
+<script src="sonidos.js?v=5"></script>
+<script src="piramides.js?v=5"></script>
+<script src="botones.js?v=5"></script>
+<script src="catnip-cuenta.js?v=5"></script>
+<script src="numeros.js?v=5"></script>
+<script src="puntos-cajas.js?v=5"></script>
+<script src="damas.js?v=5"></script>
+<script src="sudoku.js?v=5"></script>
+<script src="minijuegos.js?v=5"></script>
+<script src="alinea4.js?v=5"></script>
+<script src="movil.js?v=5"></script>
+<script src="tutorial.js?v=5"></script>
+<script src="reinicio.js?v=5"></script>
+<script src="catnip-show.js?v=5"></script>
 </body>
 </html>
