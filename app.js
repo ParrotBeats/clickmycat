@@ -118,13 +118,21 @@ function fmt(n) {
 const fmtP = n => n >= 100 ? fmt(n) : String(+n.toPrecision(3)); // precise small numbers (0.101 instead of 0.1)
 let timeOffset = 0, clockReady = false; const now = () => Date.now() + timeOffset;      // server-synced clock (see boot): day resets can't be cheated by moving the phone clock
 const RELOJ_SERVIDOR = true; // true = ruleta, ayuda y días usan la hora del SERVIDOR (cambiar la hora del celular no sirve para hacer trampa). Para PROBAR cambiando la hora del celular, pon false.
+let clockSet = false, clockCand = null; // clockCand = una medida distinta que espera confirmación (un salto solo se acepta si DOS medidas seguidas coinciden)
 function syncClock() { // pide la hora al servidor; se repite cada 30 s y al volver a la app, así un cambio de hora del celular no desajusta los tiempos
   if (!RELOJ_SERVIDOR) { timeOffset = 0; return Promise.resolve(); }
-  return fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' }).then(r => {
-    const dt = r.headers.get('date'); if (!dt) return; const age = Number(r.headers.get('age')) || 0, o = new Date(dt).getTime() + age * 1000 - Date.now();
-    if (!clockReady || Math.abs(o - timeOffset) > 2500) timeOffset = o; // diferencias pequeñas se ignoran (la hora del servidor viene redondeada al segundo)
+  const t0 = Date.now(), url = location.href.split('#')[0].split('?')[0] + '?_t=' + t0; // el "?_t=" distinto cada vez obliga a pedir la hora de verdad (sin copia guardada de internet)
+  return fetch(url, { method: 'HEAD', cache: 'no-store' }).then(r => {
+    const t1 = Date.now(), dt = r.headers.get('date'); if (!dt) return;
+    const age = Number(r.headers.get('age')) || 0, o = new Date(dt).getTime() + 500 + age * 1000 - (t0 + t1) / 2; // +500 ms: la hora del servidor viene redondeada hacia abajo al segundo
+    if (!isFinite(o)) return;
+    if (!clockSet) { timeOffset = o; clockSet = true; clockCand = null; return; }
+    if (Math.abs(o - timeOffset) <= 2500) { clockCand = null; return; }    // diferencias pequeñas se ignoran
+    if (clockCand !== null && Math.abs(o - clockCand) <= 2500) { timeOffset = o; clockCand = null; return; } // dos medidas seguidas coinciden: el salto es real
+    clockCand = o;                                                          // una sola medida rara (otro servidor de la red, copia vieja...): se espera la siguiente
   }).catch(() => {});
 }
+const dayNum = k => { const p = String(k || '').split('-').map(Number); return p.length === 3 && p.every(isFinite) ? Date.UTC(p[0], p[1] - 1, p[2]) : 0; }; // '2026-12-5' -> número comparable (para que un día nunca retroceda)
 const dayKey = ms => { const d = new Date(ms); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 const tg = window.Telegram && window.Telegram.WebApp;
 const haptic = (() => { let l = 0; return () => { const n = Date.now(); if (n - l > 60) { l = n; try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {} } }; })();
@@ -290,7 +298,7 @@ function ascend() {
 function buyUpgrade(j) { const c = uCost(j); if (S.coins < c) return; S.coins -= c; S.upg[j]++; Snd.cash(); haptic(); recalc(); renderUpg(); renderShop(); save(); }
 function buyCat() {
   const n = nextIdx(); if (n < 0 || S.coins < CATS[n].price) return;
-  S.coins -= CATS[n].price; S.cats[n] = true; S.cur = n; prevIdx = -1; Snd.cash(); Snd.fanfare(); confetti(); toast(t('newCat', { n: CATS[n].name })); recalc(); renderAll(); save(true);
+  unseen.shop.clear(); unseen.upg.clear(); notifCat = -1; /* gato nuevo: se limpian las burbujas del gato anterior y la tienda del nuevo SÍ avisa lo que ya puedes comprar */ S.coins -= CATS[n].price; S.cats[n] = true; S.cur = n; prevIdx = -1; Snd.cash(); Snd.fanfare(); confetti(); toast(t('newCat', { n: CATS[n].name })); recalc(); renderAll(); save(true);
 }
 // --- CATNIP (diamonds come from future mini-games). Price: 10, 20, 40, 80... resets every day.
 const today = () => dayKey(now()); // local day (server-synced): Catnip price, wheel and streak reset at local midnight
@@ -303,6 +311,7 @@ function wheelReset() {
   if (S.wheelAt && n >= S.wheelAt + WHEEL_MS) { S.wheelAt = 0; d.free = 0; d.adSpins = 0; d.dSpins = 0; d.dbl = 0; }
 }
 function dailyReset() {
+  if (S.daily.day && dayNum(today()) < dayNum(S.daily.day)) return; // el reloj nunca hace volver al día anterior (un salto raro de hora no reinicia todo dos veces)
   if (S.nip.day !== today()) { S.nip.day = today(); S.nip.bought = 0; }
   if (S.daily.day !== today()) { const o = S.daily; S.daily = Object.assign(DAILY0(), { day: today(), free: o.free || 0, adSpins: o.adSpins || 0, dSpins: o.dSpins || 0, dbl: o.dbl || 0 }); } // la ruleta NO se reinicia a medianoche
   wheelReset();
@@ -626,7 +635,13 @@ const DSPIN_PRICES = [5, 8, 12], DSPIN_CAP = 3, dspinPrice = n => DSPIN_PRICES[M
 const fakeAd = () => new Promise(res => { const o = document.createElement('div'); let n = 3; o.className = 'adsim'; o.innerHTML = '<div>🎬 TEST AD<br><b>3</b></div>'; document.body.appendChild(o);
   const iv = setInterval(() => { n--; o.querySelector('b').textContent = n; if (n <= 0) { clearInterval(iv); o.remove(); res(true); } }, 1000); });
 const KIND = { spin: ['adSpins', 'spins'], dbl: ['dbl', 'dbl'], off: ['offDbl', 'offDbl'], help: ['help', 'help'], last: ['last', 'last'], more: ['more', 'more'], wdbl: ['wdbl', 'wdbl'], ttmore: ['ttmore', 'ttmore'], ttdbl: ['ttdbl', 'ttdbl'], rematch: ['rematch', 'rematch'], c4more: ['c4more', 'c4more'], c4dbl: ['c4dbl', 'c4dbl'], c4re: ['c4re', 'c4re'], wsmore: ['wsmore', 'wsmore'], wsdbl: ['wsdbl', 'wsdbl'] }; // [daily counter, cap name]
-const helpCool = g => Math.min(AD_CFG.gapHelp, Math.max(0, ((S.helpAt && S.helpAt[g]) || 0) + AD_CFG.gapHelp - now())); // ms left until the next hint ad is allowed IN THAT GAME (g = 'wl' Worldly, 'ws' Word Search, 'sd' Sudoku): each game has its own countdown
+const helpMono = {}; // cuándo se usó cada ayuda según el cronómetro del propio aparato (no se desajusta si la hora del servidor cambia)
+const helpCool = g => { // ms que faltan para la próxima ayuda EN ESE juego (g = 'wl' Palabra secreta, 'ws' Sopa de letras, 'sd' Sudoku): cada juego tiene su propia cuenta atrás
+  const gap = AD_CFG.gapHelp, h = (S.helpAt && S.helpAt[g]) || 0;
+  if (helpMono[g] === undefined && h > now() + 2000) { S.helpAt[g] = now(); helpMono[g] = performance.now(); } // fecha guardada en el futuro (reloj mal puesto): la cuenta empieza ahora, nunca queda congelada
+  const left = helpMono[g] !== undefined ? gap - (performance.now() - helpMono[g]) : h + gap - now();
+  return Math.max(0, Math.min(gap, left));
+};
 const HOUSE_CFG = { cap: 8, seconds: 8, ads: [ // your own promo, shown ONLY when a network ad can't be shown right now (too soon / no ad). Reward = for WATCHING, never for clicking or following.
   { title: { en: 'Thanks for playing!', es: '¡Gracias por jugar!' }, text: { en: 'New games every week. Follow us so you never miss one!', es: 'Juegos nuevos cada semana. ¡Síguenos para no perderte ninguno!' }, url: '', label: { en: 'Visit us (optional)', es: 'Visítanos (opcional)' } } // put your TikTok / channel link in url
 ] };
@@ -645,7 +660,7 @@ const AdGate = {
   gapFor(k) { const n = S.daily.ads, f = AD_CFG.tiers.find(x => n < x[0])[1]; return (k === 'spin' ? AD_CFG.gapMs : AD_CFG.gapDbl) * f; }, // pause between network ads grows with the ads watched today
   tooSoon(k) { return Date.now() - this.last < this.gapFor(k); },
   capped(k) { return S.daily.ads >= AD_CFG.total || S.daily[KIND[k][0]] >= AD_CFG[KIND[k][1]]; },
-  done(k, net, g) { if (net) { this.last = Date.now(); S.daily.ads++; } S.daily[KIND[k][0]]++; if (k === 'help' && g) S.helpAt[g] = now(); save(true); },
+  done(k, net, g) { if (net) { this.last = Date.now(); S.daily.ads++; } S.daily[KIND[k][0]]++; if (k === 'help' && g) { S.helpAt[g] = now(); helpMono[g] = performance.now(); } save(true); },
   async house(k, why, g) { const d = S.daily; if (d.house >= HOUSE_CFG.cap) { toast(t(why)); return false; } this.busy = true; const ok = await showHouse(); this.busy = false; if (!ok) return false; d.house++; this.done(k, false, g); return true; },
   async show(k, g) {
     if (this.busy) { toast(t('adWait')); return false; }
