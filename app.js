@@ -304,11 +304,12 @@ function buyCat() {
 const today = () => dayKey(now()); // local day (server-synced): Catnip price, wheel and streak reset at local midnight
 const WHEEL_MS = 24 * 3600 * 1000; // la ruleta se renueva 24 horas después de usar el giro gratis (no a medianoche)
 const wheelLeft = () => S.wheelAt ? Math.max(0, Math.min(WHEEL_MS, S.wheelAt + WHEEL_MS - now())) : 0; // ms que faltan para la próxima ruleta
-function wheelReset() {
-  const d = S.daily, n = now();
-  if (!S.wheelAt && d.free >= 1) S.wheelAt = n;                 // partidas guardadas antes de este cambio
-  if (clockReady && S.wheelAt > n) S.wheelAt = n;               // hora futura guardada por un reloj mal puesto: nunca se espera más de 24 h
-  if (S.wheelAt && n >= S.wheelAt + WHEEL_MS) { S.wheelAt = 0; d.free = 0; d.adSpins = 0; d.dSpins = 0; d.dbl = 0; }
+function wheelReset() { // la ruleta se reinicia a las 00:00 (hora local), como todo lo demás
+  const d = S.daily, td = today();
+  const stale = S.wheelDay ? dayNum(td) > dayNum(S.wheelDay) : !!(S.wheelAt && dayKey(S.wheelAt) !== td);
+  if (stale) { d.free = 0; d.adSpins = 0; d.dSpins = 0; d.dbl = 0; }
+  if (!S.wheelDay || dayNum(td) > dayNum(S.wheelDay)) S.wheelDay = td;
+  const n = new Date(now()); S.wheelAt = d.free >= 1 ? new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1).getTime() - WHEEL_MS : 0;
 }
 function dailyReset() {
   if (S.daily.day && dayNum(today()) < dayNum(S.daily.day)) return; // el reloj nunca hace volver al día anterior (un salto raro de hora no reinicia todo dos veces)
@@ -695,10 +696,9 @@ function wheelHTML() {
 function renderWheel() {
   wMode = 'wheel'; const d = S.daily, free = d.free < 1, p = S.pendPrize, left = AD_CFG.spins - d.adSpins; let b = wheelHTML();
   if (p) b += `<div class="prize">${p.k === 'coins' ? '+' + PC + ' ' + fmt(p.v) : p.k === 'dia' ? '+💎 ' + p.v : '🌿 FREE Catnip'}</div><div class="btns"><button id="wClaim" class="go">${t('claim')}</button>${d.dbl < AD_CFG.dbl ? `<button id="wX2" class="ad">🎬 ${t('claimX2')}</button>` : ''}</div>`;
-  else { const dp = dspinPrice(d.dSpins), canD = d.dSpins < DSPIN_CAP;
+  else {
     b += `<div class="btns col"><button id="wSpin" class="${free ? 'go' : ''}" ${free ? '' : 'disabled'}>🎁 ${free ? t('spinFree') : t('freeUsed')}</button>
-<button id="wSpinA" class="ad" ${left > 0 ? '' : 'disabled'}>🎬 ${t('spinAd', { n: left })}</button>
-<button id="wSpinD" class="${canD && S.diamonds < dp ? 'poor' : ''}" ${canD ? '' : 'disabled'}>💎 ${canD ? dp + ' · ' + t('spinDia') : t('comeBack')}</button></div><small id="wNext"></small>`; }
+<button id="wSpinA" class="ad" ${left > 0 ? '' : 'disabled'}>🎬 ${t('spinAd', { n: left })}</button></div>`; }
   $('mbox').innerHTML = `<h3>🎡 ${t('wheel')}</h3>${b}<small class="adnote">${t('adNote')}</small><button class="mclose" id="wClose">✕</button>`;
 }
 function openWheel() { Snd.init(); renderWheel(); openModal(); }
@@ -706,7 +706,7 @@ async function spinWheel(kind) { // kind: 'free' | 'ad' | 'dia'
   if (spinning || S.pendPrize) return; const d = S.daily;
   if (kind === 'free') { if (d.free >= 1) return; d.free++; S.wheelAt = now(); }
   else if (kind === 'ad') { if (!(await AdGate.show('spin'))) return; }
-  else { const dp = dspinPrice(d.dSpins); if (d.dSpins >= DSPIN_CAP) return; if (S.diamonds < dp) return toast(t('needDiaSpin', { n: dp })); S.diamonds -= dp; d.dSpins++; }
+  else return; // (los giros con diamantes ya no existen: solo giro gratis y giros con anuncio)
   spinning = true;
   const tot = WPRIZES.reduce((a, q) => a + q.w, 0); let r = Math.random() * tot, pr = WPRIZES[0]; for (const q of WPRIZES) { if ((r -= q.w) < 0) { pr = q; break; } }
   S.pendPrize = { k: pr.k, v: pr.k === 'coins' ? (wAmt[pr.id] || prizeCoins(pr.m)) : pr.v }; save(true); // stored right away: closing the app mid-spin never loses the prize
@@ -744,7 +744,7 @@ function claimWelcome(x) {
 }
 $('mbox').addEventListener('click', async e => {
   const b = e.target.closest('button, .chest'); if (!b) return;
-  if (b.id === 'wSpin') spinWheel('free'); else if (b.id === 'wSpinA') spinWheel('ad'); else if (b.id === 'wSpinD') spinWheel('dia'); else if (b.id === 'wClaim') { claimPrize(1); renderWheel(); } else if (b.id === 'wClose') closeWheel();
+  if (b.id === 'wSpin') spinWheel('free'); else if (b.id === 'wSpinA') spinWheel('ad'); else if (b.id === 'wClaim') { claimPrize(1); renderWheel(); } else if (b.id === 'wClose') closeWheel();
   else if (b.id === 'wX2') { const p = S.pendPrize; if (p && await AdGate.show('dbl')) { claimPrize(2); renderWheel(); toast(t('doubled', { v: p.k === 'coins' ? '+' + fmt(p.v * 2) + ' 🐾' : p.k === 'dia' ? '+' + p.v * 2 + ' 💎' : '🌿 x2' })); } }
   else if (b.id === 'chest') { wOpened = true; Snd.init(); Snd.fanfare(); renderWelcome(0); }
   else if (b.id === 'stClose') closeModal(); else if (b.id === 'wcClaim') claimWelcome(1); else if (b.id === 'wcAd') { const g = S.pend; if (await AdGate.show('off')) { claimWelcome(2); toast(t('doubledOff', { v: fmt(g * 2) })); } }
@@ -1137,7 +1137,7 @@ function renderStreak() {
   const tiles = SREW.map((r, i) => { const n = i + 1, st = n < cur || (n === cur && sr.claimed) ? 'done' : (n === cur + 1 || (cur === 7 && n === 1)) ? 'next' : '';
     const ic = r.k === 'coins' ? PC : r.k === 'dia' ? '💎' : '🌿', tx = r.k === 'coins' ? fmt(prizeCoins(r.m)) : r.k === 'dia' ? '+' + r.v : 'Catnip';
     return `<div class="dt ${st}${n === 7 ? ' d7' : ''}"><small>${t('dayN', { n })}</small><div class="ic">${ic}</div><b>${tx}</b>${r.k === 'coins' ? `<small>≈ ${r.m} min</small>` : ''}${st === 'done' ? '<span class="ck">✓</span>' : ''}</div>`; }).join('');
-  $('mbox').innerHTML = `<h3>🎁 ${t('dailyTitle')}</h3><p>${t('dailyDesc')}</p><div class="dgrid">${tiles}</div><p class="dnext">${t('nextReward')} <b id="stNext"></b></p><button class="mclose" id="stClose">✕</button>`;
+  $('mbox').innerHTML = `<h3>🎁 ${t('dailyTitle')}</h3><p>${t('dailyDesc')}</p><div class="dgrid">${tiles}</div><button class="mclose" id="stClose">✕</button>`;
 }
 const openStreak = () => { renderStreak(); openModal(); };
 $('dailyOpen').addEventListener('click', openStreak);
