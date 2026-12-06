@@ -1,3 +1,4 @@
+/* =====================================================================
    PURR TYCOON - REINICIO DIARIO (la única cuenta atrás del juego) y texto de la ruleta
    - Arriba, entre tus monedas y tus diamantes, se ve una cuenta atrás pequeña (sin recuadro) hasta
      las 00:00 de TU hora local (la de tu zona horaria).
@@ -20,14 +21,15 @@
   // ---------- Textos
   Object.assign(I18N.en, {
     rsLab: 'Reset', rsTitle: 'Daily reset', rsOk: 'Got it', rsNew: '🌅 New day! Wheel, games and Catnip price are back.',
-    rsInfo: `A new game day starts at 00:00 your local time. This countdown shows how long is left.|🎡 Wheel: your free spin is back and the extra spins (ads and diamonds) start over.|🌿 Catnip: the price goes back to 💎 {c} (it doubles every time you buy one during the day).|🎮 Mini-games: you get your 3 free games back in Secret Word, Tic-Tac-Toe, Line Up 4, Word Search, Dots & Boxes, Checkers and Sudoku, and the extra games from ads start over.|🎁 Daily rewards: the day of your streak changes. If you skip a whole day, the streak goes back to day 1.|📺 Ads: the pauses between ads are short again.|What does NOT reset: your coins, diamonds, cats, buildings, upgrades and Heaven.`
+    rsInfo: `A new game day starts at 00:00 your local time. This countdown shows how long is left.|🎡 Wheel: your free spin is back and the extra spins (from ads) start over.|🌿 Catnip: the price goes back to 💎 {c} (it doubles every time you buy one during the day).|🎮 Mini-games: you get your 3 free games back in Secret Word, Tic-Tac-Toe, Line Up 4, Word Search, Dots & Boxes, Checkers and Sudoku, and the extra games from ads start over.|🎁 Daily rewards: the day of your streak changes. If you skip a whole day, the streak goes back to day 1.|📺 Ads: the pauses between ads are short again.|What does NOT reset: your coins, diamonds, cats, buildings, upgrades and Heaven.`
   });
   Object.assign(I18N.es, {
     rsLab: 'Reinicio', rsTitle: 'Reinicio diario', rsOk: 'Entendido', rsNew: '🌅 ¡Nuevo día! Ruleta, partidas y precio del Catnip reiniciados.',
-    rsInfo: `A las 00:00 de tu hora local empieza un nuevo día en el juego. Esta cuenta atrás muestra cuánto falta.|🎡 Ruleta: vuelve tu giro gratis y los giros extra (con anuncio y con diamantes) empiezan de cero.|🌿 Catnip: el precio vuelve a 💎 {c} (se duplica cada vez que compras uno en el día).|🎮 Minijuegos: vuelven tus 3 partidas gratis en Palabra secreta, Triki, Alinea 4, Sopa de letras, Puntos y cajas, Damas y Sudoku, y las partidas extra ganadas con anuncios empiezan de cero.|🎁 Premios diarios: cambia el día de tu racha. Si pasas un día entero sin entrar, la racha vuelve al día 1.|📺 Anuncios: las pausas entre anuncios vuelven a ser cortas.|Lo que NO se reinicia: tus monedas, diamantes, gatos, edificios, mejoras y el Cielo.`
+    rsInfo: `A las 00:00 de tu hora local empieza un nuevo día en el juego. Esta cuenta atrás muestra cuánto falta.|🎡 Ruleta: vuelve tu giro gratis y los giros extra (con anuncio) empiezan de cero.|🌿 Catnip: el precio vuelve a 💎 {c} (se duplica cada vez que compras uno en el día).|🎮 Minijuegos: vuelven tus 3 partidas gratis en Palabra secreta, Triki, Alinea 4, Sopa de letras, Puntos y cajas, Damas y Sudoku, y las partidas extra ganadas con anuncios empiezan de cero.|🎁 Premios diarios: cambia el día de tu racha. Si pasas un día entero sin entrar, la racha vuelve al día 1.|📺 Anuncios: las pausas entre anuncios vuelven a ser cortas.|Lo que NO se reinicia: tus monedas, diamantes, gatos, edificios, mejoras y el Cielo.`
   });
 
   // ---------- Medianoche local
+  const dayNum = k => { const p = String(k || '').split('-').map(Number); return p.length === 3 && p.every(isFinite) ? Date.UTC(p[0], p[1] - 1, p[2]) : 0; }; // '2026-12-5' -> número comparable
   const midnightAfter = ms => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(); }; // las 00:00 del día siguiente, en la zona horaria del jugador
   const secsLeft = () => { const n = now(); return Math.max(0, Math.floor((midnightAfter(n) - n) / 1000)); };
 
