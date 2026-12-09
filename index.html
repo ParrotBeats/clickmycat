@@ -35,6 +35,8 @@
 .legal-foot{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 10px 10px;font:12px/1.2 system-ui,sans-serif}
 .legal-foot a{color:#cbbfff;text-decoration:none}
 .legal-foot a:hover{text-decoration:underline}
+.legal-foot button{background:#ffffff1f;color:#cbbfff;border:1px solid #ffffff33;border-radius:99px;padding:3px 10px;font:inherit;cursor:pointer}
+.legal-foot button[hidden]{display:none}
 /* Espacio reservado para anuncios de navegador (Monetag). Oculto hasta que se active */
 #ad-slot{display:none;justify-content:center;margin:6px auto}
 </style>
@@ -144,10 +146,11 @@
     </div>
   </main>
 
-  <!-- Pie de página legal (requerido por las redes de anuncios) -->
+  <!-- Pie de página legal (requerido por las redes de anuncios). Los vínculos cambian solos a privacidad.html (español) o privacy.html (inglés) según el idioma del juego -->
   <footer class="legal-foot">
-    <a href="privacidad.html">Privacidad</a>
-    <a href="privacidad.html#contacto">Contacto</a>
+    <a id="lnkPriv" href="privacy.html" data-i18n="legalPriv">Privacy</a>
+    <a id="lnkCont" href="privacy.html#contact" data-i18n="legalContact">Contact</a>
+    <button id="fsBtn" type="button" data-i18n="fsEnter" hidden>⛶ Full screen</button>
   </footer>
 
   <!-- Espacio para anuncios de navegador (Monetag). Se activa más adelante -->
@@ -203,7 +206,7 @@
   <div class="house" id="house" hidden><div class="hbox"><button id="houseX" aria-label="Close">✕</button><small id="houseTag"></small><div class="hlogo" id="houseLogo"></div><h3 id="houseTitle"></h3><p id="houseText"></p><button id="houseGo" class="go" disabled></button><a id="houseLink" target="_blank" rel="noopener" hidden></a></div></div>
   <div id="toast"></div>
 </div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script src="sonidos.js?v=5"></script>
 <script src="piramides.js?v=5"></script>
 <script src="botones.js?v=5"></script>
@@ -218,5 +221,6 @@
 <script src="tutorial.js?v=5"></script>
 <script src="reinicio.js?v=5"></script>
 <script src="catnip-show.js?v=5"></script>
+<script src="pantalla.js?v=6"></script>
 </body>
 </html>
