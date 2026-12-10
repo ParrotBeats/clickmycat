@@ -35,8 +35,6 @@
 .legal-foot{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 10px 10px;font:12px/1.2 system-ui,sans-serif}
 .legal-foot a{color:#cbbfff;text-decoration:none}
 .legal-foot a:hover{text-decoration:underline}
-.legal-foot button{background:#ffffff1f;color:#cbbfff;border:1px solid #ffffff33;border-radius:99px;padding:3px 10px;font:inherit;cursor:pointer}
-.legal-foot button[hidden]{display:none}
 /* Espacio reservado para anuncios de navegador (Monetag). Oculto hasta que se active */
 #ad-slot{display:none;justify-content:center;margin:6px auto}
 </style>
@@ -128,6 +126,8 @@
         <label class="row-l"><span data-i18n="music">Music</span><input type="checkbox" id="musChk"></label>
         <label class="row-l"><span data-i18n="volume">Volume</span><input type="range" id="volRng" min="0" max="100" step="5"></label>
         <label class="row-l"><span data-i18n="sound">Sound</span><input type="checkbox" id="sndChk"></label>
+        <label class="row-l"><span data-i18n="keepAwake">Keep screen on</span><input type="checkbox" id="awakeChk"></label>
+        <small id="awakeStat" style="color:#cbbfff;font-size:12px;margin-top:-4px"></small>
       </div>
       <div class="card col">
         <b data-i18n="backup">Backup</b>
@@ -150,7 +150,6 @@
   <footer class="legal-foot">
     <a id="lnkPriv" href="privacy.html" data-i18n="legalPriv">Privacy</a>
     <a id="lnkCont" href="privacy.html#contact" data-i18n="legalContact">Contact</a>
-    <button id="fsBtn" type="button" data-i18n="fsEnter" hidden>⛶ Full screen</button>
   </footer>
 
   <!-- Espacio para anuncios de navegador (Monetag). Se activa más adelante -->
@@ -221,6 +220,7 @@
 <script src="tutorial.js?v=5"></script>
 <script src="reinicio.js?v=5"></script>
 <script src="catnip-show.js?v=5"></script>
-<script src="pantalla.js?v=6"></script>
+<script src="barra.js?v=1"></script>
+<script src="pantalla.js?v=7"></script>
 </body>
 </html>
