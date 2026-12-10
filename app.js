@@ -70,7 +70,7 @@ const LANG_NAMES = { en: 'English', es: 'Español' };
 const I18N = {
   en: { coin: 'Coin', coins: 'Coins', perSec: '/s', lvl: 'Lv', nextWave: 'Next coin shower: {v}', shop: 'Shop', upgrades: 'Upgrades', play: 'Minigames', settings: 'Settings',
     food: 'Food', treat: 'Treat', toy: 'Toy', litter: 'Litter', accessory: 'Accessory', owned: 'Owned', each: 'each', buy: 'Buy',
-    nextCat: 'Next cat', allCats: 'All cats unlocked! 😻', needPrev: 'Unlock the previous cat first!', newCat: 'New cat unlocked: {n}!',
+    nextCat: 'Next cat', allCats: 'All cats unlocked! 😻', needPrev: 'Unlock the previous cat first!', nipLock: 'Catnip is on! You can switch cats when it ends.', newCat: 'New cat unlocked: {n}!',
     waveStart: 'Coin shower! Catch them all!', waveAll: 'Perfect! +{v} Coins', waveSome: 'Caught {c}/{n}: +{v} Coins', waveNone: 'Missed them all...',
     upgDesc: '+1% {b} production (all cats)', upgLvl: 'Level', catnip: 'Catnip', catnipDesc: 'x7 production and taps for 60s', active: 'Active',
     soon: 'Mini-games coming soon!', soonDesc: 'Win 💎 to buy Catnip.', language: 'Language', sound: 'Sound', backup: 'Backup',
@@ -83,7 +83,7 @@ const I18N = {
     crit: 'CRIT!', combo: 'combo', happyCat: 'Happy cat!', producing: 'Total production', wheel: 'Daily Wheel', wheelDesc: 'Spin for coins, 💎 or a free Catnip!', spinFree: 'SPIN (free)', spinAd: 'Watch ad to spin ({n} left)', claim: 'Claim', claimX2: 'Claim x2 (watch ad)', adNote: 'Ads are optional. Rewards are only given after the ad finishes.', adWait: 'Ad not ready yet, try again in a few seconds', adLimit: 'Daily ad limit reached. Come back tomorrow!', adFail: 'No ad available right now', nextFree: 'Next free spin in', welcomeBack: 'Welcome back!', tapOpen: 'Tap the gift to open it!', awayFor: 'You were away for {v}', streakDay: 'Day {n} reward', music: 'Music', spin: 'Spin', comeBack: 'Come back later', spinDia: 'Spin', doubled: '🎉 Prize doubled! {v}', doubledOff: '🎉 Doubled! +{v} coins', milestone: '🎉 {b} milestone! Production x2', nextX2: 'Next ×2 at {n}', freeUsed: 'Free spin used', dailyTitle: 'Daily rewards', dailyDesc: 'Open the game every day for better prizes. Miss a day and the streak restarts at Day 1.', view: 'View', dayN: 'Day {n}', dailyDay: 'Day {n} of 7', nextReward: 'Next reward in', wsTitle: 'Word Search', wsDesc: 'Find the hidden words. Win 💎5!', wsLv0: 'Easy', wsLv1: 'Medium', wsLv2: 'Hard', wsLv3: 'Expert', wsWords: 'words', wsPick: 'Choose your board', wsSolved: 'Solved in {s}!', wsGaveUp: 'You gave up. These were the missing words.', wsHintOk: 'Look at the glowing letter: a word starts there!', houseTag: 'A word from us', houseWait: 'Reward in {s}s', houseDone: 'Claim reward ✓', wlDesc: 'Guess the 6-letter word in 6 tries. Win 💎5-10: fewer tries, more diamonds!', wlPlay: 'Play', wlResume: 'Resume', wlLeft: 'Games: {n}/{m}', wlMore: '+3 games (watch ad)', wlHint: 'Hint', wlGive: 'Give up', wlGiveAsk: 'Give up this game? It still counts as played today.', wlWin: 'You got it!', wlLose: 'The word was {w}', wlLast: 'Last chance (watch ad)', wlLastAsk: 'Out of tries! Want one last chance?', wlNoThanks: 'No thanks, show the word', wlAgain: 'Play again', wlExit: 'Close', wlShort: 'Not enough letters', wlNotWord: 'Not in the word list', wlNoHints: 'No more letters left to reveal', wlHintOk: 'Hint: letter {p} is {c}', wlHelpTitle: 'Hint', wlHelpAsk: 'Tap the button to get a hint', wlHelpHave: 'Letters you already revealed', wlHelpGo: 'Show hint', wlGot: '+{v} 💎', wlDoubled: '🎉 Doubled! +{v} 💎', wlMoreOk: '+{n} games unlocked!', wlNoGames: 'No games left today', ttTitle: 'Tic-Tac-Toe', ttDesc: 'Beat the mouse bot! Win 💎3 (draw 💎1)', ttYour: 'Your turn', ttThinking: 'The mouse is thinking', ttWin: 'You win!', ttLose: 'The mouse won', ttDraw: "It's a draw", ttRematch: 'Free rematch (watch ad)', wlWinN: 'You got it in {n}!', c4Title: 'Connect Four', c4Desc: 'Connect four before the mouse does! Win 💎6 (draw 💎2)', volume: 'Volume', needDiaSpin: 'You need {n} 💎 to spin. Earn more in the Diamonds tab!', luckyPaw: '😸 Lucky paw! +{v} coins', diamonds: 'Diamonds', lockedCat: 'This cat is locked!', lockedShop: 'Unlock {n} to open its shop', needCoins: 'Not enough coins yet!', allTime: 'Total coins earned: {v}', legalPriv: 'Privacy', legalContact: 'Contact', gamesHero: 'Win 💎 Diamonds here!', gamesSub: 'Play mini-games to earn diamonds, then spend them on Catnip for x7 production.' },
   es: { coin: 'Moneda', coins: 'Monedas', perSec: '/s', lvl: 'Nv', nextWave: 'Próxima lluvia de monedas: {v}', shop: 'Tienda', upgrades: 'Mejoras', play: 'Minijuegos', settings: 'Ajustes',
     food: 'Comida', treat: 'Premio', toy: 'Juguete', litter: 'Arenero', accessory: 'Accesorio', owned: 'Tienes', each: 'c/u', buy: 'Comprar',
-    nextCat: 'Siguiente gato', allCats: '¡Todos los gatos desbloqueados! 😻', needPrev: '¡Desbloquea primero el gato anterior!', newCat: '¡Nuevo gato: {n}!',
+    nextCat: 'Siguiente gato', allCats: '¡Todos los gatos desbloqueados! 😻', needPrev: '¡Desbloquea primero el gato anterior!', nipLock: '¡Catnip activo! Podrás cambiar de gato cuando termine.', newCat: '¡Nuevo gato: {n}!',
     waveStart: '¡Lluvia de monedas! ¡Atrápalas todas!', waveAll: '¡Perfecto! +{v} Monedas', waveSome: 'Atrapaste {c}/{n}: +{v} Monedas', waveNone: 'Se te escaparon todas...',
     upgDesc: '+1% producción de {b} (todos los gatos)', upgLvl: 'Nivel', catnip: 'Catnip', catnipDesc: 'x7 producción y toques por 60s', active: 'Activo',
     soon: '¡Minijuegos muy pronto!', soonDesc: 'Gana 💎 para comprar Catnip.', language: 'Idioma', sound: 'Sonido', backup: 'Copia de seguridad',
@@ -436,12 +436,14 @@ function renderShop() {
   if (isPv()) { $('tab-shop').innerHTML = lockedCard(); return; }
   const modes = [1, 10, 100, 'max'];
   $('tab-shop').innerHTML = `<div class="modes">${modes.map(m => `<button data-m="${m}" class="${m === buyMode ? 'on' : ''}">${m === 'max' ? 'Max' : 'x' + m}</button>`).join('')}</div>` +
-    BUILDINGS.map((b, j) => `<div class="row"><span class="ico">${b.e}</span><div class="info"><b>${t(b.k)}</b><small>+${PC}${fmtP(prod(S.cur, j))}/s${S.upg[j] ? ` <span class="up">⬆+${S.upg[j]}%</span>` : ''} · ${t('owned')} ${S.own[S.cur][j]}${S.own[S.cur][j] >= MS[0] ? ` <span class="up">×${msMult(S.own[S.cur][j])}</span>` : ''}${nextMs(S.own[S.cur][j]) ? ` · <span class="ms">${t('nextX2', { n: nextMs(S.own[S.cur][j]) })}</span>` : ''}</small></div><button class="buy" data-b="${j}">${btnHTML(bulk(S.cur, j, buyMode))}</button></div>`).join('');
+    BUILDINGS.map((b, j) => { const n = S.own[S.cur][j], nm = nextMs(n); return `<div class="row shoprow"><div class="ico2"><span class="ico">${b.e}</span><i class="cnt">${n}</i></div><div class="info"><b>${t(b.k)}</b><small class="l2">+${PC}${fmtP(prod(S.cur, j))}/s${S.upg[j] ? ` <span class="up">⬆+${S.upg[j]}%</span>` : ''}${n >= MS[0] ? ` <span class="up">×${msMult(n)}</span>` : ''}</small>${nm ? `<small class="l3 ms">${t('nextX2', { n: nm })}</small>` : ''}</div><button class="buy" data-b="${j}">${btnHTML(bulk(S.cur, j, buyMode))}</button></div>`; }).join('');
 }
 function renderUpg() {
   const ck = (k, ico, nm, ds, cost, lvl) => `<div class="row"><span class="ico">${ico}</span><div class="info"><b>${t(nm)}</b><small>${t(ds)} · ${t('upgLvl')} ${lvl}</small></div><button class="buy" data-k="${k}">${PC} ${cost === Infinity ? 'MAX' : fmt(cost)}</button></div>`;
-  $('tab-upg').innerHTML = ck('paw', FUR_PAW, 'pawName', 'pawDesc', pawCost(), S.paw) + ck('gold', GOLD_PAW, 'goldName', 'goldDesc', goldCost(), S.gold) +
-    BUILDINGS.map((b, j) => `<div class="row"><span class="ico">${b.e}</span><div class="info"><b>${t('upgDesc', { b: t(b.k) })}</b><small>${t('upgLvl')} ${S.upg[j]} · +${PC}${fmtP(0.01 * prodJ(j))}/s</small></div><button class="buy" data-u="${j}">${PC} ${fmt(uCost(j))}</button></div>`).join('');
+  const rowPaw = ck('paw', FUR_PAW, 'pawName', 'pawDesc', pawCost(), S.paw), rowGold = ck('gold', GOLD_PAW, 'goldName', 'goldDesc', goldCost(), S.gold);
+  const bld = BUILDINGS.map((b, j) => `<div class="row"><span class="ico">${b.e}</span><div class="info"><b>${t('upgDesc', { b: t(b.k) })}</b><small>${t('upgLvl')} ${S.upg[j]} · +${PC}${fmtP(0.01 * prodJ(j))}/s</small></div><button class="buy" data-u="${j}">${PC} ${fmt(uCost(j))}</button></div>`).join('');
+  const pawMax = S.paw >= PAW_MAX, goldMax = S.gold >= GOLD_MAX; // las de clic que ya están al máximo pasan al fondo de la lista
+  $('tab-upg').innerHTML = (pawMax ? '' : rowPaw) + (goldMax ? '' : rowGold) + bld + (pawMax ? rowPaw : '') + (goldMax ? rowGold : '');
 }
 // Pile of purchased items behind the cat (max PILE_CAP per building); each second they bob and show the CPS they make
 const PILE_X = [11, 30.5, 50, 69.5, 89];
@@ -480,6 +482,7 @@ function updateNotif() {
   [['bShop', 'shop'], ['bUpg', 'upg'], ['bHeaven', 'heaven']].forEach(([id, tab]) => { const e = $(id), n = unseen[tab].size; e.hidden = !n; e.textContent = n; });
 }
 const viewIdx = () => prevIdx >= 0 ? prevIdx : S.cur;
+const nipOnNow = () => Date.now() < S.nip.until; // mientras hay Catnip activo no se cambia de gato
 const lastNav = () => { const n = nextIdx(); return n < 0 ? CATS.length - 1 : Math.min(CATS.length - 1, n + 6); };
 let sliding = false;
 function slideTo(d, apply) { // slide the cat, its name and its pyramid out, swap, slide the new ones in
@@ -490,7 +493,7 @@ function slideTo(d, apply) { // slide the cat, its name and its pyramid out, swa
     setTimeout(() => { sliding = false; els.forEach(e => e.style.transition = ''); }, 340); }, 170);
 }
 function goCat(d) { // arrows next to the cat: right = next cat (up to the first locked ones), left = previous
-  const i = viewIdx() + d; if (i < 0 || i > lastNav() || sliding) return; Snd.init();
+  if (nipOnNow()) { toast(t('nipLock')); return; } const i = viewIdx() + d; if (i < 0 || i > lastNav() || sliding) return; Snd.init();
   slideTo(d, () => { if (S.cats[i]) { S.cur = i; prevIdx = -1; } else { prevIdx = i; if (i !== nextIdx()) toast(t('needPrev')); } renderAll(); });
 }
 // Light per-tick update (no DOM rebuild): numbers, affordability, bar
@@ -540,7 +543,7 @@ $('stage').addEventListener('pointerdown', e => {
   if (Math.random() < 0.5) floatText(e.clientX + (Math.random() * 80 - 40), e.clientY - 40, ['❤️', '✨', '💖'][Math.floor(Math.random() * 3)], 'heart');
 });
 $('catBtn').addEventListener('animationend', e => e.target.classList && e.target.classList.remove('scratch'));
-$('strip').addEventListener('click', e => { const c = e.target.closest('[data-cat]'); if (!c) return; const i = +c.dataset.cat; if (i === viewIdx() || sliding) return;
+$('strip').addEventListener('click', e => { const c = e.target.closest('[data-cat]'); if (!c) return; const i = +c.dataset.cat; if (i === viewIdx() || sliding) return; if (nipOnNow()) { toast(t('nipLock')); return; }
   slideTo(i > viewIdx() ? 1 : -1, () => { if (S.cats[i]) { S.cur = i; prevIdx = -1; } else prevIdx = i; renderAll(); if (!S.cats[i] && i !== nextIdx()) toast(t('needPrev')); }); });
 const shake = el => { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 400); };
 $('buyCat').addEventListener('click', buyCat);
