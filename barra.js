@@ -21,7 +21,7 @@
   const st = doc.createElement('style');
   st.textContent = `
 :root{--tb:calc(${ALTO}px + env(safe-area-inset-top,0px))}
-#tbSpacer{flex:0 0 var(--tb);height:var(--tb)}
+#tbSpacer{flex:0 0 ${ALTO}px;height:${ALTO}px}   /* el #app ya deja libre la zona segura de arriba: aquí solo va el alto de la barra (antes se sumaba dos veces) */
 #topbar{position:fixed;top:0;left:0;right:0;height:var(--tb);box-sizing:border-box;padding:env(safe-area-inset-top,0px) 10px 0;z-index:125;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
 #topbar>div{display:flex;align-items:center;gap:10px;min-width:0}
 #topbar button,#topbar .rsi{pointer-events:auto}
