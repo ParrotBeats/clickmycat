@@ -287,7 +287,7 @@ body.nipwait #app *,body.nipwait #app *::before,body.nipwait #app *::after{anima
       if (el === board) continue; const st = getComputedStyle(el); if (st.display === 'none') continue;
       others += el.offsetHeight + px(st.marginTop) + px(st.marginBottom); n++;
     }
-    const gapY = px(cs.rowGap), gapB = px(bs.rowGap), free = wlg.clientHeight - 2 - others - gapY * n - px(bs.marginTop) - px(bs.marginBottom) - gapB * (rows - 1);
+    const gapY = px(cs.rowGap), gapB = px(bs.rowGap), free = wlg.clientHeight - px(getComputedStyle(wlg).paddingTop) - 2 - others - gapY * (n + 2) - px(bs.marginTop) - px(bs.marginBottom) - gapB * (rows - 1);
     const maxW = (wlbox.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight) - 5 * gapB) / 6;
     wlbox.style.setProperty('--tile', Math.floor(Math.max(26, Math.min(maxW, 64, free / rows))) + 'px');
   }
