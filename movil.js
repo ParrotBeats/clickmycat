@@ -19,6 +19,9 @@
    14) Patita dorada: al atraparla, el toque ya no "atraviesa" y aprieta el botón que está detrás (igual que con las monedas).
    15) Combo x50: el letrero dice "¡Gato feliz!".
    16) Debajo de la última opción de Tienda, Mejoras, etc. queda el mismo espacio que entre una opción y otra.
+   17) Más espacio para tocar al gato: ruleta, Catnip, flechas, nombre y textos de arriba un poco más pequeños; panel de abajo y tira de gatos más bajos.
+   18) Tienda: la cantidad de cada edificio va debajo de su dibujo y el texto en tres renglones.
+   19) Al entrar al juego, las burbujas de Tienda y Mejoras avisan lo que ya se puede comprar.
    Este archivo se carga al FINAL. No toques nada aquí.
    ===================================================================== */
 (function () {
@@ -28,21 +31,21 @@
   // ---------- Estilos
   const st = document.createElement('style');
   st.textContent = `
-:root{--fab:clamp(60px,19vw,80px);--sh:200px}
+:root{--fab:clamp(54px,16vw,68px);--sh:200px}
 #app{height:100vh;height:100dvh}
 
 /* --- Parte de arriba (monedas y diamantes, más compactos) --- */
-.hud{padding:6px 10px 0;gap:6px}
+.hud{padding:3px 10px 0;gap:6px}
 .hud .lab{display:none}
-.hud .bigline{font-size:clamp(24px,7.4vw,32px)}
-.hud .line{font-size:12px}
-.hud .line.wave{font-size:11px}
-.hud-dia{padding:6px 12px}
-.hud-dia .bigline{font-size:clamp(22px,6.6vw,28px)}
+.hud .bigline{font-size:clamp(22px,6.6vw,28px)}
+.hud .line{font-size:11px}
+.hud .line.wave{font-size:10.5px}
+.hud-dia{padding:4px 12px}
+.hud-dia .bigline{font-size:clamp(20px,6vw,25px)}
 
 /* --- Escenario: el gato se ajusta al espacio que hay --- */
-.stage{--s:min(4.6vw,24px);--cat:clamp(88px,calc(var(--sh) - 36px - var(--s)*2.6),min(46vw,210px));flex:1 1 0;min-height:150px;height:auto;padding:3px 0 0;justify-content:flex-start;touch-action:none}
-.cat-name{max-width:calc(100% - 2*(var(--fab) + 14px));font-size:12.5px;padding:2px 10px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.stage{--s:min(4.6vw,24px);--cat:clamp(96px,calc(var(--sh) - 30px - var(--s)*2.2),min(54vw,240px));flex:1 1 0;min-height:150px;height:auto;padding:0;justify-content:flex-start;touch-action:none}
+.cat-name{max-width:calc(100% - 2*(var(--fab) + 14px));font-size:12px;padding:1px 8px;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .cat-btn{width:var(--cat)}
 .combo{left:0;right:0;text-align:center;top:34px;font-size:22px}
 .x7{left:calc(50% + var(--cat)/2 - 34px);top:30px;font-size:28px}
@@ -59,7 +62,7 @@
 .wheel-fab em.wt,.nip-fab em{min-width:calc(var(--fab)*.95);font-size:calc(var(--fab)*.165);padding:3px 6px;bottom:-12px}
 
 /* --- Flechas: debajo de la Ruleta y del Catnip, sin taparlos --- */
-.cat-arrow{top:calc(var(--fab) + 22px);transform:none;width:34px;height:46px;font-size:28px;border-radius:12px;background:#3a2f63}
+.cat-arrow{top:calc(var(--fab) + 16px);transform:none;width:30px;height:40px;font-size:24px;border-radius:12px;background:#3a2f63}
 .cat-arrow:active{transform:scale(.92)}
 .cat-arrow.left{left:4px}.cat-arrow.right{right:4px}
 
@@ -79,21 +82,26 @@ body.catpick #strip{display:grid}
 /* --- Pestañas y panel de abajo --- */
 .tabs{margin:0 10px 4px}
 .tabs button span{font-size:17px}
-.panels{flex:0 1 auto;height:clamp(130px,34dvh,330px);min-height:110px;padding:0 10px 8px}
+.panels{flex:0 1 auto;height:clamp(130px,32dvh,320px);min-height:110px;padding:0 10px 8px}
 .panel{padding-top:4px}
 /* La barra x1 / x10 / x100 / Max queda pegada arriba y SOLIDA: antes se veían (y se podían tocar) botones de compra en la franja de arriba y en su transparencia */
 .modes{margin-top:-4px;padding-top:4px;background:#120d1f}
 body.pcol .panels{display:none}
 /* Con el panel plegado: el gato crece para llenar el espacio y vuelve la tira con TODOS los gatos (se desliza de lado) */
-body.pcol .stage{--cat:clamp(88px,calc(var(--sh) - 36px - var(--s)*2.6),min(82vw,340px))}
+body.pcol .stage{--cat:clamp(96px,calc(var(--sh) - 30px - var(--s)*2.2),min(86vw,360px))}
 body.pcol .catpick-btn{display:none}
 body.pcol #catpickBg{display:none}
-body.pcol #strip{display:flex;position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;z-index:2;max-height:none;overflow-x:auto;overflow-y:hidden;margin:2px 10px 4px;padding:8px 6px;border:0;box-shadow:none;border-radius:16px;gap:8px;scroll-snap-type:x proximity;touch-action:pan-x}
-body.pcol #strip .chip{flex:0 0 auto;width:64px;height:74px}
+body.pcol #strip{display:flex;position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;z-index:2;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 10px 2px;padding:4px 6px;border:0;box-shadow:none;border-radius:16px;gap:8px;scroll-snap-type:x proximity;touch-action:pan-x}
+body.pcol #strip .chip{flex:0 0 auto;width:60px;height:68px}
 .row,.card{padding:8px 10px;gap:8px;margin-bottom:6px}
 .row .info b,.card .info b{font-size:14px;line-height:1.15}
 .row .ico,.card .ico{font-size:24px}
 .ico.big{font-size:30px}
+.shoprow .ico2{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:36px}
+.shoprow .ico2 .ico{font-size:25px;line-height:1}
+.shoprow .ico2 .cnt{font-style:normal;font-weight:900;font-size:13px;line-height:1;color:#ffd45e;text-shadow:0 1px 2px #000a}
+.shoprow .info small{display:block;font-size:11.5px;line-height:1.25;opacity:.9}
+.shoprow .info small.l3{font-size:11px;opacity:.85}
 .buy{min-width:84px;padding:7px 8px;font-size:13px}
 
 /* --- Rendimiento: menos efectos pesados --- */
@@ -196,6 +204,7 @@ body.nipwait #app *,body.nipwait #app *::before,body.nipwait #app *::after{anima
 
   // ---------- Al abrir el juego el panel de abajo empieza plegado (tocar la pestaña activa lo muestra)
   document.body.classList.add('pcol'); setTimeout(centerChip, 150);
+  Object.keys(wasAff).forEach(k => { delete wasAff[k]; }); unseen.shop.clear(); unseen.upg.clear(); // así las burbujas muestran de entrada lo que ya se puede comprar
 
   // ---------- Toques más ligeros + deslizar para cambiar de gato
   let sw = null, nFloat = 0, lastFl = 0, rafC = false;
