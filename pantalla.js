@@ -2,8 +2,9 @@
    PURR TYCOON - PANTALLA COMPLETA, PANTALLA ENCENDIDA Y POLÍTICA SIN SALIR DE PANTALLA COMPLETA
    Hace tres cosas (cada una por separado):
    1) PANTALLA COMPLETA: en celulares y tablets se activa sola con el primer toque. El botón está en la
-      barra de arriba (lo crea barra.js). Si el jugador sale con ese botón, el juego lo recuerda y no la
-      vuelve a activar sola; si sale con el gesto del celular, solo no se vuelve a activar en esa visita.
+      barra de arriba (lo crea barra.js). Si el jugador sale (con el botón o con el gesto del celular), no se
+      la vuelve a poner sola durante esa visita, pero al recargar vuelve a activarse con el primer toque.
+      Quien no la quiera automática la apaga con la casilla de AJUSTES (eso sí se recuerda).
    2) PANTALLA ENCENDIDA: mientras el juego está abierto, la pantalla no se apaga aunque el jugador
       no toque nada (por ejemplo, pensando una jugada de Sudoku). Se puede quitar en Ajustes.
       Usa la función "Wake Lock" del navegador (solo en páginas https://). Si el navegador no la tiene
@@ -21,12 +22,12 @@
   // -----------------------------------------------------------------
 
   Object.assign(I18N.en, {
-    fsEnter: 'Full screen', fsExit: 'Exit full screen', keepAwake: 'Keep screen on',
+    fsEnter: 'Full screen', fsExit: 'Exit full screen', fsAuto: 'Full screen automatically', keepAwake: 'Keep screen on',
     awOk: 'Active.', awOkV: 'Active (compatibility mode).', awTap: 'Tap the screen once to turn it on.',
     awFail: 'This device blocked it. Check battery saver or power saving mode.', legClose: 'Close'
   });
   Object.assign(I18N.es, {
-    fsEnter: 'Pantalla completa', fsExit: 'Salir de pantalla completa', keepAwake: 'Mantener pantalla encendida',
+    fsEnter: 'Pantalla completa', fsExit: 'Salir de pantalla completa', fsAuto: 'Pantalla completa automática', keepAwake: 'Mantener pantalla encendida',
     awOk: 'Activo.', awOkV: 'Activo (modo compatibilidad).', awTap: 'Toca la pantalla una vez para activarlo.',
     awFail: 'Este dispositivo lo bloqueó. Revisa el ahorro de batería.', legClose: 'Cerrar'
   });
@@ -49,7 +50,8 @@
   const IC_ENTRAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   const IC_SALIR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 
-  let fsOn = false, fsFallos = 0, fsSesionOff = false;
+  guardar('purr_fs', null);                      // ajuste viejo: salir con el botón la apagaba para siempre; ya no se usa
+  let fsOn = false, fsFallos = 0, fsSesionOff = false, auto = pref('purr_fsauto') !== '0';
   const fsActivo = () => enTelegram ? !!tgW.isFullscreen : !!fsEl();
 
   function pintarFS() {
@@ -79,9 +81,18 @@
 
   if (btn) btn.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
-    if (fsActivo()) { guardar('purr_fs', '0'); fsSesionOff = true; salirFS(); }   // salió con el botón: se recuerda
-    else { guardar('purr_fs', null); fsSesionOff = false; entrarFS().then(cambioFS); }
+    if (fsActivo()) { fsSesionOff = true; salirFS(); }                            // salió con el botón: no se la pone sola en esta visita
+    else { fsSesionOff = false; entrarFS().then(cambioFS); }
   });
+  const rowAuto = doc.getElementById('fsAutoRow'), chkAuto = doc.getElementById('fsAutoChk');
+  if (rowAuto) rowAuto.style.display = hayFS ? '' : 'none';
+  if (chkAuto) {
+    chkAuto.checked = auto;
+    chkAuto.addEventListener('change', () => {
+      auto = chkAuto.checked; guardar('purr_fsauto', auto ? null : '0');
+      if (auto && !fsActivo()) { fsSesionOff = false; entrarFS().then(cambioFS); }   // esta casilla ya es un toque del jugador
+    });
+  }
 
   // =================================================================
   // 2) PANTALLA ENCENDIDA
@@ -137,7 +148,7 @@
   // =================================================================
   function gesto() {
     if (quiere && !metodo) encender();
-    if (AUTO_EN_CELULAR && tactil && hayFS && !fsActivo() && !fsSesionOff && pref('purr_fs') !== '0' && fsFallos < INTENTOS)
+    if (AUTO_EN_CELULAR && auto && tactil && hayFS && !fsActivo() && !fsSesionOff && fsFallos < INTENTOS)
       entrarFS().then(ok => { if (!ok) fsFallos++; cambioFS(); });
   }
   ['pointerup', 'touchend', 'click'].forEach(n => doc.addEventListener(n, gesto, true));
