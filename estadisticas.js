@@ -6,7 +6,9 @@
 
    CÓMO ACTIVARLO (una sola vez):
      1) Crea tu cuenta gratis en Google Analytics y una "propiedad" web (los pasos están en la conversación).
-     2) Google te da un ID de medición que empieza por G- (por ejemplo G-ABC123XYZ9).
+     2) Google te da un ID de medición que empieza por G- (por ejemplo G-ABC123XYZ9). Se ve en Google Analytics:
+        Administrar (engranaje) > Flujos de datos > tu flujo web > "ID de medición".
+        OJO: el código que empieza por GTM- es de Google Tag Manager y NO sirve aquí; hace falta el que empieza por G-.
      3) Pégalo aquí abajo, entre las comillas, en la línea ID_MEDICION. Guarda el archivo y súbelo.
      Mientras la línea esté vacía, este archivo NO hace nada.
 
@@ -18,11 +20,11 @@
    ===================================================================== */
 (function () {
   // ---------------------------- AJUSTES ----------------------------
-  const ID_MEDICION = '';        // <- pega aquí tu ID de Google Analytics, entre las comillas (empieza por G-)
+  const ID_MEDICION = 'G-MC57EYN52V';        // <- pega aquí tu ID de Google Analytics, entre las comillas (empieza por G-)
   const CONTAR_EN_LOCAL = false; // true = también contar las pruebas en tu red local (solo para probar que funciona)
   // -----------------------------------------------------------------
 
-  if (!ID_MEDICION) return;
+  if (!/^G-[A-Z0-9]{6,}$/i.test(ID_MEDICION)) return;   // vacío o con un ID que no sea G-: no hace nada
 
   const local = /^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
   if (local && !CONTAR_EN_LOCAL) return;
@@ -125,6 +127,15 @@
     props();
     primera = false;
   }
+
+  // ---------- Tiempo de juego: cada 5 minutos de juego ACTIVO (pantalla visible y con toques en los últimos 3 minutos)
+  let ultToque = Date.now(), activos = 0, totalAct = 0;
+  ['pointerdown', 'keydown', 'touchstart'].forEach(n => document.addEventListener(n, () => { ultToque = Date.now(); }, true));
+  setInterval(() => {
+    if (document.visibilityState !== 'visible' || Date.now() - ultToque > 180000) return;
+    activos += 15;
+    if (activos >= 300) { totalAct += activos; activos = 0; ev('tiempo_juego', { minutos: 5, minutos_visita: Math.round(totalAct / 60) }); }
+  }, 15000);
 
   setTimeout(() => { mirar(); ev('juego_abierto', { gatos: cuenta(), halos: S.halos || 0 }); setInterval(mirar, 500); }, 1500);
 })();
