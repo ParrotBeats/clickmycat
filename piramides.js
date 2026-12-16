@@ -52,7 +52,7 @@
     _renderCat();
     const pv = prevIdx >= 0 && !S.cats[prevIdx], i = pv ? prevIdx : S.cur, done = !pv && catDone(i);
     $('stage').classList.toggle('perfect', done);
-    if (done) { const n = $('catName'); n.innerHTML = n.innerHTML.replace(' · <span', ' 👑 · <span'); }
+    
   };
 
   // ---- Miniaturas: corona en los gatos completados
@@ -61,7 +61,7 @@
     _renderStrip();
     document.querySelectorAll('#strip .chip[data-cat]').forEach(c => {
       const i = +c.dataset.cat;
-      if (S.cats[i] && catDone(i)) { c.classList.add('gold'); c.insertAdjacentHTML('beforeend', '<i class="crown">👑</i>'); }
+      if (S.cats[i] && catDone(i)) { c.classList.add('gold'); }
     });
   };
 

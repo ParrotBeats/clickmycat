@@ -15,7 +15,7 @@
   // ---------- Textos (español e inglés)
   Object.assign(I18N.es, {
     tutBtn: '❓ Cómo jugar', tutSkip: 'Saltar', tutNext: 'Siguiente', tutStart: '¡A jugar!', infoOk: 'Entendido',
-    tut1T: '¡Toca al gato!', tut1: 'Cada toque te da monedas. Toca rápido para hacer combos y ganar más.',
+    tut1T: '¡Toca al gato!', tut1: 'Es lo más importante: da clic al gato. Cada toque te da monedas para comprar mejoras cada vez mejores. Toca rápido para hacer combos y ganar más.',
     tut2T: 'Compra en la Tienda', tut2: 'Con tus monedas compra edificios: comida, premios, juguetes… Cada uno produce monedas solo, ¡incluso cuando no estás jugando! En Mejoras potencias tus toques.',
     tut3T: 'Catnip x{x}', tut3: 'El Catnip multiplica x{x} tu producción y tus toques durante {m}. Se compra con diamantes 💎: úsalo cuando quieras crecer rápido.',
     tut4T: 'Gana diamantes 💎', tut4: 'Juega los minijuegos y gira la ruleta para ganar diamantes (¡y hasta un Catnip gratis!). Con monedas también compras gatos nuevos que producen mucho más.',
@@ -32,7 +32,7 @@
   });
   Object.assign(I18N.en, {
     tutBtn: '❓ How to play', tutSkip: 'Skip', tutNext: 'Next', tutStart: "Let's play!", infoOk: 'Got it',
-    tut1T: 'Tap the cat!', tut1: 'Every tap gives you coins. Tap fast to build combos and earn more.',
+    tut1T: 'Tap the cat!', tut1: 'The most important thing: click the cat. Every tap gives you coins to buy better and better things. Tap fast to build combos and earn more.',
     tut2T: 'Buy in the Shop', tut2: 'Spend your coins on buildings: food, treats, toys… Each one makes coins on its own, even while you are away! In Upgrades you boost your taps.',
     tut3T: 'Catnip x{x}', tut3: 'Catnip multiplies your production and taps by x{x} for {m}. You buy it with diamonds 💎: use it when you want to grow fast.',
     tut4T: 'Win diamonds 💎', tut4: 'Play the mini-games and spin the wheel to win diamonds (even a free Catnip!). With coins you can also buy new cats that produce much more.',
@@ -98,10 +98,9 @@
     const dir = i < tutI ? -1 : 1; tutI = i;
     const last = i === STEPS.length - 1, m = Math.max(1, Math.round(NIP_SECONDS / 60));
     const mins = m === 1 ? t('tutMin1') : t('tutMinN', { n: m }), p = { x: NIP_MULT, m: mins };
-    ov.innerHTML = `<div class="ib" role="dialog" aria-modal="true"><div class="ii">${STEPS[i][0] === 'wheel' ? wheelIcon() : STEPS[i][0]}</div><h3>${esc(t(STEPS[i][1] + 'T', p))}</h3><p>${esc(t(STEPS[i][1], p))}</p><div class="tdots">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="ia">${last ? '' : `<button data-ts="1">${t('tutSkip')}</button>`}<button class="go" data-tn="${i + 1}">${last ? t('tutStart') : t('tutNext')}</button></div></div>`;
+    ov.innerHTML = `<div class="ib tut" role="dialog" aria-modal="true"><div class="tc"><div class="ii">${STEPS[i][0] === 'wheel' ? wheelIcon() : STEPS[i][0]}</div><h3>${esc(t(STEPS[i][1] + 'T', p))}</h3><p>${esc(t(STEPS[i][1], p))}</p></div><div class="tdots">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="ia"><button data-ts="1" style="visibility:${last ? 'hidden' : 'visible'}">${t('tutSkip')}</button><button class="go" data-tn="${i + 1}">${last ? t('tutStart') : t('tutNext')}</button></div></div>`;
     ov.hidden = false; S.tut = 1; save();
-    ov.querySelectorAll('.ib > .ii, .ib > h3, .ib > p').forEach(el => el.animate([{ transform: `translateX(${dir * 115}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.25,.8,.25,1)' }));
-    ov.querySelector('.ib').style.cssText = 'overflow-x:hidden;min-height:360px';
+    ov.querySelector('.tc').animate([{ transform: `translateX(${dir * 115}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
   }
 
   ov.addEventListener('click', e => {
@@ -117,33 +116,43 @@
   let sx = null;
   ov.addEventListener('pointerdown', e => { sx = e.clientX; });
   ov.addEventListener('pointerup', e => { if (sx === null || tutI < 0) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) < 45) return; const n = tutI + (dx < 0 ? 1 : -1); if (n >= 0 && n < STEPS.length) showTut(n); });
-  st.textContent += '#infoOv .ib{touch-action:pan-y;user-select:none}#coach{position:fixed;inset:0;z-index:140;pointer-events:none}#coach .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}@keyframes tapH{50%{transform:translateY(12px) scale(.88)}}#coach .m{position:fixed;left:8%;right:8%;top:34%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center}#coach button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}';
+  st.textContent += '#infoOv .ib{touch-action:pan-y;user-select:none}#infoOv .ib.tut{display:flex;flex-direction:column;height:min(440px,90dvh);overflow:hidden}#infoOv .tc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:auto}#coach{position:fixed;inset:0;z-index:140;pointer-events:none}#coach .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}@keyframes tapH{50%{transform:translateY(12px) scale(.88)}}#coach .m{position:fixed;left:8%;right:8%;top:34%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center}#coach button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}';
 
   // ---------- Manito guía: espera a que el jugador haga cada acción
-  Object.assign(I18N.es, { coCat: '¡Toca el gato para ganar monedas!', coShop: 'Abre la Tienda y compra comida', coUpg: 'Ahora entra a Mejoras y mejora tus toques', coNip: '¡Usa el Catnip para producir x{x}!', coMore: 'Junta más monedas tocando el gato', coSkip: 'Cerrar guía' });
-  Object.assign(I18N.en, { coCat: 'Tap the cat to earn coins!', coShop: 'Open the Shop and buy food', coUpg: 'Now open Upgrades and boost your taps', coNip: 'Use Catnip to produce x{x}!', coMore: 'Tap the cat to get more coins', coSkip: 'Close guide' });
+  Object.assign(I18N.es, { coSkip: 'Cerrar guía',
+    co0: '👆 ¡Lo más importante: toca el gato! Cada toque te da monedas. ({n}/10)', co1: 'Con esas monedas compra Comida en la Tienda: produce monedas sola.', co2: 'En Mejoras compra Patitas fuertes: cada toque te dará más.', co3: 'Sigue tocando el gato y, cuando te alcance, compra el Premio. Cada compra produce más.', co4: 'El Catnip multiplica x{x} tus monedas. ¡Úsalo ahora!', co5: '🎉 ¡Listo! Toca el gato, compra y mejora para conseguir gatos nuevos.', coMore: 'Te faltan monedas: ¡toca el gato!' });
+  Object.assign(I18N.en, { coSkip: 'Close guide',
+    co0: '👆 Most important: tap the cat! Every tap gives you coins. ({n}/10)', co1: 'Use those coins to buy Food in the Shop: it earns coins on its own.', co2: 'In Upgrades buy Strong Paws: every tap gives you more.', co3: 'Keep tapping the cat and buy the Treat when you can. Each purchase earns more.', co4: 'Catnip multiplies your coins x{x}. Use it now!', co5: '🎉 Done! Tap the cat, buy and upgrade to get new cats.', coMore: 'Not enough coins yet: tap the cat!' });
   const co = document.createElement('div'); co.id = 'coach'; co.hidden = true; document.body.appendChild(co);
   co.innerHTML = '<div class="m"><span></span><button></button></div><div class="h">👆</div>';
   const stl = document.createElement('style'); stl.textContent = '#coach[hidden]{display:none}'; document.head.appendChild(stl);
-  const owned = () => S.own[S.cur].reduce((a, b) => a + b, 0);
-  let base0 = null, nipUsed = false;
-  function coachStart() { S.coach = 0; base0 = null; nipUsed = false; save(); }
+  let base = null, nipUsed = false, taps = 0, endAt = 0;
+  function coachStart() { S.coach = 0; base = null; nipUsed = false; taps = 0; endAt = 0; save(); }
   const stopCoach = () => { S.coach = -1; co.hidden = true; save(); };
   co.querySelector('button').addEventListener('click', stopCoach);
   const nipEl = () => document.querySelector('#nipMain');
-  document.addEventListener('click', e => { const n = nipEl(); if (S.coach === 3 && n && n.contains(e.target)) nipUsed = true; }, true);
+  document.addEventListener('pointerdown', e => { if (S.coach === 0 && $('catBtn').contains(e.target)) taps++; }, true);
+  document.addEventListener('click', e => { const n = nipEl(); if (S.coach === 4 && n && n.contains(e.target)) nipUsed = true; }, true);
   const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); if (!r.width) return false; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && el.contains(h); };
   setInterval(() => {
     if (!(S.coach >= 0) || busy()) { co.hidden = true; return; }
-    if (!base0) base0 = { own: owned(), paw: S.paw };
-    const cat = $('catBtn'); let el = cat, key = 'coCat';
-    const buy = (tab, sel, k) => { const b = document.querySelector(sel); key = k; if (!seen(b)) el = document.querySelector('[data-tab="' + tab + '"]'); else if (b.classList.contains('can')) el = b; else { el = cat; key = 'coMore'; } };
-    if (S.coach === 0) { if (S.coins >= 15 || owned() > base0.own) S.coach = 1; }
-    if (S.coach === 1) { if (owned() > base0.own) S.coach = 2; else buy('shop', '[data-b="0"]', 'coShop'); }
-    if (S.coach === 2) { if (S.paw > base0.paw || S.paw >= PAW_MAX) S.coach = 3; else buy('upg', '[data-k="paw"]', 'coUpg'); }
-    if (S.coach === 3) { el = nipEl(); key = 'coNip'; if (nipUsed || !el) return stopCoach(); }
+    const own = S.own[S.cur];
+    if (!base) base = { a: own[0], b: own[1], paw: S.paw };
+    const cat = $('catBtn'); let el = cat, key = 'co' + S.coach;
+    const buy = (tab, sel) => { const b = document.querySelector(sel); if (!seen(b)) el = document.querySelector('[data-tab="' + tab + '"]'); else if (b.classList.contains('can')) el = b; else { el = cat; if (S.coach !== 3) key = 'coMore'; } };
+    if (S.coach === 0 && taps >= 10) S.coach = 1;
+    if (S.coach === 1 && own[0] > base.a) S.coach = 2;
+    if (S.coach === 2 && (S.paw > base.paw || S.paw >= PAW_MAX)) S.coach = 3;
+    if (S.coach === 3 && own[1] > base.b) S.coach = 4;
+    if (S.coach === 4 && (nipUsed || Date.now() < S.nip.until)) { S.coach = 5; endAt = Date.now() + 6000; }
+    if (S.coach > 0 || taps) key = key === 'coMore' ? key : 'co' + S.coach;
+    if (S.coach === 1) buy('shop', '[data-b="0"]');
+    else if (S.coach === 2) buy('upg', '[data-k="paw"]');
+    else if (S.coach === 3) buy('shop', '[data-b="1"]');
+    else if (S.coach === 4) el = nipEl();
+    else if (S.coach === 5 && Date.now() > endAt) return stopCoach();
     const r = el && el.getBoundingClientRect(); if (!r || !r.width) { co.hidden = true; return; }
-    co.hidden = false; co.querySelector('span').textContent = t(key, { x: NIP_MULT }); co.querySelector('button').textContent = t('coSkip');
+    co.hidden = false; co.querySelector('span').textContent = t(key, { x: NIP_MULT, n: taps }); co.querySelector('button').textContent = t('coSkip');
     const h = co.querySelector('.h'); h.style.left = Math.min(innerWidth - 55, r.left + r.width / 2 - 18) + 'px'; h.style.top = Math.min(innerHeight - 65, r.top + r.height / 2) + 'px';
   }, 300);
 

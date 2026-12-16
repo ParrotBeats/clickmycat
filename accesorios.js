@@ -8,7 +8,7 @@
     [['Gorro con pompón', 'Pompom beanie', P('M58 58Q62 18 100 18t42 40Z', '#3aa7a0') + P('M56 52h88v12H56z', '#e9f7f5') + C(100, 14, 10, '#fff')], ['Collar con placa', 'Name tag collar', L('M64 141q36 20 72 0', '#2f6fdd', 7) + P('M90 154h20v10l-10 9-10-9z', '#ffd34d')]],
     [['Sombrero de paja', 'Straw hat', '<ellipse cx="100" cy="52" rx="62" ry="12" fill="#e8c46a"/>' + P('M70 50q2-32 30-32t30 32z', '#f2d58a') + L('M72 44h56', '#b5523b', 7)], ['Bufanda a rayas', 'Striped scarf', L('M62 142q38 20 76 0', '#f08a24', 14) + L('M122 152v28', '#f08a24', 15) + L('M117 165h10M117 174h10M82 147l-1 6M100 149v6', '#fff', 4)]],
     [['Audífonos', 'Headphones', L('M46 92Q46 34 100 34t54 58', '#30343f', 8) + P('M34 80h18v36H34zM148 80h18v36h-18z', '#22c1c3', 'rx="8"')], ['Corbatín dorado', 'Golden bow tie', P('M100 154l-22-12v26zM100 154l22-12v26z', '#f5b301') + C(100, 154, 6, '#8a5a00')]],
-    [['Corona de flores', 'Flower crown', L('M60 58Q100 34 140 58', '#4f9d4a', 5) + [[64, 55, '#ff8fb1'], [82, 46, '#fff'], [100, 43, '#ffd34d'], [118, 46, '#b08cff'], [136, 55, '#ff8a5c']].map(a => C(a[0], a[1], 9, a[2]) + C(a[0], a[1], 3, '#7a4a00')).join('')], ['Camiseta con corazón', 'Heart T-shirt', P('M66 141Q100 162 134 141L170 162 156 182 145 174Q148 192 136 196Q100 204 64 196Q52 192 55 174L44 182 30 162Z', '#6c5ce7', 'stroke="#4b3bbf" stroke-width="3" stroke-linejoin="round"') + L('M66 141Q100 162 134 141', '#b7adff', 5) + P('M100 170l-9-9q-5-11 6-11 5 0 7 5 2-5 7-5 11 0 6 11z', '#ff9ec4')]],
+    [['Corona de flores', 'Flower crown', L('M60 58Q100 34 140 58', '#4f9d4a', 5) + [[64, 55, '#ff8fb1'], [82, 46, '#fff'], [100, 43, '#ffd34d'], [118, 46, '#b08cff'], [136, 55, '#ff8a5c']].map(a => C(a[0], a[1], 9, a[2]) + C(a[0], a[1], 3, '#7a4a00')).join('')], ['Camiseta con corazón', 'Heart T-shirt', P('M58 137Q100 166 142 137C152 144 156 152 156 161C155 173 149 181 141 187Q100 207 59 187C51 181 45 173 44 161C44 152 48 144 58 137Z', '#6c5ce7') + L('M58 137Q100 166 142 137', '#b7adff', 5) + L('M59 186Q100 205 141 186', '#4b3bbf', 4) + P('M100 174C86 165 87 155 94 155Q98 155 100 159Q102 155 106 155C113 155 114 165 100 174Z', '#ff9ec4')]],
     [['Sombrero de copa', 'Top hat', P('M76 6h48v42H76z', '#23202b') + P('M60 46h80v9H60z', '#23202b') + P('M76 34h48v9H76z', '#c0392b')], ['Corbata', 'Necktie', P('M92 142h16l-4 10 8 28-12 12-12-12 8-28z', '#14845c') + L('M94 164l12-6M93 176l14-7', '#bdf5dc', 3)]],
     [['Gorro de chef', 'Chef hat', [[78, 28, 18], [122, 28, 18], [100, 16, 21]].map(a => `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#fff" stroke="#b9b3cc" stroke-width="3"/>`).join('') + P('M72 30h56v26q-28 8-56 0z', '#fff', 'stroke="#b9b3cc" stroke-width="3"') + L('M73 45q27 8 54 0M88 31v9M112 31v9', '#b9b3cc', 3)], ['Collar de perlas', 'Pearl necklace', [66, 77, 88, 100, 112, 123, 134].map((x, k) => C(x, [142, 148, 152, 154, 152, 148, 142][k], 6, '#f7c6e0" stroke="#8e5aa8')).join('')]],
     [['Gorra deportiva', 'Sports cap', P('M62 56q0-34 38-34t38 34z', '#d63c3c') + P('M118 50q40-4 46 10-26 6-48-1z', '#8f2222') + C(100, 23, 5, '#fff')], ['Capa de héroe', 'Hero cape', L('M68 143q32 18 64 0', '#8d1236', 9) + C(100, 153, 9, '#ffd34d') + C(100, 153, 4, '#c81d4e'), P('M68 132Q28 148 10 196Q28 186 40 199Q58 188 74 200Q100 190 126 200Q142 188 160 199Q172 186 190 196Q172 148 132 132Z', '#d61f52', 'stroke="#8d1236" stroke-width="4" stroke-linejoin="round"')]],
@@ -18,7 +18,9 @@
   const st = document.createElement('style');
   st.textContent = `.sil{opacity:.5}.sil *{fill:#1a1330!important;stroke:#ffd45e!important;stroke-width:2!important;stroke-dasharray:4 3}
 .pi.gh{filter:grayscale(1) brightness(2)!important;opacity:.22;animation:none}
-.chip .crown.pend,[data-cat] .crown.pend{filter:grayscale(1) brightness(1.6);opacity:.55}
+.hc{position:relative;display:inline-block;font-style:normal;animation:accin .4s ease-out}.hc b{display:block;font-weight:400}.hc b:first-child{filter:grayscale(1);opacity:.4}
+.hc .l,.hc .r{position:absolute;inset:0;filter:drop-shadow(0 0 4px #ffd45e)}.hc .l{clip-path:inset(-4px 50% -4px -4px)}.hc .r{clip-path:inset(-4px -4px -4px 50%)}
+#catName .crown{margin-right:5px;display:inline-block;vertical-align:middle}
 [data-cat]{position:relative}
 #crain{position:absolute;inset:0;pointer-events:none;overflow:hidden}#crain span{position:absolute;top:-40px}#crain .pc{font-size:44px}
 body.catnip #bg{visibility:hidden}
@@ -56,7 +58,7 @@ body.catnip #bg{visibility:hidden}
     const b = e.target.closest('[data-acc]'); if (!b) return;
     const i = S.cur, k = +b.dataset.acc; if (has(i, k)) return;
     if (S.diamonds < PRICE) return toast(S.lang === 'es' ? 'Te faltan diamantes 💎' : 'Not enough diamonds 💎');
-    S.diamonds -= PRICE; accs()[i] = (accs()[i] || 0) | 1 << k; Snd.cash(); recalc(); renderAll(); save(true);
+    S.diamonds -= PRICE; accs()[i] = (accs()[i] || 0) | 1 << k; Snd.cash(); Snd.fanfare(); confetti(); toast('✨ ' + A[i][k][S.lang === 'es' ? 0 : 1] + (S.lang === 'es' ? ' puesto en ' : ' on ') + CATS[i].name); recalc(); renderAll(); save(true);
     $('catBtn').animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], 500);
   });
   const _rc = renderCat;
@@ -72,10 +74,19 @@ body.catnip #bg{visibility:hidden}
     }).join('');
   };
 
-  // Corona gris = todavía falta conseguirla (tira y menú de gatos)
-  setInterval(() => document.querySelectorAll('[data-cat]').forEach(c => {
-    if (S.cats[+c.dataset.cat] && !c.querySelector('.crown')) c.insertAdjacentHTML('beforeend', '<i class="crown pend">👑</i>');
-  }), 500);
+  // Corona en dos mitades: izquierda = accesorios, derecha = pirámides
+  const pyrDone = i => BUILDINGS.every((_, j) => S.own[i][j] >= 10);
+  function crown(box, i, where) {
+    let c = box.querySelector('.crown');
+    if (!c) { c = document.createElement('i'); c.className = 'crown'; box[where](c); }
+    const r = pyrDone(i), l = A[i] ? accs()[i] === 3 : r, key = i + '' + +l + +r;
+    if (c.dataset.k === key) return;
+    c.dataset.k = key; c.innerHTML = `<span class="hc"><b>👑</b>${l ? '<b class="l">👑</b>' : ''}${r ? '<b class="r">👑</b>' : ''}</span>`;
+  }
+  setInterval(() => {
+    document.querySelectorAll('[data-cat]').forEach(c => { if (S.cats[+c.dataset.cat]) crown(c, +c.dataset.cat, 'append'); });
+    if (!isPv()) crown($('catName'), S.cur, 'prepend');
+  }, 250);
 
   // Catnip: se oculta el fondo que sube y llueven monedas
   const rain = document.createElement('div'); rain.id = 'crain'; $('bg').after(rain);
