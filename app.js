@@ -251,7 +251,8 @@ const gm = () => 1 + HALO_BONUS * S.halos;   // global Halo multiplier
 const haloTotal = all => Math.max(0, Math.floor(HALO_PER_ORDER * Math.log10(Math.max(1, all / HALO_DIV))));
 const haloNeed = n => HALO_DIV * Math.pow(10, n / HALO_PER_ORDER); // all-time coins needed to own n halos
 const haloGain = () => Math.max(0, haloTotal(S.all) - S.halos);
-const prod = (i, j) => CATS[i].cps[j] * (1 + 0.01 * S.upg[j]) * gm() * msMult(S.own[i][j]);
+const accF = i => i >= 10 || (!S.accs && S.all > 200) ? 1 : 0.8 + 0.1 * ((((S.accs || {})[i] || 0) & 1) + (((S.accs || {})[i] || 0) >> 1 & 1));
+const prod = (i, j) => accF(i) * CATS[i].cps[j] * (1 + 0.01 * S.upg[j]) * gm() * msMult(S.own[i][j]);
 const bCost1 = (i, j) => CATS[i].cost[j] * Math.pow(GROWTH, S.own[i][j]);
 function bulk(i, j, mode) { // price of buying n units at once (geometric series); mode: 1 | 10 | 100 | 'max'
   const b0 = bCost1(i, j); let n = mode;
@@ -408,7 +409,7 @@ function catSVG(i) {
   const back = (o.aura ? `<circle cx="100" cy="110" r="92" fill="${f}" opacity=".22"/>` : '') + (o.wings ? '<path d="M48 130q-52-8-44-62q30 6 52 36zM152 130q52-8 44-62q-30 6-52 36z" fill="#fff" opacity=".85"/>' : '');
   const wh = 'stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"';
   return `<svg class="cat-svg" viewBox="0 0 200 200">${back}<path class="tail" d="M150 165c34-4 38-42 14-54" stroke="${f}" stroke-width="15" fill="none" stroke-linecap="round"/>
-<ellipse cx="100" cy="158" rx="${fat + 16}" ry="${fat}" fill="${f}"/>${ears}<circle cx="100" cy="95" r="56" fill="${f}"/>${fluff}${mark}
+<ellipse cx="100" cy="158" rx="${fat + 16}" ry="${fat}" fill="${f}"/><path d="M68 146C78 134 122 134 132 146L130 200H70Z" fill="#fdfcff"/><rect x="68" y="168" width="26" height="32" rx="13" fill="#fdfcff"/><rect x="106" y="168" width="26" height="32" rx="13" fill="#fdfcff"/><path d="M77 190v6M85 190v6M115 190v6M123 190v6" stroke="#d9d4e6" stroke-width="1.5" stroke-linecap="round"/>${ears}<circle cx="100" cy="95" r="56" fill="${f}"/>${fluff}${mark}
 <g class="eyes-open"><circle cx="78" cy="92" r="10" fill="${eye}"/><circle cx="122" cy="92" r="10" fill="${eye}"/><circle cx="78" cy="93" r="5.5" fill="#1b1021"/><circle cx="122" cy="93" r="5.5" fill="#1b1021"/><circle cx="75" cy="88" r="3" fill="#fff"/><circle cx="119" cy="88" r="3" fill="#fff"/></g>
 <g class="eyes-happy"><path d="M66 95q12-16 24 0M110 95q12-16 24 0" stroke="${hs}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
 <ellipse class="cheeks" cx="60" cy="110" rx="10" ry="6" fill="#ff6f9c"/><ellipse class="cheeks" cx="140" cy="110" rx="10" ry="6" fill="#ff6f9c"/>
@@ -443,7 +444,7 @@ function renderUpg() {
   const rowPaw = ck('paw', FUR_PAW, 'pawName', 'pawDesc', pawCost(), S.paw), rowGold = ck('gold', GOLD_PAW, 'goldName', 'goldDesc', goldCost(), S.gold);
   const bld = BUILDINGS.map((b, j) => `<div class="row"><span class="ico">${b.e}</span><div class="info"><b>${t('upgDesc', { b: t(b.k) })}</b><small>${t('upgLvl')} ${S.upg[j]} · +${PC}${fmtP(0.01 * prodJ(j))}/s</small></div><button class="buy" data-u="${j}">${PC} ${fmt(uCost(j))}</button></div>`).join('');
   const pawMax = S.paw >= PAW_MAX, goldMax = S.gold >= GOLD_MAX; // las de clic que ya están al máximo pasan al fondo de la lista
-  $('tab-upg').innerHTML = (pawMax ? '' : rowPaw) + (goldMax ? '' : rowGold) + bld + (pawMax ? rowPaw : '') + (goldMax ? rowGold : '');
+  $('tab-upg').innerHTML = (pawMax ? '' : rowPaw) + (goldMax ? '' : rowGold) + (pawMax ? rowPaw : '') + (goldMax ? rowGold : '');
 }
 // Pile of purchased items behind the cat (max PILE_CAP per building); each second they bob and show the CPS they make
 const PILE_X = [11, 30.5, 50, 69.5, 89];
