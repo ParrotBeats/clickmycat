@@ -4,23 +4,23 @@
   const L = (d, c, w) => P(d, 'none', `stroke="${c}" stroke-width="${w}" stroke-linecap="round"`);
   // [español, inglés, dibujo] : primero cabeza, después cuerpo. Ningún diseño se repite.
   const A = [
-    [['Diadema estrella', 'Star headband', L('M58 62Q100 26 142 62', '#8b5cf6', 6) + P('M100 22l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z', '#ffd34d')], ['Pañoleta de lunares', 'Dotted bandana', P('M62 140q38 14 76 0l-38 38z', '#e8505b') + C(86, 148, 3, '#fff') + C(100, 162, 3, '#fff') + C(114, 148, 3, '#fff')]],
+    [['Diadema estrella', 'Star headband', L('M58 62Q100 26 142 62', '#8b5cf6', 6) + P('M100 22l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z', '#ffd34d')], ['Pañoleta de lunares', 'Dotted bandana', P('M62 140q38 14 76 0l-38 38z', '#e8505b') + C(86, 153, 3, '#fff') + C(100, 165, 3, '#fff') + C(114, 153, 3, '#fff')]],
     [['Gorro con pompón', 'Pompom beanie', P('M58 58Q62 18 100 18t42 40Z', '#3aa7a0') + P('M56 52h88v12H56z', '#e9f7f5') + C(100, 14, 10, '#fff')], ['Collar con placa', 'Name tag collar', L('M64 141q36 20 72 0', '#2f6fdd', 7) + P('M90 154h20v10l-10 9-10-9z', '#ffd34d')]],
-    [['Sombrero de paja', 'Straw hat', '<ellipse cx="100" cy="52" rx="62" ry="12" fill="#e8c46a"/>' + P('M70 50q2-32 30-32t30 32z', '#f2d58a') + L('M72 44h56', '#b5523b', 7)], ['Bufanda a rayas', 'Striped scarf', L('M62 142q38 20 76 0', '#f08a24', 14) + L('M122 152v28', '#f08a24', 15) + L('M118 164h9M118 174h9M82 148l-3 7M104 153v7', '#fff', 4)]],
+    [['Sombrero de paja', 'Straw hat', '<ellipse cx="100" cy="52" rx="62" ry="12" fill="#e8c46a"/>' + P('M70 50q2-32 30-32t30 32z', '#f2d58a') + L('M72 44h56', '#b5523b', 7)], ['Bufanda a rayas', 'Striped scarf', L('M62 142q38 20 76 0', '#f08a24', 14) + L('M122 152v28', '#f08a24', 15) + L('M117 165h10M117 174h10M82 147l-1 6M100 149v6', '#fff', 4)]],
     [['Audífonos', 'Headphones', L('M46 92Q46 34 100 34t54 58', '#30343f', 8) + P('M34 80h18v36H34zM148 80h18v36h-18z', '#22c1c3', 'rx="8"')], ['Corbatín dorado', 'Golden bow tie', P('M100 154l-22-12v26zM100 154l22-12v26z', '#f5b301') + C(100, 154, 6, '#8a5a00')]],
-    [['Corona de flores', 'Flower crown', L('M60 58Q100 34 140 58', '#4f9d4a', 5) + [[64, 55, '#ff8fb1'], [82, 46, '#fff'], [100, 43, '#ffd34d'], [118, 46, '#b08cff'], [136, 55, '#ff8a5c']].map(a => C(a[0], a[1], 9, a[2]) + C(a[0], a[1], 3, '#7a4a00')).join('')], ['Camiseta con corazón', 'Heart T-shirt', P('M66 144q34 16 68 0l16 20-14 8-4-6v22H68v-22l-4 6-14-8z', '#6c5ce7') + P('M100 182l-11-11q-4-9 5-9 4 0 6 4 2-4 6-4 9 0 5 9z', '#ff9ec4')]],
+    [['Corona de flores', 'Flower crown', L('M60 58Q100 34 140 58', '#4f9d4a', 5) + [[64, 55, '#ff8fb1'], [82, 46, '#fff'], [100, 43, '#ffd34d'], [118, 46, '#b08cff'], [136, 55, '#ff8a5c']].map(a => C(a[0], a[1], 9, a[2]) + C(a[0], a[1], 3, '#7a4a00')).join('')], ['Camiseta con corazón', 'Heart T-shirt', P('M66 141Q100 162 134 141L170 162 156 182 145 174Q148 192 136 196Q100 204 64 196Q52 192 55 174L44 182 30 162Z', '#6c5ce7', 'stroke="#4b3bbf" stroke-width="3" stroke-linejoin="round"') + L('M66 141Q100 162 134 141', '#b7adff', 5) + P('M100 170l-9-9q-5-11 6-11 5 0 7 5 2-5 7-5 11 0 6 11z', '#ff9ec4')]],
     [['Sombrero de copa', 'Top hat', P('M76 6h48v42H76z', '#23202b') + P('M60 46h80v9H60z', '#23202b') + P('M76 34h48v9H76z', '#c0392b')], ['Corbata', 'Necktie', P('M92 142h16l-4 10 8 28-12 12-12-12 8-28z', '#14845c') + L('M94 164l12-6M93 176l14-7', '#bdf5dc', 3)]],
-    [['Gorro de chef', 'Chef hat', C(80, 26, 17, '#fff') + C(120, 26, 17, '#fff') + C(100, 16, 20, '#fff') + P('M74 28h52v26H74z', '#fff', 'stroke="#ddd"')], ['Collar de perlas', 'Pearl necklace', [66, 77, 88, 100, 112, 123, 134].map((x, k) => C(x, [142, 148, 152, 154, 152, 148, 142][k], 6, '#f7c6e0" stroke="#8e5aa8')).join('')]],
-    [['Gorra deportiva', 'Sports cap', P('M62 56q0-34 38-34t38 34z', '#d63c3c') + P('M118 50q40-4 46 10-26 6-48-1z', '#8f2222') + C(100, 23, 5, '#fff')], ['Capa de héroe', 'Hero cape', P('M68 142q-32 22-34 54l30-10 6-30zM132 142q32 22 34 54l-30-10-6-30z', '#c81d4e') + L('M68 143q32 14 64 0', '#8d1236', 6) + C(100, 151, 7, '#ffd34d')]],
-    [['Boina', 'Beret', '<ellipse cx="92" cy="44" rx="42" ry="17" fill="#7b2d43" transform="rotate(-10 92 44)"/>' + L('M90 28l-3-10', '#7b2d43', 5)], ['Babero de pececito', 'Fish bib', P('M70 142q30 12 60 0 4 44-30 44t-30-44z', '#bfe6ff') + P('M84 164q14-14 28 0-14 14-28 0zM112 164l10-8v16z', '#2a7fc0')]],
-    [['Moño de lunares', 'Polka bow', P('M100 46L68 28q-8 18 0 36zM100 46l32-18q8 18 0 36z', '#ff5c9a') + C(76, 40, 3, '#fff') + C(78, 54, 3, '#fff') + C(124, 40, 3, '#fff') + C(122, 54, 3, '#fff') + C(100, 46, 9, '#d92c70')], ['Medalla', 'Medal', L('M74 142l26 26 26-26', '#3566d6', 8) + C(100, 176, 13, '#ffd34d') + C(100, 176, 6, '#e5a400')]]
+    [['Gorro de chef', 'Chef hat', [[78, 28, 18], [122, 28, 18], [100, 16, 21]].map(a => `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#fff" stroke="#b9b3cc" stroke-width="3"/>`).join('') + P('M72 30h56v26q-28 8-56 0z', '#fff', 'stroke="#b9b3cc" stroke-width="3"') + L('M73 45q27 8 54 0M88 31v9M112 31v9', '#b9b3cc', 3)], ['Collar de perlas', 'Pearl necklace', [66, 77, 88, 100, 112, 123, 134].map((x, k) => C(x, [142, 148, 152, 154, 152, 148, 142][k], 6, '#f7c6e0" stroke="#8e5aa8')).join('')]],
+    [['Gorra deportiva', 'Sports cap', P('M62 56q0-34 38-34t38 34z', '#d63c3c') + P('M118 50q40-4 46 10-26 6-48-1z', '#8f2222') + C(100, 23, 5, '#fff')], ['Capa de héroe', 'Hero cape', L('M68 143q32 18 64 0', '#8d1236', 9) + C(100, 153, 9, '#ffd34d') + C(100, 153, 4, '#c81d4e'), P('M68 132Q28 148 10 196Q28 186 40 199Q58 188 74 200Q100 190 126 200Q142 188 160 199Q172 186 190 196Q172 148 132 132Z', '#d61f52', 'stroke="#8d1236" stroke-width="4" stroke-linejoin="round"')]],
+    [['Boina', 'Beret', '<ellipse cx="92" cy="44" rx="42" ry="17" fill="#7b2d43" transform="rotate(-10 92 44)"/>' + L('M90 28l-3-10', '#7b2d43', 5)], ['Babero de pececito', 'Fish bib', P('M68 144Q100 164 132 144Q150 190 100 195Q50 190 68 144Z', '#fff', 'stroke="#ff5c8a" stroke-width="6"') + P('M68 144l-18-8 4 18zM132 144l18-8-4 18z', '#ff5c8a') + C(68, 144, 6, '#d92c70') + C(132, 144, 6, '#d92c70') + P('M80 174q16-18 34 0-18 18-34 0zM112 174l13-11v22z', '#2a9fd6') + C(89, 172, 2.5, '#fff')]],
+    [['Moño de lunares', 'Polka bow', P('M100 46L68 28q-8 18 0 36zM100 46l32-18q8 18 0 36z', '#ff5c9a') + C(76, 40, 3, '#fff') + C(78, 54, 3, '#fff') + C(124, 40, 3, '#fff') + C(122, 54, 3, '#fff') + C(100, 46, 9, '#d92c70')], ['Medalla', 'Medal', L('M72 144L100 162', '#3566d6', 9) + L('M128 144L100 162', '#e5484d', 9) + C(100, 167, 13, '#ffd34d') + C(100, 167, 9, '#e5a400') + P('M100 159l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z', '#fff3b0')]]
   ];
   const st = document.createElement('style');
   st.textContent = `.sil{opacity:.5}.sil *{fill:#1a1330!important;stroke:#ffd45e!important;stroke-width:2!important;stroke-dasharray:4 3}
 .pi.gh{filter:grayscale(1) brightness(2)!important;opacity:.22;animation:none}
 .chip .crown.pend,[data-cat] .crown.pend{filter:grayscale(1) brightness(1.6);opacity:.55}
 [data-cat]{position:relative}
-#crain{position:absolute;inset:0;pointer-events:none;overflow:hidden}#crain span{position:absolute;top:-40px}#crain svg{width:100%;height:100%}
+#crain{position:absolute;inset:0;pointer-events:none;overflow:hidden}#crain span{position:absolute;top:-40px}#crain .pc{font-size:44px}
 body.catnip #bg{visibility:hidden}
 .accrow{animation:accin .35s ease-out}@keyframes accin{from{opacity:0;transform:translateY(8px)}}`;
   document.head.appendChild(st);
@@ -29,20 +29,26 @@ body.catnip #bg{visibility:hidden}
   const accs = () => { if (!S.accs) { S.accs = {}; if (S.all > 200) S.cats.forEach((on, i) => { if (on && i < A.length) S.accs[i] = 3; }); } return S.accs; };
   const has = (i, k) => (accs()[i] || 0) >> k & 1;
   window.accDone = i => i >= A.length || accs()[i] === 3;
+  const tag = (i, k, d) => `<g class="${has(i, k) ? '' : 'sil'}">${d}</g>`;
   A.forEach((_, i) => { if (CATS[i].o.custom !== 'tiberio') CATS[i].o.acc = null; });
   const _cat = catSVG;
   catSVG = function (i) {
     let s = _cat(i); if (!A[i]) return s;
-    const g = [1, 0].map(k => `<g class="${has(i, k) ? '' : 'sil'}">${A[i][k][2]}</g>`).join('');
-    return s.replace(/<\/svg>\s*$/, g + '</svg>');
+    const [head, body] = A[i];
+    if (body[3]) s = s.replace(/(<svg[^>]*>)/, (m) => m + tag(i, 1, body[3]));   // lo que va detrás del gato (la capa)
+    let g = tag(i, 1, body[2]);
+    if (body[1] === 'Heart T-shirt') { const c = CATS[i].o; g += pawsFor(CATS[i].fur, c.mc || '#3d2547', c.mark); } // las patas van delante de la camisa
+    return s.replace(/<\/svg>\s*$/, g + tag(i, 0, head[2]) + '</svg>');
   };
+  // Ícono de Mejoras: el mismo accesorio que se va a poner el gato
+  const icon = (i, k) => `<svg viewBox="${k ? '10 130 180 72' : '30 -6 140 100'}" style="width:46px;height:40px">${(A[i][k][3] || '') + A[i][k][2]}</svg>`;
 
   // Accesorios en Mejoras; las mejoras de toque al máximo quedan debajo de todo
   const _upg = renderUpg;
   renderUpg = function () {
     _upg(); const i = S.cur; if (isPv() || !A[i]) return;
     const es = S.lang === 'es';
-    const h = [0, 1].map(k => `<div class="row accrow"><span class="ico">${k ? '🎀' : '🎩'}</span><div class="info"><b>${A[i][k][es ? 0 : 1]}</b><small>${es ? '+10% de producción de este gato' : '+10% production for this cat'}</small></div><button class="buy ${!has(i, k) && S.diamonds >= PRICE ? 'can' : ''}" data-acc="${k}">${has(i, k) ? '✓' : '💎 ' + PRICE}</button></div>`).join('');
+    const h = [0, 1].map(k => `<div class="row accrow"><span class="ico">${icon(i, k)}</span><div class="info"><b>${A[i][k][es ? 0 : 1]}</b><small>${es ? '+10% de producción de este gato' : '+10% production for this cat'}</small></div><button class="buy ${!has(i, k) && S.diamonds >= PRICE ? 'can' : ''}" data-acc="${k}">${has(i, k) ? '✓' : '💎 ' + PRICE}</button></div>`).join('');
     const max = [...$('tab-upg').querySelectorAll('.row')].find(r => r.textContent.includes('MAX'));
     max ? max.insertAdjacentHTML('beforebegin', h) : $('tab-upg').insertAdjacentHTML('beforeend', h);
   };
@@ -76,11 +82,11 @@ body.catnip #bg{visibility:hidden}
   setInterval(() => {
     const on = Date.now() < S.nip.until; document.body.classList.toggle('catnip', on);
     if (!on) { if (rain.firstChild) rain.textContent = ''; return; }
-    if (document.hidden || rain.childElementCount > 70) return;
-    const c = document.createElement('span'), z = 16 + Math.random() * 22; c.innerHTML = PC;
-    c.style.cssText = `left:${Math.random() * 96}%;width:${z}px;height:${z}px`; rain.appendChild(c);
+    if (document.hidden || rain.childElementCount > 55) return;
+    const c = document.createElement('span'); c.innerHTML = PC;
+    c.style.left = Math.random() * 88 + '%'; rain.appendChild(c);
     c.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${innerHeight + 90}px) rotate(${Math.random() * 360}deg)` }], 1300 + Math.random() * 1200).onfinish = () => c.remove();
-  }, 70);
+  }, 90);
 
   recalc(); renderAll();
 })();

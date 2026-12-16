@@ -100,7 +100,8 @@
     const mins = m === 1 ? t('tutMin1') : t('tutMinN', { n: m }), p = { x: NIP_MULT, m: mins };
     ov.innerHTML = `<div class="ib" role="dialog" aria-modal="true"><div class="ii">${STEPS[i][0] === 'wheel' ? wheelIcon() : STEPS[i][0]}</div><h3>${esc(t(STEPS[i][1] + 'T', p))}</h3><p>${esc(t(STEPS[i][1], p))}</p><div class="tdots">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="ia">${last ? '' : `<button data-ts="1">${t('tutSkip')}</button>`}<button class="go" data-tn="${i + 1}">${last ? t('tutStart') : t('tutNext')}</button></div></div>`;
     ov.hidden = false; S.tut = 1; save();
-    ov.querySelector('.ib').animate([{ transform: `translateX(${dir * 70}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    ov.querySelectorAll('.ib > .ii, .ib > h3, .ib > p').forEach(el => el.animate([{ transform: `translateX(${dir * 115}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.25,.8,.25,1)' }));
+    ov.querySelector('.ib').style.cssText = 'overflow-x:hidden;min-height:360px';
   }
 
   ov.addEventListener('click', e => {

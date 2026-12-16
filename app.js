@@ -381,7 +381,7 @@ function tiberioSVG() { // Tiberio (in memory): tabby & white, notched left ear,
 <g class="halo"><ellipse cx="100" cy="6" rx="30" ry="8" fill="none" stroke="#fff0a8" stroke-opacity=".45" stroke-width="11"/><ellipse cx="100" cy="6" rx="30" ry="8" fill="none" stroke="#ffd45e" stroke-width="5"/></g></svg>`;
 }
 function pawsFor(f, d, mark) {
-  let h = `<path d="M68 146C78 134 122 134 132 146L130 200H70Z" fill="#fff" opacity=".22"/>`;
+  let h = '';
   [68, 106].forEach((x, k) => {
     h += `<rect x="${x}" y="166" width="26" height="34" rx="13" fill="${mark === 'patch' && k ? d : f}" stroke="#2b1a3a" stroke-opacity=".22" stroke-width="2"/>`;
     if (mark === 'stripe') h += `<path d="M${x + 4} 174q9 4 18 0M${x + 4} 182q9 4 18 0" stroke="${d}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
@@ -393,7 +393,7 @@ function pawsFor(f, d, mark) {
 }
 function catSVG(i) {
   if (CATS[i].o.custom === 'tiberio') return tiberioSVG();
-  const c = CATS[i], o = c.o, f = c.fur, d = o.mc || '#3d2547', fat = o.fat || 40, eye = o.eye || '#3d2547', earC = o.mark === 'mask' ? d : f, hs = o.mark === 'patch' ? '#fff' : '#3d2547';
+  const c = CATS[i], o = c.o, f = c.fur, d = o.mc || '#3d2547', fat = 40, eye = o.eye || '#3d2547', earC = o.mark === 'mask' ? d : f, hs = o.mark === 'patch' ? '#fff' : '#3d2547';
   const ears = o.ear === 'r' ? `<circle cx="62" cy="46" r="22" fill="${earC}"/><circle cx="138" cy="46" r="22" fill="${earC}"/><circle cx="62" cy="48" r="12" fill="#ffb3c1"/><circle cx="138" cy="48" r="12" fill="#ffb3c1"/>`
     : o.ear === 't' ? `<polygon points="48,76 40,-4 98,46" fill="${earC}"/><polygon points="152,76 160,-4 102,46" fill="${earC}"/><polygon points="54,60 50,16 82,46" fill="#ffb3c1"/><polygon points="146,60 150,16 118,46" fill="#ffb3c1"/>`
     : `<polygon points="50,72 54,16 98,48" fill="${earC}"/><polygon points="150,72 146,16 102,48" fill="${earC}"/><polygon points="60,58 62,32 84,48" fill="#ffb3c1"/><polygon points="140,58 138,32 116,48" fill="#ffb3c1"/>`;
