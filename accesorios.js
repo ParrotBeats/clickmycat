@@ -14,6 +14,18 @@
     [['Gorra deportiva', 'Sports cap', P('M62 56q0-34 38-34t38 34z', '#d63c3c') + P('M118 50q40-4 46 10-26 6-48-1z', '#8f2222') + C(100, 23, 5, '#fff')], ['Capa de héroe', 'Hero cape', L('M68 143q32 18 64 0', '#8d1236', 9) + C(100, 153, 9, '#ffd34d') + C(100, 153, 4, '#c81d4e'), P('M68 132Q28 148 10 196Q28 186 40 199Q58 188 74 200Q100 190 126 200Q142 188 160 199Q172 186 190 196Q172 148 132 132Z', '#d61f52', 'stroke="#8d1236" stroke-width="4" stroke-linejoin="round"')]],
     [['Boina', 'Beret', '<ellipse cx="92" cy="44" rx="42" ry="17" fill="#7b2d43" transform="rotate(-10 92 44)"/>' + L('M90 28l-3-10', '#7b2d43', 5)], ['Babero de pececito', 'Fish bib', P('M68 144Q100 164 132 144Q150 190 100 195Q50 190 68 144Z', '#fff', 'stroke="#ff5c8a" stroke-width="6"') + P('M68 144l-18-8 4 18zM132 144l18-8-4 18z', '#ff5c8a') + C(68, 144, 6, '#d92c70') + C(132, 144, 6, '#d92c70') + P('M80 174q16-18 34 0-18 18-34 0zM112 174l13-11v22z', '#2a9fd6') + C(89, 172, 2.5, '#fff')]],
     [['Moño de lunares', 'Polka bow', P('M100 46L68 28q-8 18 0 36zM100 46l32-18q8 18 0 36z', '#ff5c9a') + C(76, 40, 3, '#fff') + C(78, 54, 3, '#fff') + C(124, 40, 3, '#fff') + C(122, 54, 3, '#fff') + C(100, 46, 9, '#d92c70')], ['Medalla', 'Medal', L('M72 144L100 162', '#3566d6', 9) + L('M128 144L100 162', '#e5484d', 9) + C(100, 167, 13, '#ffd34d') + C(100, 167, 9, '#e5a400') + P('M100 159l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z', '#fff3b0')]]
+    ,
+    // gatos 11 al 20. El 5.º dato (1) pone las patas delante de la prenda
+    [['Corona real', 'Royal crown', P('M70 54l-6-38 20 18 16-28 16 28 20-18-6 38Z', '#ffd34d', 'stroke="#b8860b" stroke-width="3" stroke-linejoin="round"') + C(100, 44, 6, '#e5484d') + C(82, 46, 4, '#2a9fd6') + C(118, 46, 4, '#2a9fd6')], ['Amuleto de rubí', 'Ruby amulet', L('M66 143Q100 178 134 143', '#e5a400', 5) + P('M100 154l15 13-15 19-15-19z', '#d61f52', 'stroke="#ffd34d" stroke-width="4"')]],
+    [['Sombrero de mago', 'Wizard hat', P('M66 56Q92 40 100-4q6 36 34 60Z', '#3b2d8f') + '<ellipse cx="100" cy="56" rx="48" ry="9" fill="#2c2170"/>' + P('M100 24l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z', '#ffe27a')], ['Cuello de arlequín', 'Jester collar', P('M58 140h84l8 30-24-14-12 24-14-22-14 22-12-24-24 14Z', '#8e44ad') + C(50, 171, 5, '#ffd34d') + C(86, 181, 5, '#ffd34d') + C(114, 181, 5, '#ffd34d') + C(150, 171, 5, '#ffd34d')]],
+    [['Sombrero vaquero', 'Cowboy hat', P('M38 48Q50 66 100 58t62-10Q140 74 100 68T38 48Z', '#8a5a2b') + P('M70 56Q68 16 88 22q12 8 24 0 20-6 18 34Z', '#a06a35') + L('M72 48q28 8 56 0', '#3d2410', 6)], ['Chaleco de sheriff', 'Sheriff vest', P('M62 141Q76 154 90 154L84 190Q62 186 48 172Q46 152 62 141ZM138 141Q124 154 110 154L116 190Q138 186 152 172Q154 152 138 141Z', '#7a4a22') + P('M68 156l3 7 7 1-5 5 1 8-6-4-7 4 2-8-5-5 7-1z', '#ffd34d'), '', 1]],
+    [['Gorro de fiesta', 'Party hat', P('M76 56L100 4l24 52Z', '#ff5c9a') + L('M84 40l28 8M92 24l14 5', '#ffe27a', 6) + C(100, 5, 9, '#4ad7d1')], ['Tirantes', 'Suspenders', L('M72 142L82 188M128 142L118 188', '#e5484d', 9) + C(81, 182, 5, '#ffd34d') + C(119, 182, 5, '#ffd34d')]],
+    [['Sombrero pirata', 'Pirate hat', P('M48 54Q58 40 68 40Q74 10 100 10t32 30q10 0 20 14-52 16-104 0Z', '#1d1b26', 'stroke="#ffd34d" stroke-width="3"') + C(100, 32, 9, '#fff') + L('M88 44l24 8M112 44l-24 8', '#fff', 4)], ['Salvavidas', 'Life ring', '<ellipse cx="100" cy="166" rx="44" ry="21" fill="none" stroke="#fff" stroke-width="17"/><ellipse cx="100" cy="166" rx="44" ry="21" fill="none" stroke="#e5484d" stroke-width="17" stroke-dasharray="26 26"/>', '', 1]],
+    [['Birrete', 'Graduation cap', P('M74 36h52v20q-26 10-52 0Z', '#23202b') + P('M50 30L100 12l50 18-50 18Z', '#34303f') + L('M100 30l40 8v22', '#ffd34d', 4) + C(140, 63, 6, '#ffd34d')], ['Kimono', 'Kimono', P('M62 140Q100 162 138 140Q158 156 154 174Q132 198 100 196T46 174Q42 156 62 140Z', '#e8eef5') + L('M70 144L112 182M130 144L94 178', '#8fa3b8', 6) + L('M50 182q50 16 100 0', '#23202b', 10), '', 1]],
+    [['Gorra con hélice', 'Propeller cap', P('M64 56q2-32 36-32t36 32Z', '#2f6fdd') + P('M100 24q-16 4-18 32h36q-2-28-18-32Z', '#ffd34d') + L('M100 24V12', '#555', 4) + '<ellipse cx="84" cy="11" rx="17" ry="6" fill="#e5484d"/><ellipse cx="116" cy="11" rx="17" ry="6" fill="#35a866"/>'], ['Overol', 'Overalls', P('M74 156h52v12q18 2 28 4-12 26-54 26t-54-26q10-2 28-4Z', '#3f74b5') + L('M76 158L64 142M124 158l12-16', '#3f74b5', 9) + C(80, 162, 4, '#ffd34d') + C(120, 162, 4, '#ffd34d'), '', 1]],
+    [['Cuernos de reno', 'Reindeer antlers', L('M76 54Q62 36 58 10M64 30L44 22M70 42L50 42M124 54q14-18 18-44M136 30l20-8M130 42h20', '#8a5a2b', 8) + L('M72 56q28-10 56 0', '#c0392b', 6)], ['Suéter navideño', 'Holiday sweater', P('M60 138Q100 164 140 138Q158 152 156 170Q138 198 100 198T44 170Q42 152 60 138Z', '#c0392b') + L('M50 176l10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9', '#fff', 4) + L('M60 138Q100 164 140 138', '#2e8b57', 8), '', 1]],
+    [['Casco vikingo', 'Viking helmet', P('M68 46Q38 44 38 10q14 22 36 20ZM132 46q30-2 30-36-14 22-36 20Z', '#f5ead0') + P('M62 58q0-40 38-40t38 40Z', '#9aa4b2') + L('M62 56h76', '#5d6675', 9) + L('M100 20v34', '#5d6675', 7)], ['Escudo', 'Shield', L('M68 142L100 164l32-22', '#6b4a2b', 6) + P('M78 158h44v18q-4 16-22 22-18-6-22-22Z', '#2a7fc0', 'stroke="#dfe6ee" stroke-width="5"') + P('M100 164l5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2z', '#fff')]],
+    [['Flor hawaiana', 'Hibiscus', [[136, 34], [152, 46], [146, 64], [126, 64], [120, 46]].map(a => C(a[0], a[1], 13, '#ff4f6d')).join('') + C(136, 50, 8, '#ffd34d')], ['Collar hawaiano', 'Flower lei', [[62, 142], [70, 156], [83, 166], [100, 170], [117, 166], [130, 156], [138, 142]].map((a, k) => C(a[0], a[1], 10, ['#ff8a5c', '#ffd34d', '#7ed957', '#4ad7d1'][k % 4]) + C(a[0], a[1], 3, '#fff')).join('')]]
   ];
   const st = document.createElement('style');
   st.textContent = `.sil{opacity:.5}.sil *{fill:#1a1330!important;stroke:#ffd45e!important;stroke-width:2!important;stroke-dasharray:4 3}
@@ -28,8 +40,16 @@ body.catnip #bg{visibility:hidden}
   document.head.appendChild(st);
 
   // Partidas avanzadas: los gatos que ya tenían reciben sus accesorios gratis
-  const accs = () => { if (!S.accs) { S.accs = {}; if (S.all > 200) S.cats.forEach((on, i) => { if (on && i < A.length) S.accs[i] = 3; }); } return S.accs; };
-  const has = (i, k) => (accs()[i] || 0) >> k & 1;
+  const accs = () => {
+    if (!S.accs || (S.accVer || 10) < A.length) {
+      const from = S.accs ? (S.accVer || 10) : 0; S.accs = S.accs || {};
+      if (S.all > 200) S.cats.forEach((on, i) => { if (on && i >= from && i < A.length) S.accs[i] = 3; });
+      S.accVer = A.length;
+    }
+    return S.accs;
+  };
+  let showAll = false; // solo para la galería
+  const has = (i, k) => showAll || (accs()[i] || 0) >> k & 1;
   window.accDone = i => i >= A.length || accs()[i] === 3;
   const tag = (i, k, d) => `<g class="${has(i, k) ? '' : 'sil'}">${d}</g>`;
   A.forEach((_, i) => { if (CATS[i].o.custom !== 'tiberio') CATS[i].o.acc = null; });
@@ -39,7 +59,7 @@ body.catnip #bg{visibility:hidden}
     const [head, body] = A[i];
     if (body[3]) s = s.replace(/(<svg[^>]*>)/, (m) => m + tag(i, 1, body[3]));   // lo que va detrás del gato (la capa)
     let g = tag(i, 1, body[2]);
-    if (body[1] === 'Heart T-shirt') { const c = CATS[i].o; g += pawsFor(CATS[i].fur, c.mc || '#3d2547', c.mark); } // las patas van delante de la camisa
+    if (body[1] === 'Heart T-shirt' || body[4]) { const c = CATS[i].o; g += pawsFor(CATS[i].fur, c.mc || '#3d2547', c.mark); } // las patas van delante de la camisa
     return s.replace(/<\/svg>\s*$/, g + tag(i, 0, head[2]) + '</svg>');
   };
   // Ícono de Mejoras: el mismo accesorio que se va a poner el gato
@@ -98,6 +118,16 @@ body.catnip #bg{visibility:hidden}
     c.style.left = Math.random() * 88 + '%'; rain.appendChild(c);
     c.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${innerHeight + 90}px) rotate(${Math.random() * 360}deg)` }], 1300 + Math.random() * 1200).onfinish = () => c.remove();
   }, 90);
+
+  // Galería para revisar diseños: abrir index.html?galeria (no desbloquea nada)
+  if (/[?&]galeria/.test(location.search)) {
+    const g = document.createElement('div');
+    g.style.cssText = 'position:fixed;inset:0;z-index:500;overflow:auto;background:#221a3d;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:10px;align-content:start';
+    showAll = true;
+    g.innerHTML = CATS.map((c, i) => `<div style="background:#ffffff12;border-radius:14px;padding:6px;text-align:center;color:#fff;font-weight:800;font-size:13px;animation:accin .4s ease-out">#${i + 1} ${c.name}${A[i] ? '' : '<br><small style="opacity:.6">sin accesorios aún</small>'}<div>${catSVG(i).replace('<svg', '<svg style="width:100%;height:150px"')}</div></div>`).join('');
+    showAll = false;
+    document.body.appendChild(g);
+  }
 
   recalc(); renderAll();
 })();

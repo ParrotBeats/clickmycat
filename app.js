@@ -251,7 +251,7 @@ const gm = () => 1 + HALO_BONUS * S.halos;   // global Halo multiplier
 const haloTotal = all => Math.max(0, Math.floor(HALO_PER_ORDER * Math.log10(Math.max(1, all / HALO_DIV))));
 const haloNeed = n => HALO_DIV * Math.pow(10, n / HALO_PER_ORDER); // all-time coins needed to own n halos
 const haloGain = () => Math.max(0, haloTotal(S.all) - S.halos);
-const accF = i => i >= 10 || (!S.accs && S.all > 200) ? 1 : 0.8 + 0.1 * ((((S.accs || {})[i] || 0) & 1) + (((S.accs || {})[i] || 0) >> 1 & 1));
+const accF = i => i >= 20 || (S.all > 200 && i >= (S.accVer || (S.accs ? 10 : 0))) ? 1 : 0.8 + 0.1 * ((((S.accs || {})[i] || 0) & 1) + (((S.accs || {})[i] || 0) >> 1 & 1));
 const prod = (i, j) => accF(i) * CATS[i].cps[j] * (1 + 0.01 * S.upg[j]) * gm() * msMult(S.own[i][j]);
 const bCost1 = (i, j) => CATS[i].cost[j] * Math.pow(GROWTH, S.own[i][j]);
 function bulk(i, j, mode) { // price of buying n units at once (geometric series); mode: 1 | 10 | 100 | 'max'
