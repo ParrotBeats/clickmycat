@@ -29,7 +29,7 @@
     Array.from({ length: m }, (_, p) => p - (m - 1) / 2).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).forEach(x => SLOTS.push({ r, x }));
   }
 
-  const catDone = i => BUILDINGS.every((_, j) => S.own[i][j] >= CAP);
+  const catDone = i => BUILDINGS.every((_, j) => S.own[i][j] >= CAP) && (!window.accDone || accDone(i));
 
   renderPile = function () {
     let h = '';
