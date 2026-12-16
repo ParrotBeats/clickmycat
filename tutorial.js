@@ -73,7 +73,8 @@
   // ---------- Ventana de información (propia, queda por encima de todo)
   const ov = document.createElement('div'); ov.id = 'infoOv'; ov.hidden = true; document.body.appendChild(ov);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const close = () => { ov.hidden = true; ov.innerHTML = ''; };
+  let tutI = -1;
+  const close = () => { tutI = -1; ov.hidden = true; ov.innerHTML = ''; };
 
   const KEYS = { wl: 'Wl', tt: 'Tt', c4: 'C4', ws: 'Ws', dp: 'Dp', dm: 'Dm', sd: 'Sd', wheel: 'Wheel' };
   // La ruleta siempre se dibuja con el diseño del propio juego (el del botón de la izquierda), nunca con un emoji
@@ -85,6 +86,7 @@
     return t('info' + KEYS[key], v);
   }
   function showInfo(key) {
+    tutI = -1;
     const icon = key === 'wheel' ? wheelIcon() : { wl: '🐱', tt: '🐭', c4: '🔴', ws: '🔍', dp: '🔲', dm: '👑', sd: '🔢' }[key], name = t('infoName' + KEYS[key]);
     ov.innerHTML = `<div class="ib" role="dialog" aria-modal="true"><div class="ii">${icon}</div><h3>${esc(name)}</h3>${infoText(key).split('|').map(l => `<p>${esc(l)}</p>`).join('')}<div class="ia"><button class="go" data-ic="1">${t('infoOk')}</button></div></div>`;
     ov.hidden = false;
@@ -93,6 +95,7 @@
   // ---------- Tutorial
   const STEPS = [['🐱', 'tut1'], ['🛒', 'tut2'], ['🌿', 'tut3'], ['wheel', 'tut4']];
   function showTut(i) {
+    tutI = i;
     const last = i === STEPS.length - 1, m = Math.max(1, Math.round(NIP_SECONDS / 60));
     const mins = m === 1 ? t('tutMin1') : t('tutMinN', { n: m }), p = { x: NIP_MULT, m: mins };
     ov.innerHTML = `<div class="ib" role="dialog" aria-modal="true"><div class="ii">${STEPS[i][0] === 'wheel' ? wheelIcon() : STEPS[i][0]}</div><h3>${esc(t(STEPS[i][1] + 'T', p))}</h3><p>${esc(t(STEPS[i][1], p))}</p><div class="tdots">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="ia">${last ? '' : `<button data-ts="1">${t('tutSkip')}</button>`}<button class="go" data-tn="${i + 1}">${last ? t('tutStart') : t('tutNext')}</button></div></div>`;
@@ -104,9 +107,43 @@
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ic) return close();
     if (b.dataset.ts) return close();
-    if (b.dataset.tn !== undefined) { const n = +b.dataset.tn; return n >= STEPS.length ? close() : showTut(n); }
+    if (b.dataset.tn !== undefined) { const n = +b.dataset.tn; if (n < STEPS.length) return showTut(n); close(); coachStart(); }
   });
   document.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape' || e.key === 'Enter') close(); }, true); // con la ventana abierta no se escribe en el juego
+
+  // ---------- Deslizar entre los pasos del tutorial
+  let sx = null;
+  ov.addEventListener('pointerdown', e => { sx = e.clientX; });
+  ov.addEventListener('pointerup', e => { if (sx === null || tutI < 0) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) < 45) return; const n = tutI + (dx < 0 ? 1 : -1); if (n >= 0 && n < STEPS.length) showTut(n); });
+  st.textContent += '#infoOv .ib{touch-action:pan-y;user-select:none}#coach{position:fixed;inset:0;z-index:140;pointer-events:none}#coach .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}@keyframes tapH{50%{transform:translateY(12px) scale(.88)}}#coach .m{position:fixed;left:8%;right:8%;top:34%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center}#coach button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}';
+
+  // ---------- Manito guía: espera a que el jugador haga cada acción
+  Object.assign(I18N.es, { coCat: '¡Toca el gato para ganar monedas!', coShop: 'Abre la Tienda y compra comida', coUpg: 'Ahora entra a Mejoras y mejora tus toques', coNip: '¡Usa el Catnip para producir x{x}!', coMore: 'Junta más monedas tocando el gato', coSkip: 'Cerrar guía' });
+  Object.assign(I18N.en, { coCat: 'Tap the cat to earn coins!', coShop: 'Open the Shop and buy food', coUpg: 'Now open Upgrades and boost your taps', coNip: 'Use Catnip to produce x{x}!', coMore: 'Tap the cat to get more coins', coSkip: 'Close guide' });
+  const co = document.createElement('div'); co.id = 'coach'; co.hidden = true; document.body.appendChild(co);
+  co.innerHTML = '<div class="m"><span></span><button></button></div><div class="h">👆</div>';
+  const stl = document.createElement('style'); stl.textContent = '#coach[hidden]{display:none}'; document.head.appendChild(stl);
+  const owned = () => S.own[S.cur].reduce((a, b) => a + b, 0);
+  let base0 = null, nipUsed = false;
+  function coachStart() { S.coach = 0; base0 = null; nipUsed = false; save(); }
+  const stopCoach = () => { S.coach = -1; co.hidden = true; save(); };
+  co.querySelector('button').addEventListener('click', stopCoach);
+  const nipEl = () => document.querySelector('#nipMain');
+  document.addEventListener('click', e => { const n = nipEl(); if (S.coach === 3 && n && n.contains(e.target)) nipUsed = true; }, true);
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); if (!r.width) return false; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && el.contains(h); };
+  setInterval(() => {
+    if (!(S.coach >= 0) || busy()) { co.hidden = true; return; }
+    if (!base0) base0 = { own: owned(), paw: S.paw };
+    const cat = $('catBtn'); let el = cat, key = 'coCat';
+    const buy = (tab, sel, k) => { const b = document.querySelector(sel); key = k; if (!seen(b)) el = document.querySelector('[data-tab="' + tab + '"]'); else if (b.classList.contains('can')) el = b; else { el = cat; key = 'coMore'; } };
+    if (S.coach === 0) { if (S.coins >= 15 || owned() > base0.own) S.coach = 1; }
+    if (S.coach === 1) { if (owned() > base0.own) S.coach = 2; else buy('shop', '[data-b="0"]', 'coShop'); }
+    if (S.coach === 2) { if (S.paw > base0.paw || S.paw >= PAW_MAX) S.coach = 3; else buy('upg', '[data-k="paw"]', 'coUpg'); }
+    if (S.coach === 3) { el = nipEl(); key = 'coNip'; if (nipUsed || !el) return stopCoach(); }
+    const r = el && el.getBoundingClientRect(); if (!r || !r.width) { co.hidden = true; return; }
+    co.hidden = false; co.querySelector('span').textContent = t(key, { x: NIP_MULT }); co.querySelector('button').textContent = t('coSkip');
+    const h = co.querySelector('.h'); h.style.left = Math.min(innerWidth - 55, r.left + r.width / 2 - 18) + 'px'; h.style.top = Math.min(innerHeight - 65, r.top + r.height / 2) + 'px';
+  }, 300);
 
   // ---------- Botones "i" (información) en cada minijuego y en la ruleta
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-info]'); if (b) { e.stopPropagation(); showInfo(b.dataset.info); } }, true);
