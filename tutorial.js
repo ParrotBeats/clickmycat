@@ -95,15 +95,25 @@
   // ---------- Tutorial
   const STEPS = [['🐱', 'tut1'], ['🛒', 'tut2'], ['🌿', 'tut3'], ['wheel', 'tut4']];
   function showTut(i) {
-    const dir = i < tutI ? -1 : 1, old = tutI >= 0 && !ov.hidden ? ov.querySelector('.tc') : null; tutI = i;
-    const last = i === STEPS.length - 1, m = Math.max(1, Math.round(NIP_SECONDS / 60));
-    const mins = m === 1 ? t('tutMin1') : t('tutMinN', { n: m }), p = { x: NIP_MULT, m: mins };
-    ov.innerHTML = `<div class="ib tut" role="dialog" aria-modal="true"><div class="tcw"><div class="tc"><div class="ii">${STEPS[i][0] === 'wheel' ? wheelIcon() : STEPS[i][0]}</div><h3>${esc(t(STEPS[i][1] + 'T', p))}</h3><p>${esc(t(STEPS[i][1], p))}</p></div></div><div class="tdots">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="ia"><button data-ts="1" style="display:${last ? 'none' : 'block'}">${t('tutSkip')}</button><button class="go" style="${last ? 'flex:0 0 70%;margin:0 auto' : ''}" data-tn="${i + 1}">${last ? t('tutStart') : t('tutNext')}</button></div></div>`;
-    ov.hidden = false; S.tut = 1; save();
-    // el texto anterior sale por un lado y el nuevo entra por el otro
-    const now = ov.querySelector('.tc'), mv = { duration: 550, easing: 'ease-in-out' };
-    now.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: 'translateX(0)' }], mv);
-    if (old) { now.parentNode.appendChild(old); old.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-dir * 100}%)` }], mv).onfinish = () => old.remove(); }
+    let trk = ov.querySelector('.trk');
+    if (!trk || ov.hidden) {
+      const m = Math.max(1, Math.round(NIP_SECONDS / 60)), p = { x: NIP_MULT, m: m === 1 ? t('tutMin1') : t('tutMinN', { n: m }) };
+      ov.innerHTML = `<div class="ib tut" role="dialog" aria-modal="true"><div class="trk">${STEPS.map(st => `<div class="tc"><div class="tcin"><div class="ii">${st[0] === 'wheel' ? wheelIcon() : st[0]}</div><h3>${esc(t(st[1] + 'T', p))}</h3><p>${esc(t(st[1], p))}</p></div></div>`).join('')}</div><button class="ar l">‹</button><button class="ar r">›</button><div class="tdots">${STEPS.map(() => '<i></i>').join('')}</div><div class="ia"><button data-ts="1">${t('tutSkip')}</button><button class="go"></button></div></div>`;
+      ov.hidden = false; S.tut = 1; save();
+      trk = ov.querySelector('.trk');
+      trk.addEventListener('scroll', () => paintTut(Math.round(trk.scrollLeft / trk.clientWidth)), { passive: true });
+      trk.animate([{ transform: 'translateX(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 450);
+    }
+    trk.scrollTo({ left: i * trk.clientWidth, behavior: 'smooth' });
+    paintTut(i);
+  }
+  function paintTut(i) {
+    tutI = i; const last = i === STEPS.length - 1;
+    ov.querySelectorAll('.tdots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    const go = ov.querySelector('.go'); go.dataset.tn = i + 1; go.textContent = last ? t('tutStart') : t('tutNext'); go.style.cssText = last ? 'flex:0 0 70%;margin:0 auto' : '';
+    ov.querySelector('[data-ts]').style.display = last ? 'none' : 'block';
+    const l = ov.querySelector('.ar.l'), r = ov.querySelector('.ar.r');
+    l.dataset.tn = i - 1; r.dataset.tn = i + 1; l.style.visibility = i ? 'visible' : 'hidden'; r.style.visibility = last ? 'hidden' : 'visible';
   }
 
   ov.addEventListener('click', e => {
@@ -116,10 +126,7 @@
   document.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape' || e.key === 'Enter') close(); }, true); // con la ventana abierta no se escribe en el juego
 
   // ---------- Deslizar entre los pasos del tutorial
-  let sx = null;
-  ov.addEventListener('pointerdown', e => { sx = e.clientX; });
-  ov.addEventListener('pointerup', e => { if (sx === null || tutI < 0) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) < 45) return; const n = tutI + (dx < 0 ? 1 : -1); if (n >= 0 && n < STEPS.length) showTut(n); });
-  st.textContent += '#infoOv .ib{touch-action:pan-y;user-select:none}#infoOv .ib.tut{display:flex;flex-direction:column;height:min(440px,90dvh);overflow:hidden}#infoOv .tcw{flex:1;min-height:0;position:relative;overflow:hidden}#infoOv .tc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;overflow:auto}#coach{position:fixed;inset:0;z-index:140;pointer-events:none}#coach .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}@keyframes tapH{50%{transform:translateY(12px) scale(.88)}}#coach .m{position:fixed;left:8%;right:8%;top:34%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center}#coach button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}';
+  st.textContent += '#infoOv .ib{user-select:none}#infoOv .ib.tut{display:flex;flex-direction:column;height:min(440px,90dvh);overflow:hidden}#infoOv .tcw{flex:1;min-height:0;position:relative;overflow:hidden}#infoOv .tc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;overflow:auto}#infoOv .ib.tut{position:relative}#infoOv .trk{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y}#infoOv .trk .tc{position:static;flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column}#infoOv .tcin{margin:auto 0;padding:0 26px}#infoOv .ar{position:absolute;top:40%;width:34px;height:52px;border-radius:12px;background:#ffffff1c;color:#fff;font-size:28px;font-weight:900}#infoOv .ar.l{left:6px}#infoOv .ar.r{right:6px}#coach{position:fixed;inset:0;z-index:140;pointer-events:none}#coach .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}@keyframes tapH{50%{transform:translateY(12px) scale(.88)}}#coach .m{position:fixed;left:8%;right:8%;top:34%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center}#coach button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}';
 
   // ---------- Manito guía: espera a que el jugador haga cada acción
   Object.assign(I18N.es, { coSkip: 'Cerrar guía',

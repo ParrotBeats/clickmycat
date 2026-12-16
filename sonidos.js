@@ -216,7 +216,7 @@
   function flush() {
     qt = 0; const ev = q; q = [];
     try {
-      const g = game(), has = k => ev.some(e => e.k === k), n0 = owned(), newCat = n0 > prevOwned; prevOwned = n0;
+      const g = game(), has = k => ev.some(e => e.k === k), n0 = owned(), newCat = n0 > prevOwned || Date.now() - (window.newCatAt || 0) < 800; prevOwned = n0;
       const modal = !el('modal').hidden, asc = !el('asc').hidden, hasCash = has('cash'), hasFan = has('fan'), hasCrit = has('crit');
       // Al comprar Catnip suena solo su canción (sin "compra" ni "botón" encima)
       const nipBuy = document.body.classList.contains('nipwait') && lastClick && performance.now() - lastClick.t < 900 && lastClick.el.closest && lastClick.el.closest('#nipMain,#buyNip');
