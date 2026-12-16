@@ -380,6 +380,17 @@ function tiberioSVG() { // Tiberio (in memory): tabby & white, notched left ear,
 <path d="M64 108h-30M64 116l-26 9M136 108h30M136 116l26 9M64 100l-24-6M136 100l24-6" stroke="#fff" stroke-opacity=".85" stroke-width="1.8" stroke-linecap="round"/>
 <g class="halo"><ellipse cx="100" cy="6" rx="30" ry="8" fill="none" stroke="#fff0a8" stroke-opacity=".45" stroke-width="11"/><ellipse cx="100" cy="6" rx="30" ry="8" fill="none" stroke="#ffd45e" stroke-width="5"/></g></svg>`;
 }
+function pawsFor(f, d, mark) {
+  let h = `<path d="M68 146C78 134 122 134 132 146L130 200H70Z" fill="#fff" opacity=".22"/>`;
+  [68, 106].forEach((x, k) => {
+    h += `<rect x="${x}" y="166" width="26" height="34" rx="13" fill="${mark === 'patch' && k ? d : f}" stroke="#2b1a3a" stroke-opacity=".22" stroke-width="2"/>`;
+    if (mark === 'stripe') h += `<path d="M${x + 4} 174q9 4 18 0M${x + 4} 182q9 4 18 0" stroke="${d}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    if (mark === 'spots') h += `<circle cx="${x + 9}" cy="177" r="4" fill="${d}"/><circle cx="${x + 18}" cy="185" r="3" fill="${d}"/>`;
+    if (mark === 'mask') h += `<path d="M${x} 187h26q-2 13-13 13t-13-13z" fill="${d}" opacity=".85"/>`;
+    h += `<path d="M${x + 9} 191v7M${x + 17} 191v7" stroke="#2b1a3a" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/>`;
+  });
+  return h;
+}
 function catSVG(i) {
   if (CATS[i].o.custom === 'tiberio') return tiberioSVG();
   const c = CATS[i], o = c.o, f = c.fur, d = o.mc || '#3d2547', fat = o.fat || 40, eye = o.eye || '#3d2547', earC = o.mark === 'mask' ? d : f, hs = o.mark === 'patch' ? '#fff' : '#3d2547';
@@ -409,7 +420,7 @@ function catSVG(i) {
   const back = (o.aura ? `<circle cx="100" cy="110" r="92" fill="${f}" opacity=".22"/>` : '') + (o.wings ? '<path d="M48 130q-52-8-44-62q30 6 52 36zM152 130q52-8 44-62q-30 6-52 36z" fill="#fff" opacity=".85"/>' : '');
   const wh = 'stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"';
   return `<svg class="cat-svg" viewBox="0 0 200 200">${back}<path class="tail" d="M150 165c34-4 38-42 14-54" stroke="${f}" stroke-width="15" fill="none" stroke-linecap="round"/>
-<ellipse cx="100" cy="158" rx="${fat + 16}" ry="${fat}" fill="${f}"/><path d="M68 146C78 134 122 134 132 146L130 200H70Z" fill="#fdfcff"/><rect x="68" y="168" width="26" height="32" rx="13" fill="#fdfcff"/><rect x="106" y="168" width="26" height="32" rx="13" fill="#fdfcff"/><path d="M77 190v6M85 190v6M115 190v6M123 190v6" stroke="#d9d4e6" stroke-width="1.5" stroke-linecap="round"/>${ears}<circle cx="100" cy="95" r="56" fill="${f}"/>${fluff}${mark}
+<ellipse cx="100" cy="158" rx="${fat + 16}" ry="${fat}" fill="${f}"/>${pawsFor(f, d, o.mark)}${ears}<circle cx="100" cy="95" r="56" fill="${f}"/>${fluff}${mark}
 <g class="eyes-open"><circle cx="78" cy="92" r="10" fill="${eye}"/><circle cx="122" cy="92" r="10" fill="${eye}"/><circle cx="78" cy="93" r="5.5" fill="#1b1021"/><circle cx="122" cy="93" r="5.5" fill="#1b1021"/><circle cx="75" cy="88" r="3" fill="#fff"/><circle cx="119" cy="88" r="3" fill="#fff"/></g>
 <g class="eyes-happy"><path d="M66 95q12-16 24 0M110 95q12-16 24 0" stroke="${hs}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
 <ellipse class="cheeks" cx="60" cy="110" rx="10" ry="6" fill="#ff6f9c"/><ellipse class="cheeks" cx="140" cy="110" rx="10" ry="6" fill="#ff6f9c"/>

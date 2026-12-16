@@ -10,7 +10,7 @@
     [['Audífonos', 'Headphones', L('M46 92Q46 34 100 34t54 58', '#30343f', 8) + P('M34 80h18v36H34zM148 80h18v36h-18z', '#22c1c3', 'rx="8"')], ['Corbatín dorado', 'Golden bow tie', P('M100 154l-22-12v26zM100 154l22-12v26z', '#f5b301') + C(100, 154, 6, '#8a5a00')]],
     [['Corona de flores', 'Flower crown', L('M60 58Q100 34 140 58', '#4f9d4a', 5) + [[64, 55, '#ff8fb1'], [82, 46, '#fff'], [100, 43, '#ffd34d'], [118, 46, '#b08cff'], [136, 55, '#ff8a5c']].map(a => C(a[0], a[1], 9, a[2]) + C(a[0], a[1], 3, '#7a4a00')).join('')], ['Camiseta con corazón', 'Heart T-shirt', P('M66 144q34 16 68 0l16 20-14 8-4-6v22H68v-22l-4 6-14-8z', '#6c5ce7') + P('M100 182l-11-11q-4-9 5-9 4 0 6 4 2-4 6-4 9 0 5 9z', '#ff9ec4')]],
     [['Sombrero de copa', 'Top hat', P('M76 6h48v42H76z', '#23202b') + P('M60 46h80v9H60z', '#23202b') + P('M76 34h48v9H76z', '#c0392b')], ['Corbata', 'Necktie', P('M92 142h16l-4 10 8 28-12 12-12-12 8-28z', '#14845c') + L('M94 164l12-6M93 176l14-7', '#bdf5dc', 3)]],
-    [['Gorro de chef', 'Chef hat', C(80, 26, 17, '#fff') + C(120, 26, 17, '#fff') + C(100, 16, 20, '#fff') + P('M74 28h52v26H74z', '#fff', 'stroke="#ddd"')], ['Collar de perlas', 'Pearl necklace', [66, 77, 88, 100, 112, 123, 134].map((x, k) => C(x, [142, 148, 152, 154, 152, 148, 142][k], 6, '#fdf6ec')).join('')]],
+    [['Gorro de chef', 'Chef hat', C(80, 26, 17, '#fff') + C(120, 26, 17, '#fff') + C(100, 16, 20, '#fff') + P('M74 28h52v26H74z', '#fff', 'stroke="#ddd"')], ['Collar de perlas', 'Pearl necklace', [66, 77, 88, 100, 112, 123, 134].map((x, k) => C(x, [142, 148, 152, 154, 152, 148, 142][k], 6, '#f7c6e0" stroke="#8e5aa8')).join('')]],
     [['Gorra deportiva', 'Sports cap', P('M62 56q0-34 38-34t38 34z', '#d63c3c') + P('M118 50q40-4 46 10-26 6-48-1z', '#8f2222') + C(100, 23, 5, '#fff')], ['Capa de héroe', 'Hero cape', P('M68 142q-32 22-34 54l30-10 6-30zM132 142q32 22 34 54l-30-10-6-30z', '#c81d4e') + L('M68 143q32 14 64 0', '#8d1236', 6) + C(100, 151, 7, '#ffd34d')]],
     [['Boina', 'Beret', '<ellipse cx="92" cy="44" rx="42" ry="17" fill="#7b2d43" transform="rotate(-10 92 44)"/>' + L('M90 28l-3-10', '#7b2d43', 5)], ['Babero de pececito', 'Fish bib', P('M70 142q30 12 60 0 4 44-30 44t-30-44z', '#bfe6ff') + P('M84 164q14-14 28 0-14 14-28 0zM112 164l10-8v16z', '#2a7fc0')]],
     [['Moño de lunares', 'Polka bow', P('M100 46L68 28q-8 18 0 36zM100 46l32-18q8 18 0 36z', '#ff5c9a') + C(76, 40, 3, '#fff') + C(78, 54, 3, '#fff') + C(124, 40, 3, '#fff') + C(122, 54, 3, '#fff') + C(100, 46, 9, '#d92c70')], ['Medalla', 'Medal', L('M74 142l26 26 26-26', '#3566d6', 8) + C(100, 176, 13, '#ffd34d') + C(100, 176, 6, '#e5a400')]]
@@ -22,13 +22,13 @@
 [data-cat]{position:relative}
 #crain{position:absolute;inset:0;pointer-events:none;overflow:hidden}#crain span{position:absolute;top:-40px}#crain svg{width:100%;height:100%}
 body.catnip #bg{visibility:hidden}
-.accbuy{display:flex;gap:8px}.accbuy button{flex:1;animation:accin .35s ease-out}@keyframes accin{from{opacity:0;transform:translateY(8px)}}`;
+.accrow{animation:accin .35s ease-out}@keyframes accin{from{opacity:0;transform:translateY(8px)}}`;
   document.head.appendChild(st);
 
   // Partidas avanzadas: los gatos que ya tenían reciben sus accesorios gratis
-  if (!S.accs) { S.accs = {}; if (S.all > 200) S.cats.forEach((on, i) => { if (on && i < A.length) S.accs[i] = 3; }); save(); }
-  const has = (i, k) => (S.accs[i] || 0) >> k & 1;
-  window.accDone = i => i >= A.length || S.accs[i] === 3;
+  const accs = () => { if (!S.accs) { S.accs = {}; if (S.all > 200) S.cats.forEach((on, i) => { if (on && i < A.length) S.accs[i] = 3; }); } return S.accs; };
+  const has = (i, k) => (accs()[i] || 0) >> k & 1;
+  window.accDone = i => i >= A.length || accs()[i] === 3;
   A.forEach((_, i) => { if (CATS[i].o.custom !== 'tiberio') CATS[i].o.acc = null; });
   const _cat = catSVG;
   catSVG = function (i) {
@@ -37,19 +37,25 @@ body.catnip #bg{visibility:hidden}
     return s.replace(/<\/svg>\s*$/, g + '</svg>');
   };
 
-  const _shop = renderShop;
-  renderShop = function () {
-    _shop(); const i = S.cur; if (isPv() || !A[i] || S.accs[i] === 3) return;
+  // Accesorios en Mejoras; las mejoras de toque al máximo quedan debajo de todo
+  const _upg = renderUpg;
+  renderUpg = function () {
+    _upg(); const i = S.cur; if (isPv() || !A[i]) return;
     const es = S.lang === 'es';
-    $('tab-shop').insertAdjacentHTML('afterbegin', `<div class="card accbuy">${[0, 1].filter(k => !has(i, k)).map(k => `<button class="buy ${S.diamonds >= PRICE ? 'can' : ''}" data-acc="${k}">${A[i][k][es ? 0 : 1]}<br>💎 ${PRICE} · +10%</button>`).join('')}</div>`);
+    const h = [0, 1].map(k => `<div class="row accrow"><span class="ico">${k ? '🎀' : '🎩'}</span><div class="info"><b>${A[i][k][es ? 0 : 1]}</b><small>${es ? '+10% de producción de este gato' : '+10% production for this cat'}</small></div><button class="buy ${!has(i, k) && S.diamonds >= PRICE ? 'can' : ''}" data-acc="${k}">${has(i, k) ? '✓' : '💎 ' + PRICE}</button></div>`).join('');
+    const max = [...$('tab-upg').querySelectorAll('.row')].find(r => r.textContent.includes('MAX'));
+    max ? max.insertAdjacentHTML('beforebegin', h) : $('tab-upg').insertAdjacentHTML('beforeend', h);
   };
-  $('tab-shop').addEventListener('click', e => {
+  $('tab-upg').addEventListener('click', e => {
     const b = e.target.closest('[data-acc]'); if (!b) return;
     const i = S.cur, k = +b.dataset.acc; if (has(i, k)) return;
     if (S.diamonds < PRICE) return toast(S.lang === 'es' ? 'Te faltan diamantes 💎' : 'Not enough diamonds 💎');
-    S.diamonds -= PRICE; S.accs[i] = (S.accs[i] || 0) | 1 << k; Snd.cash(); recalc(); renderAll(); save(true);
+    S.diamonds -= PRICE; accs()[i] = (accs()[i] || 0) | 1 << k; Snd.cash(); recalc(); renderAll(); save(true);
     $('catBtn').animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], 500);
   });
+  const _rc = renderCat;
+  renderCat = function () { _rc(); renderUpg(); };
+  document.querySelector('[data-tab="upg"]').addEventListener('click', () => renderUpg());
 
   // Pirámides: lo que falta se ve como silueta
   renderPile = function () {

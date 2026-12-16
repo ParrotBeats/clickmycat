@@ -16,7 +16,7 @@
   Object.assign(I18N.es, {
     tutBtn: '❓ Cómo jugar', tutSkip: 'Saltar', tutNext: 'Siguiente', tutStart: '¡A jugar!', infoOk: 'Entendido',
     tut1T: '¡Toca al gato!', tut1: 'Cada toque te da monedas. Toca rápido para hacer combos y ganar más.',
-    tut2T: 'Compra en la Tienda', tut2: 'Con tus monedas compra edificios: comida, premios, juguetes… Cada uno produce monedas solo, ¡incluso cuando no estás jugando! En Mejoras los haces producir todavía más.',
+    tut2T: 'Compra en la Tienda', tut2: 'Con tus monedas compra edificios: comida, premios, juguetes… Cada uno produce monedas solo, ¡incluso cuando no estás jugando! En Mejoras potencias tus toques.',
     tut3T: 'Catnip x{x}', tut3: 'El Catnip multiplica x{x} tu producción y tus toques durante {m}. Se compra con diamantes 💎: úsalo cuando quieras crecer rápido.',
     tut4T: 'Gana diamantes 💎', tut4: 'Juega los minijuegos y gira la ruleta para ganar diamantes (¡y hasta un Catnip gratis!). Con monedas también compras gatos nuevos que producen mucho más.',
     infoWl: 'Adivina la palabra secreta de 6 letras en {n} intentos.|🟩 Verde: la letra está en su lugar.|🟨 Amarilla: está en la palabra, pero en otro lugar.|⬛ Gris: la letra no está en la palabra.|Cuantos menos intentos uses, más 💎 ganas. El botón 💡 Ayuda (con anuncio) revela una letra, y arriba puedes ver las letras que ya descubriste.',
@@ -33,7 +33,7 @@
   Object.assign(I18N.en, {
     tutBtn: '❓ How to play', tutSkip: 'Skip', tutNext: 'Next', tutStart: "Let's play!", infoOk: 'Got it',
     tut1T: 'Tap the cat!', tut1: 'Every tap gives you coins. Tap fast to build combos and earn more.',
-    tut2T: 'Buy in the Shop', tut2: 'Spend your coins on buildings: food, treats, toys… Each one makes coins on its own, even while you are away! In Upgrades you make them produce even more.',
+    tut2T: 'Buy in the Shop', tut2: 'Spend your coins on buildings: food, treats, toys… Each one makes coins on its own, even while you are away! In Upgrades you boost your taps.',
     tut3T: 'Catnip x{x}', tut3: 'Catnip multiplies your production and taps by x{x} for {m}. You buy it with diamonds 💎: use it when you want to grow fast.',
     tut4T: 'Win diamonds 💎', tut4: 'Play the mini-games and spin the wheel to win diamonds (even a free Catnip!). With coins you can also buy new cats that produce much more.',
     infoWl: 'Guess the secret 6-letter word in {n} tries.|🟩 Green: the letter is in the right place.|🟨 Yellow: it is in the word, but somewhere else.|⬛ Grey: the letter is not in the word.|The fewer tries you use, the more 💎 you win. The 💡 Hint button (with an ad) reveals a letter, and at the top you can see the letters you already found.',
@@ -95,11 +95,12 @@
   // ---------- Tutorial
   const STEPS = [['🐱', 'tut1'], ['🛒', 'tut2'], ['🌿', 'tut3'], ['wheel', 'tut4']];
   function showTut(i) {
-    tutI = i;
+    const dir = i < tutI ? -1 : 1; tutI = i;
     const last = i === STEPS.length - 1, m = Math.max(1, Math.round(NIP_SECONDS / 60));
     const mins = m === 1 ? t('tutMin1') : t('tutMinN', { n: m }), p = { x: NIP_MULT, m: mins };
     ov.innerHTML = `<div class="ib" role="dialog" aria-modal="true"><div class="ii">${STEPS[i][0] === 'wheel' ? wheelIcon() : STEPS[i][0]}</div><h3>${esc(t(STEPS[i][1] + 'T', p))}</h3><p>${esc(t(STEPS[i][1], p))}</p><div class="tdots">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="ia">${last ? '' : `<button data-ts="1">${t('tutSkip')}</button>`}<button class="go" data-tn="${i + 1}">${last ? t('tutStart') : t('tutNext')}</button></div></div>`;
     ov.hidden = false; S.tut = 1; save();
+    ov.querySelector('.ib').animate([{ transform: `translateX(${dir * 70}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }
 
   ov.addEventListener('click', e => {
