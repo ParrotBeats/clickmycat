@@ -1,229 +1,170 @@
-<!DOCTYPE html>
-<html lang="en" translate="no" class="notranslate">
-<head>
-<meta charset="UTF-8">
-<meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Purr Tycoon</title>
-<!-- Official Telegram Web Apps SDK -->
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>
-/* AVISO DE ERRORES (solo cuando pruebas en tu red local: localhost o 192.168.x.x). Si un archivo no carga o falla,
-   sale una franja roja arriba con el nombre del archivo y la línea. Tócala para cerrarla. En internet no aparece. */
+/* =====================================================================
+   PURR TYCOON - Tutorial e información de los minijuegos
+   1) TUTORIAL (4 pasos): tocar al gato -> comprar en la Tienda -> Catnip x7 -> diamantes.
+      Sale solo la primera vez que alguien empieza una partida nueva, y siempre se
+      puede volver a ver en Ajustes con el botón "Cómo jugar".
+   2) BOTÓN DE INFORMACIÓN (la "i" arriba a la derecha) en cada minijuego: Palabra secreta,
+      Triki, Alinea 4, Sopa de letras, Puntos y cajas, Damas, Sudoku y la Ruleta. Explica
+      en pocas palabras en qué consiste cada uno.
+   La ruleta SIEMPRE se muestra con el dibujo de la ruleta del propio juego (la que está en el botón de la izquierda).
+   Los textos de abajo se pueden cambiar. Los números (intentos, diamantes, Catnip)
+   se leen del propio juego, así que si cambias la economía el texto se actualiza solo.
+   Este archivo se carga al FINAL (después de movil.js). No toques nada más aquí.
+   ===================================================================== */
 (function () {
-  if (!/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) return;
-  var box = null, n = 0;
-  function add(t) {
-    if (!document.body) return setTimeout(function () { add(t); }, 200);
-    if (!box) { box = document.createElement('div'); box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#b00020;color:#fff;font:12px/1.3 monospace;padding:6px 8px;max-height:30vh;overflow:auto'; box.onclick = function () { box.remove(); box = null; }; document.body.appendChild(box); }
-    if (n++ < 6) { var d = document.createElement('div'); d.textContent = t; box.appendChild(d); }
+  // ---------- Textos (español e inglés)
+  Object.assign(I18N.es, {
+    tutBtn: '❓ Cómo jugar', tutSkip: 'Saltar', tutNext: 'Siguiente', tutStart: '¡A jugar!', infoOk: 'Entendido',
+    tut1T: '¡Toca al gato!', tut1: 'Cada toque te da monedas. Toca rápido para hacer combos y ganar más.',
+    tut2T: 'Compra en la Tienda', tut2: 'Con tus monedas compra edificios: comida, premios, juguetes… Cada uno produce monedas solo, ¡incluso cuando no estás jugando! En Mejoras potencias tus toques.',
+    tut3T: 'Catnip x{x}', tut3: 'El Catnip multiplica x{x} tu producción y tus toques durante {m}. Se compra con diamantes 💎: úsalo cuando quieras crecer rápido.',
+    tut4T: 'Gana diamantes 💎', tut4: 'Juega los minijuegos y gira la ruleta para ganar diamantes (¡y hasta un Catnip gratis!). Con monedas también compras gatos nuevos que producen mucho más.',
+    infoWl: 'Adivina la palabra secreta de 6 letras en {n} intentos.|🟩 Verde: la letra está en su lugar.|🟨 Amarilla: está en la palabra, pero en otro lugar.|⬛ Gris: la letra no está en la palabra.|Cuantos menos intentos uses, más 💎 ganas. El botón 💡 Ayuda (con anuncio) revela una letra, y arriba puedes ver las letras que ya descubriste.',
+    infoTt: 'Eres el gato 🐱 y juegas contra el ratón 🐭. Se turnan para poner su figura en el tablero.|Gana quien consiga 3 en línea: horizontal, vertical o diagonal.|Ganar da 💎{w}; empatar, 💎{d}.',
+    infoC4: 'Toca una columna y una patita deja caer tu ficha 🐱: cae hasta el fondo, o hasta quedar encima de otra ficha (¡la gravedad la baja!). Después juega el ratón 🐭.|Gana quien junte primero 4 fichas en línea: horizontal, vertical o diagonal.|Ganar da 💎{w}; empatar, 💎{d}.',
+    infoWs: 'Encuentra las {n} palabras escondidas en el tablero; están en la lista de abajo.|Pueden estar en horizontal, vertical o diagonal, y también al revés.|Arrastra el dedo sobre las letras, de la primera a la última. Al encontrarlas todas ganas 💎{r}.',
+    infoDp: 'Eres el gato 🐱 (rosa) y el ratón 🐭 es azul. Une dos puntos vecinos: arrastra de uno a otro, o toca uno y luego el otro.|Si cierras una caja, es tuya y juegas otra vez.|Gana quien cierre más cajas de las 20. Ganar da diamantes 💎; empatar da menos.',
+    infoDm: 'Eres el gato 🐱 (abajo) y juegas contra el ratón 🐭. Mueve tus fichas en diagonal, hacia adelante, una casilla.|¡Si puedes saltar sobre una ficha del ratón, tienes que hacerlo! Si tienes varias capturas posibles, tú eliges cuál hacer, pero una vez que empiezas a saltar con una ficha tienes que seguir saltando hasta que ya no pueda.|Al llegar al otro extremo tu ficha se corona 👑: se mueve en diagonal todas las casillas que quiera, también hacia atrás.|Gana quien deja al ratón sin fichas o sin jugadas.|Si el juego se vuelve repetitivo (varias jugadas seguidas sin capturas) puedes pedir tablas 🤝 (el botón aparece solo en ese momento): el ratón acepta si no va ganando. Si la misma posición se repite 3 veces, también es empate.|Ganar da 💎{w}; empatar, 💎{d}.',
+    infoSd: 'Rellena la cuadrícula para que cada fila, cada columna y cada cuadro de 3×3 tenga los números del 1 al 9, sin repetir.|Toca una casilla y luego un número. Al tocar un número se marcan todos los iguales del tablero, y los cuadritos de abajo muestran cuántos te faltan de cada uno.|✏️ Notas para anotar posibilidades pequeñas, ⌫ para borrar y ↩ para deshacer.|Tienes derecho a {x} errores: al siguiente pierdes (con un anuncio puedes tener una última oportunidad).|💡 Ayuda (con anuncio, una cada 1 minuto) revela una casilla.|Ganar da 💎{w}, más 💎{e} si terminas sin errores y 💎{h} si no usas ayudas.',
+    infoWheel: 'Gira la ruleta gratis una vez al día (se reinicia a las 00:00, mira la cuenta atrás de Reinicio) y gana monedas, 💎 diamantes o incluso un Catnip gratis.|Si quieres girar más veces, puedes ver un anuncio (hasta 3 giros extra al día).',
+    infoNameWl: 'Palabra secreta', infoNameTt: 'Triki', infoNameC4: 'Alinea 4', infoNameWs: 'Sopa de letras', infoNameDp: 'Puntos y cajas', infoNameDm: 'Damas', infoNameSd: 'Sudoku', infoNameWheel: 'Ruleta diaria',
+    tutMin1: '1 minuto', tutMinN: '{n} minutos'
+  });
+  Object.assign(I18N.en, {
+    tutBtn: '❓ How to play', tutSkip: 'Skip', tutNext: 'Next', tutStart: "Let's play!", infoOk: 'Got it',
+    tut1T: 'Tap the cat!', tut1: 'Every tap gives you coins. Tap fast to build combos and earn more.',
+    tut2T: 'Buy in the Shop', tut2: 'Spend your coins on buildings: food, treats, toys… Each one makes coins on its own, even while you are away! In Upgrades you boost your taps.',
+    tut3T: 'Catnip x{x}', tut3: 'Catnip multiplies your production and taps by x{x} for {m}. You buy it with diamonds 💎: use it when you want to grow fast.',
+    tut4T: 'Win diamonds 💎', tut4: 'Play the mini-games and spin the wheel to win diamonds (even a free Catnip!). With coins you can also buy new cats that produce much more.',
+    infoWl: 'Guess the secret 6-letter word in {n} tries.|🟩 Green: the letter is in the right place.|🟨 Yellow: it is in the word, but somewhere else.|⬛ Grey: the letter is not in the word.|The fewer tries you use, the more 💎 you win. The 💡 Hint button (with an ad) reveals a letter, and at the top you can see the letters you already found.',
+    infoTt: 'You are the cat 🐱 and you play against the mouse 🐭. You take turns placing your piece on the board.|Whoever gets 3 in a row wins: horizontal, vertical or diagonal.|Winning gives 💎{w}; a draw gives 💎{d}.',
+    infoC4: 'Tap a column and a little paw drops your piece 🐱: it falls to the bottom, or until it lands on top of another piece (gravity pulls it down!). Then the mouse 🐭 plays.|Whoever connects 4 in a row first wins: horizontal, vertical or diagonal.|Winning gives 💎{w}; a draw gives 💎{d}.',
+    infoWs: 'Find the {n} hidden words on the board; they are in the list below.|They can be horizontal, vertical or diagonal, and also backwards.|Drag your finger over the letters, from the first to the last. Find them all to win 💎{r}.',
+    infoDp: 'You are the cat 🐱 (pink) and the mouse 🐭 is blue. Join two neighbouring dots: drag from one to the other, or tap one and then the other.|If you close a box, it is yours and you play again.|Whoever closes more of the 20 boxes wins. Winning gives diamonds 💎; a draw gives less.',
+    infoDm: 'You are the cat 🐱 (bottom) and you play against the mouse 🐭. Move your pieces diagonally forward, one square.|If you can jump over one of the mouse\'s pieces, you must do it! If you have several captures available you choose which one to make, but once a piece starts jumping it must keep jumping until it cannot.|When a piece reaches the far side it is crowned 👑: it can move diagonally as far as it likes, even backwards.|Whoever leaves the mouse with no pieces or no moves wins.|If the game gets repetitive (several moves in a row with no captures) you can offer a draw 🤝 (the button only appears then): the mouse accepts if it is not winning. If the same position appears 3 times, it is also a draw.|Winning gives 💎{w}; a draw gives 💎{d}.',
+    infoSd: 'Fill the grid so every row, every column and every 3×3 box has the numbers 1 to 9, with no repeats.|Tap a square and then a number. Tapping a number highlights all the same numbers on the board, and the little squares below show how many you still need of each.|✏️ Notes to jot down small possibilities, ⌫ to erase and ↩ to undo.|You can make {x} mistakes: the next one loses the game (with an ad you can get one last chance).|💡 Hint (with an ad, one every 1 minute) reveals a square.|Winning gives 💎{w}, plus 💎{e} if you finish with no mistakes and 💎{h} if you use no hints.',
+    infoWheel: 'Spin the wheel for free once a day (it resets at 00:00, see the Reset countdown) and win coins, 💎 diamonds or even a free Catnip.|If you want more spins, you can watch an ad (up to 3 extra spins a day).',
+    infoNameWl: 'Secret Word', infoNameTt: 'Tic-Tac-Toe', infoNameC4: 'Line Up 4', infoNameWs: 'Word Search', infoNameDp: 'Dots & Boxes', infoNameDm: 'Checkers', infoNameSd: 'Sudoku', infoNameWheel: 'Daily Wheel',
+    tutMin1: '1 minute', tutMinN: '{n} minutes'
+  });
+
+  // ---------- Estilos (se agregan solos)
+  const st = document.createElement('style');
+  st.textContent = `
+#infoOv{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:14px;background:#000c}
+#infoOv[hidden]{display:none}
+#infoOv .ib{position:relative;width:min(92vw,380px);max-height:92dvh;overflow:auto;background:linear-gradient(#2a1f4a,#1a1330);border-radius:24px;padding:18px 16px 16px;text-align:center;box-shadow:0 0 40px #7c5cff88;border:2px solid #ffffff22}
+#infoOv .ii{font-size:54px;line-height:1.1}
+#infoOv .ii svg{width:72px;height:72px;display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 3px 0 #0006)}
+#infoOv h3{margin:6px 0 8px;font-size:21px;color:#ffd45e}
+#infoOv p{margin:8px 4px;font-size:14.5px;line-height:1.35;font-weight:600;color:#ece6ff}
+#infoOv .tdots{display:flex;justify-content:center;gap:7px;margin:14px 0 4px}
+#infoOv .tdots i{width:9px;height:9px;border-radius:50%;background:#ffffff33}
+#infoOv .tdots i.on{background:#ffd45e;box-shadow:0 0 8px #ffd45e}
+#infoOv .ia{display:flex;gap:8px;margin-top:14px}
+#infoOv .ia button{flex:1;padding:12px 10px;border-radius:14px;font-weight:900;font-size:15px;background:#3a2d55;color:#fff}
+#infoOv .ia button.go{background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;box-shadow:0 3px 0 #1a8a66}
+.wlbar{gap:8px}.wlbar .wlt{font-size:18px;white-space:nowrap;min-width:0}.wlbar .wlt span{font-size:22px}
+.infob{flex:0 0 auto;font:900 18px Georgia,"Times New Roman",serif;font-style:italic;color:#ffd45e;line-height:1}
+.infob.inl{width:26px;height:26px;border-radius:50%;background:#ffffff26;margin-left:6px;vertical-align:middle;font-size:16px}
+`;
+  document.head.appendChild(st);
+
+  // ---------- Ventana de información (propia, queda por encima de todo)
+  const ov = document.createElement('div'); ov.id = 'infoOv'; ov.hidden = true; document.body.appendChild(ov);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let tutI = -1;
+  const close = () => { tutI = -1; ov.hidden = true; ov.innerHTML = ''; };
+
+  const KEYS = { wl: 'Wl', tt: 'Tt', c4: 'C4', ws: 'Ws', dp: 'Dp', dm: 'Dm', sd: 'Sd', wheel: 'Wheel' };
+  // La ruleta siempre se dibuja con el diseño del propio juego (el del botón de la izquierda), nunca con un emoji
+  const wheelIcon = () => { const w = document.querySelector('#wheelBtn .wi'); return w ? w.innerHTML : ''; };   // (nunca el emoji de rueda de feria)
+  function infoText(key) {
+    const L = WS_LEVELS[0] || {};
+    const SD = window.SD_CFG || {};
+    const v = { n: key === 'wl' ? WL_MAX : L.words, w: key === 'c4' ? C4_WINR : key === 'dm' ? (window.DM_CFG || {}).win : key === 'sd' ? SD.win : TT_WIN, d: key === 'c4' ? C4_DRAWR : key === 'dm' ? (window.DM_CFG || {}).draw : TT_DRAW, r: L.reward, x: SD.errs, e: SD.perfect, h: SD.nohelp };
+    return t('info' + KEYS[key], v);
   }
-  var file = function (u) { return String(u || '').split('/').pop().split('?')[0]; };
-  window.addEventListener('error', function (e) {
-    var t = e.target;
-    if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) add('NO SE PUDO CARGAR: ' + file(t.src || t.href));
-    else add('ERROR en ' + file(e.filename) + ' línea ' + e.lineno + ': ' + e.message);
-  }, true);
-  window.addEventListener('unhandledrejection', function (e) { add('ERROR: ' + (e.reason && e.reason.message || e.reason)); });
-  window.addEventListener('load', function () { setTimeout(function () { if (!document.getElementById('catPick')) add('movil.js NO se aplicó: revisa que el archivo movil.js esté en la misma carpeta que index.html'); }, 1500); });
+  function showInfo(key) {
+    tutI = -1;
+    const icon = key === 'wheel' ? wheelIcon() : { wl: '🐱', tt: '🐭', c4: '🔴', ws: '🔍', dp: '🔲', dm: '👑', sd: '🔢' }[key], name = t('infoName' + KEYS[key]);
+    ov.innerHTML = `<div class="ib" role="dialog" aria-modal="true"><div class="ii">${icon}</div><h3>${esc(name)}</h3>${infoText(key).split('|').map(l => `<p>${esc(l)}</p>`).join('')}<div class="ia"><button class="go" data-ic="1">${t('infoOk')}</button></div></div>`;
+    ov.hidden = false;
+  }
+
+  // ---------- Tutorial
+  const STEPS = [['🐱', 'tut1'], ['🛒', 'tut2'], ['🌿', 'tut3'], ['wheel', 'tut4']];
+  function showTut(i) {
+    const dir = i < tutI ? -1 : 1; tutI = i;
+    const last = i === STEPS.length - 1, m = Math.max(1, Math.round(NIP_SECONDS / 60));
+    const mins = m === 1 ? t('tutMin1') : t('tutMinN', { n: m }), p = { x: NIP_MULT, m: mins };
+    ov.innerHTML = `<div class="ib" role="dialog" aria-modal="true"><div class="ii">${STEPS[i][0] === 'wheel' ? wheelIcon() : STEPS[i][0]}</div><h3>${esc(t(STEPS[i][1] + 'T', p))}</h3><p>${esc(t(STEPS[i][1], p))}</p><div class="tdots">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="ia">${last ? '' : `<button data-ts="1">${t('tutSkip')}</button>`}<button class="go" data-tn="${i + 1}">${last ? t('tutStart') : t('tutNext')}</button></div></div>`;
+    ov.hidden = false; S.tut = 1; save();
+    ov.querySelector('.ib').animate([{ transform: `translateX(${dir * 70}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+
+  ov.addEventListener('click', e => {
+    if (e.target === ov) return close();
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ic) return close();
+    if (b.dataset.ts) return close();
+    if (b.dataset.tn !== undefined) { const n = +b.dataset.tn; if (n < STEPS.length) return showTut(n); close(); coachStart(); }
+  });
+  document.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape' || e.key === 'Enter') close(); }, true); // con la ventana abierta no se escribe en el juego
+
+  // ---------- Deslizar entre los pasos del tutorial
+  let sx = null;
+  ov.addEventListener('pointerdown', e => { sx = e.clientX; });
+  ov.addEventListener('pointerup', e => { if (sx === null || tutI < 0) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) < 45) return; const n = tutI + (dx < 0 ? 1 : -1); if (n >= 0 && n < STEPS.length) showTut(n); });
+  st.textContent += '#infoOv .ib{touch-action:pan-y;user-select:none}#coach{position:fixed;inset:0;z-index:140;pointer-events:none}#coach .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}@keyframes tapH{50%{transform:translateY(12px) scale(.88)}}#coach .m{position:fixed;left:8%;right:8%;top:34%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center}#coach button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}';
+
+  // ---------- Manito guía: espera a que el jugador haga cada acción
+  Object.assign(I18N.es, { coCat: '¡Toca el gato para ganar monedas!', coShop: 'Abre la Tienda y compra comida', coUpg: 'Ahora entra a Mejoras y mejora tus toques', coNip: '¡Usa el Catnip para producir x{x}!', coMore: 'Junta más monedas tocando el gato', coSkip: 'Cerrar guía' });
+  Object.assign(I18N.en, { coCat: 'Tap the cat to earn coins!', coShop: 'Open the Shop and buy food', coUpg: 'Now open Upgrades and boost your taps', coNip: 'Use Catnip to produce x{x}!', coMore: 'Tap the cat to get more coins', coSkip: 'Close guide' });
+  const co = document.createElement('div'); co.id = 'coach'; co.hidden = true; document.body.appendChild(co);
+  co.innerHTML = '<div class="m"><span></span><button></button></div><div class="h">👆</div>';
+  const stl = document.createElement('style'); stl.textContent = '#coach[hidden]{display:none}'; document.head.appendChild(stl);
+  const owned = () => S.own[S.cur].reduce((a, b) => a + b, 0);
+  let base0 = null, nipUsed = false;
+  function coachStart() { S.coach = 0; base0 = null; nipUsed = false; save(); }
+  const stopCoach = () => { S.coach = -1; co.hidden = true; save(); };
+  co.querySelector('button').addEventListener('click', stopCoach);
+  const nipEl = () => document.querySelector('#nipMain');
+  document.addEventListener('click', e => { const n = nipEl(); if (S.coach === 3 && n && n.contains(e.target)) nipUsed = true; }, true);
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); if (!r.width) return false; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && el.contains(h); };
+  setInterval(() => {
+    if (!(S.coach >= 0) || busy()) { co.hidden = true; return; }
+    if (!base0) base0 = { own: owned(), paw: S.paw };
+    const cat = $('catBtn'); let el = cat, key = 'coCat';
+    const buy = (tab, sel, k) => { const b = document.querySelector(sel); key = k; if (!seen(b)) el = document.querySelector('[data-tab="' + tab + '"]'); else if (b.classList.contains('can')) el = b; else { el = cat; key = 'coMore'; } };
+    if (S.coach === 0) { if (S.coins >= 15 || owned() > base0.own) S.coach = 1; }
+    if (S.coach === 1) { if (owned() > base0.own) S.coach = 2; else buy('shop', '[data-b="0"]', 'coShop'); }
+    if (S.coach === 2) { if (S.paw > base0.paw || S.paw >= PAW_MAX) S.coach = 3; else buy('upg', '[data-k="paw"]', 'coUpg'); }
+    if (S.coach === 3) { el = nipEl(); key = 'coNip'; if (nipUsed || !el) return stopCoach(); }
+    const r = el && el.getBoundingClientRect(); if (!r || !r.width) { co.hidden = true; return; }
+    co.hidden = false; co.querySelector('span').textContent = t(key, { x: NIP_MULT }); co.querySelector('button').textContent = t('coSkip');
+    const h = co.querySelector('.h'); h.style.left = Math.min(innerWidth - 55, r.left + r.width / 2 - 18) + 'px'; h.style.top = Math.min(innerHeight - 65, r.top + r.height / 2) + 'px';
+  }, 300);
+
+  // ---------- Botones "i" (información) en cada minijuego y en la ruleta
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-info]'); if (b) { e.stopPropagation(); showInfo(b.dataset.info); } }, true);
+  [['#wlg', 'wl'], ['#ttg', 'tt'], ['#c4g', 'c4'], ['#wsg', 'ws'], ['#dpg', 'dp'], ['#dmg', 'dm'], ['#sdg', 'sd']].forEach(([sel, key]) => {
+    const bar = document.querySelector(sel + ' .wlbar'); if (!bar || bar.querySelector('.infob')) return;
+    const b = document.createElement('button'); b.className = 'infob'; b.dataset.info = key; b.setAttribute('aria-label', 'Info'); b.textContent = 'i'; bar.appendChild(b);
+  });
+  const _renderWheel = renderWheel;
+  renderWheel = function () { _renderWheel(); const h = $('mbox').querySelector('h3'); if (h && !h.querySelector('.infob')) h.insertAdjacentHTML('beforeend', '<button class="infob inl" data-info="wheel" aria-label="Info">i</button>'); };
+
+  // ---------- Botón "Cómo jugar" en Ajustes
+  $('tab-set').insertAdjacentHTML('afterbegin', '<div class="card"><button class="buy can" id="tutOpen" style="width:100%" data-i18n="tutBtn"></button></div>');
+  $('tutOpen').addEventListener('click', () => showTut(0));
+  applyI18n();
+
+  // ---------- Primera vez: el tutorial sale solo (esperando a que no haya otra ventana abierta)
+  const busy = () => !$('modal').hidden || !ov.hidden || ['wlg', 'ttg', 'c4g', 'wsg', 'dpg', 'dmg', 'sdg'].some(id => { const el = $(id); return el && !el.hidden; }) || document.body.classList.contains('nipwait');
+  const timer = setInterval(() => {
+    if (typeof S.tut === 'number') return clearInterval(timer);
+    if (S.all > 200) { S.tut = 1; save(); return clearInterval(timer); } // partidas ya avanzadas: no se les obliga; pueden verlo en Ajustes
+    if (!busy()) { showTut(0); clearInterval(timer); }
+  }, 1000);
 })();
-</script>
-<link rel="stylesheet" href="styles.css?v=5">
-<link rel="stylesheet" href="solidos.css?v=5">
-<style>
-/* Pie de página (enlaces legales). Va al final de la página, no toca el diseño del juego */
-.legal-foot{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 10px 10px;font:12px/1.2 system-ui,sans-serif}
-.legal-foot a{color:#cbbfff;text-decoration:none}
-.legal-foot a:hover{text-decoration:underline}
-/* Espacio reservado para anuncios de navegador (Monetag). Oculto hasta que se active */
-#ad-slot{display:none;justify-content:center;margin:6px auto}
-</style>
-</head>
-<body class="notranslate" translate="no">
-<div id="app">
-  <div id="bg"></div>
-
-  <!-- HUD -->
-  <header class="hud">
-    <div class="hud-left">
-      <span class="lab" data-i18n="coins">Coins</span>
-      <div class="bigline"><i class="pc big"></i><b id="coins">0</b></div>
-      <div class="line"><span class="l" data-i18n="producing">Producing</span><i class="pc"></i><b id="cps">0</b><span data-i18n="perSec">/s</span></div>
-      <div class="line wave" id="nextWave"></div>
-    </div>
-    <button class="hud-dia" id="diaBtn"><span class="lab" data-i18n="diamonds">Diamonds</span><div class="bigline">💎 <b id="dia">0</b></div><span class="plus">+</span></button>
-    <div class="nip-badge" id="nipBadge" hidden></div>
-  </header>
-
-  <!-- Cat stage -->
-  <section class="stage" id="stage">
-    <div id="pile"></div>
-    <div class="combo" id="combo"></div>
-    <div class="x7" id="x7">x7</div>
-    <button class="wheel-fab" id="wheelBtn"><span class="wi"></span><small id="wheelSub"></small><i class="badge" id="wBadge" hidden>1</i></button>
-    <!-- Catnip: big side button next to the cat -->
-    <button class="nip-fab" id="nipMain"><span class="ni">🌿</span><b id="nipMainSub">x7</b><small id="nipReset"></small><em id="nipMainPrice">💎 10</em></button>
-    <div class="cat-name" id="catName"></div>
-    <button class="cat-arrow left" id="catPrev" aria-label="Previous cat">‹</button>
-    <button class="cat-arrow right" id="catNext" aria-label="Next cat">›</button>
-    <button class="buy-here" id="buyHere" hidden></button>
-    <button class="cat-btn" id="catBtn" aria-label="Pet the cat"></button>
-  </section>
-
-  <!-- Progress to the next cat -->
-  <section class="next-cat">
-    <div class="bar"><i id="nextBar"></i><span id="nextTxt"></span></div>
-    <button class="buy-cat" id="buyCat" hidden></button>
-  </section>
-
-  <!-- Swipeable cat selector (under the progress bar) -->
-  <nav class="strip" id="strip"></nav>
-
-  <!-- Menu right under the cat -->
-  <nav class="tabs" id="tabs">
-    <button data-tab="shop" class="on"><span>🛒</span><i class="badge" id="bShop" hidden></i><em data-i18n="shop">Shop</em></button>
-    <button data-tab="upg"><span>⬆️</span><i class="badge" id="bUpg" hidden></i><em data-i18n="upgrades">Upgrades</em></button>
-    <button data-tab="play" class="games"><span>💎</span><em data-i18n="play">Minigames</em></button>
-    <button data-tab="heaven"><span><svg class="hsvg" viewBox="0 0 32 32"><ellipse cx="16" cy="4.5" rx="7.5" ry="2.5" fill="none" stroke="#ffd45e" stroke-width="2"/><polygon points="6,15 7,7 14,11.5" fill="#f6f0ff"/><polygon points="26,15 25,7 18,11.5" fill="#f6f0ff"/><polygon points="8,13.5 8.5,9.5 12,11.8" fill="#ffb3c1"/><polygon points="24,13.5 23.5,9.5 20,11.8" fill="#ffb3c1"/><ellipse cx="16" cy="20" rx="11" ry="9.5" fill="#f6f0ff"/><path d="M10.5 19q2-3 4 0M17.5 19q2-3 4 0" stroke="#3d2547" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15 22.5h2l-1 1.3z" fill="#ff6f9c"/><path d="M16 23.8q-1.6 2-3 .6M16 23.8q1.6 2 3 .6" stroke="#3d2547" stroke-width="1" fill="none" stroke-linecap="round"/></svg></span><i class="badge" id="bHeaven" hidden></i><em data-i18n="heaven">Heaven</em></button>
-    <button data-tab="set"><span>⚙️</span><em data-i18n="settings">Settings</em></button>
-  </nav>
-
-  <!-- Panels -->
-  <main class="panels">
-    <div class="panel" id="tab-shop"></div>
-    <div class="panel" id="tab-upg" hidden></div>
-
-    <!-- PLAY: mini-games + catnip -->
-    <div class="panel" id="tab-play" hidden>
-      <div class="hero-games"><div class="ico big">💎</div><b data-i18n="gamesHero">Win 💎 Diamonds here!</b><small data-i18n="gamesSub">Play mini-games to earn diamonds, then spend them on Catnip for x7 production.</small></div>
-      <div class="card nip-card">
-        <div class="ico big">🌿</div>
-        <div class="info">
-          <b data-i18n="catnip">Catnip</b>
-          <small data-i18n="catnipDesc">x7 production and taps for 60s</small>
-          <small id="nipTimer"></small>
-        </div>
-        <button class="buy" id="buyNip">💎 10</button>
-      </div>
-
-      <!-- TODO (MINI-GAMES): each mini-game mounts inside #minigames-root.
-           Winning gives diamonds via window.CatGame.addDiamonds(n).
-           Help items inside mini-games are unlocked by watching Rewarded Ads
-           via window.CatGame.Ads.showRewarded(placement). -->
-      <div class="card"><span class="ico big"></span><div class="info"><b data-i18n="wheel">Daily Wheel</b><small data-i18n="wheelDesc">Spin for coins, 💎 or a free Catnip!</small></div><button class="buy can" id="wheelOpen" data-i18n="spin">Spin</button></div>
-      <div class="card"><span class="ico big">🎁</span><div class="info"><b data-i18n="dailyTitle">Daily rewards</b><small id="dailySub"></small></div><button class="buy can" id="dailyOpen" data-i18n="view">View</button></div>
-      <div id="minigames-root">
-        <div class="card soon"><span class="ico big">🎮</span><div class="info"><b data-i18n="soon">Mini-games coming soon!</b><small data-i18n="soonDesc">Win 💎 to buy Catnip.</small></div></div>
-      </div>
-    </div>
-
-    <div class="panel" id="tab-heaven" hidden></div>
-
-    <div class="panel" id="tab-set" hidden>
-      <div class="card col">
-        <label data-i18n="language">Language</label>
-        <select id="langSel"></select>
-        <label class="row-l"><span data-i18n="music">Music</span><input type="checkbox" id="musChk"></label>
-        <label class="row-l"><span data-i18n="volume">Volume</span><input type="range" id="volRng" min="0" max="100" step="5"></label>
-        <label class="row-l"><span data-i18n="sound">Sound</span><input type="checkbox" id="sndChk"></label>
-        <label class="row-l"><span data-i18n="keepAwake">Keep screen on</span><input type="checkbox" id="awakeChk"></label>
-        <small id="awakeStat" style="color:#cbbfff;font-size:12px;margin-top:-4px"></small>
-        <label class="row-l" id="fsAutoRow"><span data-i18n="fsAuto">Full screen automatically</span><input type="checkbox" id="fsAutoChk"></label>
-      </div>
-      <div class="card col">
-        <b data-i18n="backup">Backup</b>
-        <div class="btns">
-          <button id="expFile" data-i18n="expFile">Download backup</button>
-          <button id="expCopy" data-i18n="expCopy">Copy code</button>
-        </div>
-        <textarea id="impTxt" rows="3" data-i18n-ph="pasteHere" placeholder="Paste backup code here"></textarea>
-        <div class="btns">
-          <button id="impBtn" data-i18n="impBtn">Restore from code</button>
-          <button id="impFileBtn" data-i18n="impFile">Restore from file</button>
-        </div>
-        <input type="file" id="impFile" accept=".json,.txt,application/json,text/plain" hidden>
-        <button class="danger" id="resetBtn" data-i18n="reset">Reset progress</button>
-      </div>
-    </div>
-  </main>
-
-  <!-- Pie de página legal (requerido por las redes de anuncios). Los vínculos cambian solos a privacidad.html (español) o privacy.html (inglés) según el idioma del juego -->
-  <footer class="legal-foot">
-    <a id="lnkPriv" href="privacy.html" data-i18n="legalPriv">Privacy</a>
-    <a id="lnkCont" href="privacy.html#contact" data-i18n="legalContact">Contact</a>
-  </footer>
-
-  <!-- Espacio para anuncios de navegador (Monetag). Se activa más adelante -->
-  <div id="ad-slot"></div>
-
-  <div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
-  <!-- Secret Word mini-game -->
-  <div class="wlg" id="wlg" hidden>
-    <div id="wlBg"></div>
-    <div class="wlbox">
-      <div class="wlbar"><button id="wlClose" aria-label="Close">✕</button><div class="wlt"><span>🐱</span><b data-i18n="wlTitle">Secret Word</b></div><div class="wlinfo" id="wlInfo"></div><button class="wlhb" id="wlHelpBtn" aria-label="Hint">💡<i class="badge" id="wlHelpN" hidden></i></button></div>
-      <div class="wlboard" id="wlBoard"></div>
-      <div class="wlmsg" id="wlMsg"></div>
-      <div class="wlact" id="wlAct"></div>
-      <div class="wlkb" id="wlKb"></div>
-    </div>
-    <!-- Ventana de ayuda: letras reveladas + botón para pedir otra (así la ayuda no le quita espacio al tablero) -->
-    <div class="wlhelp" id="wlHelp" hidden><div class="whbox"><div class="whh"><b data-i18n="wlHelpTitle">Hint</b><button id="wlHelpX" aria-label="Close">✕</button></div><p id="wlHelpTxt"></p><div class="whslots" id="wlHelpSlots"></div><button class="whgo" id="wlHelpGo"></button></div></div>
-  </div>
-  <!-- Tic-Tac-Toe mini-game -->
-  <div class="wlg" id="ttg" hidden>
-    <div id="ttBg" class="mgbg"></div>
-    <div class="wlbox ttbox">
-      <div class="wlbar"><button id="ttClose" aria-label="Close">✕</button><div class="wlt"><span>🐭</span><b data-i18n="ttTitle">Tic-Tac-Toe</b></div><div class="wlinfo" id="ttInfo"></div></div>
-      <div class="ttstatus" id="ttMsg"></div>
-      <div class="ttboard" id="ttBoard"></div>
-      <div class="wlact" id="ttAct"></div>
-    </div>
-  </div>
-  <!-- Line Up 4 mini-game -->
-  <div class="wlg" id="c4g" hidden>
-    <div id="c4Bg" class="mgbg"></div>
-    <div class="wlbox ttbox">
-      <div class="wlbar"><button id="c4Close" aria-label="Close">✕</button><div class="wlt"><span>🔴</span><b data-i18n="c4Title">Line Up 4</b></div><div class="wlinfo" id="c4Info"></div></div>
-      <div class="ttstatus" id="c4Msg"></div>
-      <div class="c4board" id="c4Board"></div>
-      <div class="wlact" id="c4Act"></div>
-    </div>
-  </div>
-  <!-- Ascension animation -->
-  <div class="asc" id="asc" hidden><div class="asc-rays"></div><div class="asc-clouds"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="asc-cat" id="ascCat"></div><div class="asc-txt" id="ascTxt"></div><div class="asc-flash"></div></div>
-  <!-- Word Search mini-game -->
-  <div class="wlg" id="wsg" hidden>
-    <div id="wsBg" class="mgbg"></div>
-    <div class="wlbox ttbox">
-      <div class="wlbar"><button id="wsClose" aria-label="Close">✕</button><div class="wlt"><span>🔍</span><b data-i18n="wsTitle">Word Search</b></div><div class="wlinfo" id="wsInfo"></div></div>
-      <div class="ttstatus" id="wsMsg"></div>
-      <div id="wsBody" class="wsbody"></div>
-      <div class="wlact" id="wsAct"></div>
-    </div>
-  </div>
-  <!-- Own promo shown when a network ad cannot be shown right now -->
-  <div class="house" id="house" hidden><div class="hbox"><button id="houseX" aria-label="Close">✕</button><small id="houseTag"></small><div class="hlogo" id="houseLogo"></div><h3 id="houseTitle"></h3><p id="houseText"></p><button id="houseGo" class="go" disabled></button><a id="houseLink" target="_blank" rel="noopener" hidden></a></div></div>
-  <div id="toast"></div>
-</div>
-<script src="app.js?v=9"></script>
-<script src="sonidos.js?v=5"></script>
-<script src="piramides.js?v=6"></script>
-<script src="botones.js?v=5"></script>
-<script src="catnip-cuenta.js?v=5"></script>
-<script src="numeros.js?v=5"></script>
-<script src="puntos-cajas.js?v=5"></script>
-<script src="damas.js?v=5"></script>
-<script src="sudoku.js?v=5"></script>
-<script src="minijuegos.js?v=5"></script>
-<script src="alinea4.js?v=5"></script>
-<script src="movil.js?v=6"></script>
-<script src="tutorial.js?v=7"></script>
-<script src="accesorios.js?v=1"></script>
-<script src="reinicio.js?v=5"></script>
-<script src="catnip-show.js?v=5"></script>
-<script src="barra.js?v=2"></script>
-<script src="pantalla.js?v=8"></script>
-<script src="estadisticas.js?v=1"></script>
-</body>
-</html>
