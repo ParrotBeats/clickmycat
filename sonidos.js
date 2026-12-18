@@ -10,8 +10,10 @@
      ruleta-tick · cofre · reclamar
      victoria · derrota · empate · jugada · jugada-raton · tecla · borrar · revelar
      acierto · completo · seleccion · ficha-mueve · pista · lapiz · lapiz-raton
+     enojada (OPCIONAL, aún no existe: la gata glotona Cleo enojada al tocarla)
      (la coronación de Damas usa acierto; el premio de la ruleta usa victoria)
    MÚSICA (m4a, mp3, ogg o wav):
+     catnip-glotona y combo-glotona (OPCIONALES): versiones para Cleo; si faltan suenan catnip y combo normales
      idle   = música de fondo normal (en bucle). Sigue sonando durante el combo x50.
      combo  = canción del combo x50 (en bucle, suena ENCIMA de idle; se apaga al perder el combo y continúa donde iba)
      catnip = canción completa del Catnip (27 compases y un tiempo a 96 bpm): empieza junto con el primer letrero,
@@ -52,7 +54,7 @@
   const CRIT = ['critico', 'critico2', 'critico3', 'critico4', 'critico5'];
   const NOMBRES = CRIT.concat(['toque', 'moneda', 'lluvia', 'compra', 'mejora', 'gato-nuevo', 'gato-cambio', 'logro', 'ascension', 'suerte', 'suerte-aparece', 'error', 'boton', 'pestana',
     'ruleta-tick', 'cofre', 'reclamar',
-    'victoria', 'derrota', 'empate', 'jugada', 'jugada-raton', 'tecla', 'borrar', 'revelar', 'acierto', 'completo', 'seleccion', 'ficha-mueve', 'pista', 'lapiz', 'lapiz-raton']);
+    'victoria', 'derrota', 'empate', 'jugada', 'jugada-raton', 'tecla', 'borrar', 'revelar', 'acierto', 'completo', 'seleccion', 'ficha-mueve', 'pista', 'lapiz', 'lapiz-raton', 'enojada']);
   const SIN_PAUSA = new Set(['toque'].concat(CRIT));          // estos suenan SIEMPRE, aunque lleguen muchos seguidos
   const SUSTITUTO = { 'lapiz-raton': 'lapiz' };               // si falta un archivo, suena este en su lugar
   const MUSICAS = ['idle', 'combo', 'catnip'];
@@ -75,6 +77,7 @@
     MUSICAS.forEach(musLoad);                                  // las canciones se cargan desde el inicio (así el Catnip arranca justo a tiempo)
     for (let i = 0; i < NOMBRES.length; i += 4) await Promise.all(NOMBRES.slice(i, i + 4).map(async n => { bufs[n] = await fetchBuf(n); }));
     await Promise.all(MUSICAS.map(musLoad));
+    ['catnip-glotona', 'combo-glotona'].forEach(musLoad);        // opcionales: audio/catnip-glotona.mp3 y audio/combo-glotona.mp3
     informe();
   }
 
@@ -137,13 +140,15 @@
   // ---------- MÚSICA: idle (fondo) · combo (x50, suena ENCIMA del idle) · catnip (canción completa: silencia todo lo demás)
   const mus = { bufs: {}, pos: {}, k: undefined, last: null }, musP = {}, lay = {}, busy = {};
   function musLoad(k) {
-    if (!musP[k]) musP[k] = loadAudio(AUDIO[k]).then(b => { mus.bufs[k] = b || null; return mus.bufs[k]; }).catch(() => null);
+    if (!musP[k]) musP[k] = loadAudio(AUDIO[k] || k).then(b => { mus.bufs[k] = b || null; return mus.bufs[k]; }).catch(() => null);
     return musP[k];
   }
   const quiere = n => mus.k === 'catnip' ? n === 'catnip' : mus.k === 'combo' ? (n === 'idle' || n === 'combo') : mus.k === 'idle' ? n === 'idle' : false;
   async function layStart(n) {
     const c = Snd.ctx; if (!c || lay[n] || busy[n]) return; busy[n] = true; const t0 = performance.now();
-    const b = await musLoad(n); busy[n] = false; if (!b || lay[n] || !quiere(n)) return;
+    let b = await musLoad(n);
+    if ((n === 'catnip' || n === 'combo') && window.esGlotona && window.esGlotona()) { const v = await musLoad(n + '-glotona'); if (v) b = v; }   // Cleo (gata glotona): su propia canción de Catnip y de combo; si el archivo no existe suena la normal
+    busy[n] = false; if (!b || lay[n] || !quiere(n)) return;
     const loop = n !== 'catnip'; let off = 0;
     if (loop) off = (mus.pos[n] || 0) % b.duration;                                          // idle y combo continúan donde iban
     else {                                                                                  // el Catnip: empieza en 0 junto con el primer letrero
