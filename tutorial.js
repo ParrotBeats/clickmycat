@@ -16,7 +16,7 @@
   Object.assign(I18N.es, {
     tutBtn: '❓ Cómo jugar', tutSkip: 'Saltar', tutNext: 'Siguiente', tutStart: '¡A jugar!', infoOk: 'Entendido',
     tut1T: '¡Toca al gato!', tut1: 'Es lo más importante: da clic al gato. Cada toque te da monedas para comprar mejoras cada vez mejores. Toca rápido para hacer combos y ganar más.',
-    tut2T: 'Compra en la Tienda', tut2: 'Con tus monedas compra edificios: comida, premios, juguetes… Cada uno produce monedas solo, ¡incluso cuando no estás jugando! En Mejoras potencias tus toques.',
+    tut2T: 'Compra en la Tienda', tut2: 'Con tus monedas compra edificios: comida, premios, juguetes… Cada uno produce monedas solo, ¡incluso cuando no estás jugando! En Mejoras potencias tus toques y, con diamantes 💎, compras accesorios que aumentan la producción de tu gato.',
     tut3T: 'Catnip x{x}', tut3: 'El Catnip multiplica x{x} tu producción y tus toques durante {m}. Se compra con diamantes 💎: úsalo cuando quieras crecer rápido.',
     tut4T: 'Gana diamantes 💎', tut4: 'Juega los minijuegos y gira la ruleta para ganar diamantes (¡y hasta un Catnip gratis!). Con monedas también compras gatos nuevos que producen mucho más.',
     infoWl: 'Adivina la palabra secreta de 6 letras en {n} intentos.|🟩 Verde: la letra está en su lugar.|🟨 Amarilla: está en la palabra, pero en otro lugar.|⬛ Gris: la letra no está en la palabra.|Cuantos menos intentos uses, más 💎 ganas. El botón 💡 Ayuda (con anuncio) revela una letra, y arriba puedes ver las letras que ya descubriste.',
@@ -33,7 +33,7 @@
   Object.assign(I18N.en, {
     tutBtn: '❓ How to play', tutSkip: 'Skip', tutNext: 'Next', tutStart: "Let's play!", infoOk: 'Got it',
     tut1T: 'Tap the cat!', tut1: 'The most important thing: click the cat. Every tap gives you coins to buy better and better things. Tap fast to build combos and earn more.',
-    tut2T: 'Buy in the Shop', tut2: 'Spend your coins on buildings: food, treats, toys… Each one makes coins on its own, even while you are away! In Upgrades you boost your taps.',
+    tut2T: 'Buy in the Shop', tut2: 'Spend your coins on buildings: food, treats, toys… Each one makes coins on its own, even while you are away! In Upgrades you boost your taps and, with diamonds 💎, buy accessories that raise your cat\'s production.',
     tut3T: 'Catnip x{x}', tut3: 'Catnip multiplies your production and taps by x{x} for {m}. You buy it with diamonds 💎: use it when you want to grow fast.',
     tut4T: 'Win diamonds 💎', tut4: 'Play the mini-games and spin the wheel to win diamonds (even a free Catnip!). With coins you can also buy new cats that produce much more.',
     infoWl: 'Guess the secret 6-letter word in {n} tries.|🟩 Green: the letter is in the right place.|🟨 Yellow: it is in the word, but somewhere else.|⬛ Grey: the letter is not in the word.|The fewer tries you use, the more 💎 you win. The 💡 Hint button (with an ad) reveals a letter, and at the top you can see the letters you already found.',
@@ -130,9 +130,9 @@
 
   // ---------- Manito guía: espera a que el jugador haga cada acción
   Object.assign(I18N.es, { coSkip: 'Cerrar guía',
-    co0: '👆 ¡Lo más importante: toca el gato! Cada toque te da monedas. ({n}/10)', co1: 'Con esas monedas compra Comida en la Tienda: produce monedas sola.', co2: 'En Mejoras compra Patitas fuertes: cada toque te dará más.', co3: 'Sigue tocando el gato y, cuando te alcance, compra el Premio. Cada compra produce más.', co4: 'El Catnip multiplica x{x} tus monedas. ¡Úsalo ahora!', co5: '🎉 ¡Listo! Toca el gato, compra y mejora para conseguir gatos nuevos.', coMore: 'Te faltan monedas: ¡toca el gato!' });
+    co0: '👆 ¡Lo más importante: toca el gato! Cada toque te da monedas. ({n}/10)', co1: 'Con esas monedas compra Comida en la Tienda: produce monedas sola.', co2: 'En Mejoras compra Patitas fuertes: cada toque te dará más.', co3: 'Sigue tocando el gato y, cuando te alcance, compra el Premio. Cada compra produce más.', 'co3.5': 'En Mejoras compra un accesorio con 💎: ¡cada accesorio aumenta +10% la producción de este gato!', co4: 'El Catnip multiplica x{x} tus monedas. ¡Úsalo ahora!', co5: '🎉 ¡Listo! Toca el gato, compra y mejora para conseguir gatos nuevos.', coMore: 'Te faltan monedas: ¡toca el gato!' });
   Object.assign(I18N.en, { coSkip: 'Close guide',
-    co0: '👆 Most important: tap the cat! Every tap gives you coins. ({n}/10)', co1: 'Use those coins to buy Food in the Shop: it earns coins on its own.', co2: 'In Upgrades buy Strong Paws: every tap gives you more.', co3: 'Keep tapping the cat and buy the Treat when you can. Each purchase earns more.', co4: 'Catnip multiplies your coins x{x}. Use it now!', co5: '🎉 Done! Tap the cat, buy and upgrade to get new cats.', coMore: 'Not enough coins yet: tap the cat!' });
+    co0: '👆 Most important: tap the cat! Every tap gives you coins. ({n}/10)', co1: 'Use those coins to buy Food in the Shop: it earns coins on its own.', co2: 'In Upgrades buy Strong Paws: every tap gives you more.', co3: 'Keep tapping the cat and buy the Treat when you can. Each purchase earns more.', 'co3.5': 'In Upgrades buy an accessory with 💎: each accessory raises this cat\'s production by +10%!', co4: 'Catnip multiplies your coins x{x}. Use it now!', co5: '🎉 Done! Tap the cat, buy and upgrade to get new cats.', coMore: 'Not enough coins yet: tap the cat!' });
   const co = document.createElement('div'); co.id = 'coach'; co.hidden = true; document.body.appendChild(co);
   co.innerHTML = '<div class="m"><span></span><button></button></div><div class="h">👆</div>';
   const stl = document.createElement('style'); stl.textContent = '#coach[hidden]{display:none}'; document.head.appendChild(stl);
@@ -153,12 +153,15 @@
     if (S.coach === 0 && taps >= 10) S.coach = 1;
     if (S.coach === 1 && own[0] > base.a) S.coach = 2;
     if (S.coach === 2 && (S.paw > base.paw || S.paw >= PAW_MAX)) S.coach = 3;
-    if (S.coach === 3 && own[1] > base.b) S.coach = 4;
+    const accN = () => Object.values(S.accs || {}).reduce((n, v) => n + (v & 1) + (v >> 1 & 1), 0);
+    if (S.coach === 3 && own[1] > base.b) { S.coach = 3.5; base.acc = accN(); }
+    if (S.coach === 3.5 && (accN() > base.acc || S.diamonds < 30)) S.coach = 4;
     if (S.coach === 4 && (nipUsed || Date.now() < S.nip.until)) { S.coach = 5; endAt = Date.now() + 6000; }
     if (S.coach > 0 || taps) key = key === 'coMore' ? key : 'co' + S.coach;
     if (S.coach === 1) buy('shop', '[data-b="0"]');
     else if (S.coach === 2) buy('upg', '[data-k="paw"]');
     else if (S.coach === 3) buy('shop', '[data-b="1"]');
+    else if (S.coach === 3.5) buy('upg', '[data-acc="0"]');
     else if (S.coach === 4) el = nipEl();
     else if (S.coach === 5 && Date.now() > endAt) return stopCoach();
     const r = el && el.getBoundingClientRect(); if (!r || !r.width) { co.hidden = true; return; }

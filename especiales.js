@@ -1,18 +1,19 @@
 /* Click My Cat - GATOS ESPECIALES (uno cada 5 gatos).
-   - Fondo dorado con reflejos para los gatos especiales (#1, #5, #10, #15...) en la tira y en el menú desplegable, desde que están bloqueados.
-   - Fondo verde (como las casillas ganadoras del Triki) para los gatos completos: accesorios de cabeza y cuerpo + las 5 pirámides.
+   - Fondo dorado con reflejos para los gatos especiales (#5, #10, #15...; Tiberio, el #1, NO es especial) en la tira y en el menú desplegable, desde que están bloqueados.
+   - Gato completo (accesorios de cabeza y cuerpo + las 5 pirámides): verde como el Triki; si es un gato especial sigue dorado pero con borde plateado.
    - Aureola de angelito solo en los gatos que ascendieron (Tiberio no la tiene hasta su ascenso).
-   - Tiberio: sobre con carta al llegar al 50 % y sobre con la carta del ascenso (botón Ayudar -> Cielo + manito guía).
-     Mientras Tiberio espera para ascender, en su lugar hay un cartel de madera y ese gato no se puede tocar (no hay ningún gato produciendo toques).
-   - Cleo (#5, después del primer ascenso): gata glotona. No se toca: se le da de comer una hamburguesa (equivale a 20 toques). Mesa en el Catnip.
+   - Tiberio: sobre con carta al llegar al 50 %. Cuando el jugador consigue las monedas para ascender, Tiberio aparece JUNTO al gato donde va el jugador
+     (los dos con su tamaño completo y simétricos) con la carta del ascenso; hay que ascender sí o sí (no se puede comprar el siguiente gato ni usar Catnip).
+     En el lugar de Tiberio (#1) queda un cartel de madera que no da monedas al tocarlo.
+   - Cleo (#5): gata glotona. No se toca: se sostiene la hamburguesa en su boca y come a 8 toques por segundo; si la sueltas se cae. Mesa (sin gafas) en el Catnip.
    Este archivo NO cambia la producción, los precios ni la fórmula de los halos: la economía queda igual.
    Cargar al final (después de accesorios.js y catnip-show.js). */
 (function () {
   'use strict';
   const es = () => S.lang === 'es';
-  const SPECIAL = i => i === 0 || i % 5 === 4;               // #1 (Tiberio), #5, #10, #15, #20...
+  const SPECIAL = i => i % 5 === 4;                         // #5, #10, #15, #20... (Tiberio no)
   const CLEO = 4;                                            // el 5.º gato
-  const BITES = [3, 3, 4, 3, 3, 4], BITE_MS = 600;           // una hamburguesa = 20 toques (≈ 4 toques por segundo, un jugador activo promedio), en 6 mordiscos
+  const FEED_MS = 125;                                       // 8 toques por segundo mientras Cleo come (como tocar con 2 dedos; un jugador activo promedio hace ≈ 4-5)
   const stg = $('stage');
 
   /* ---------------- Estado guardado (S.esp): n = ascensiones, l1 = carta 1 leída, l2 = 1 si ya tocó "Ayudar", asc = gatos que ascendieron ---------------- */
@@ -22,10 +23,13 @@
   const pyrDone = i => BUILDINGS.every((_, j) => S.own[i][j] >= 10);
   const complete = i => !!S.cats[i] && pyrDone(i) && (typeof window.accDone === 'function' ? window.accDone(i) : true);
   const prog0 = () => { let n = 0; BUILDINGS.forEach((_, j) => { n += Math.min(10, S.own[0][j] || 0); }); const a = (S.accs && S.accs[0]) || 0; return (n + (a & 1) + (a >> 1 & 1)) / (BUILDINGS.length * 10 + 2); };
-  const stage2 = () => E().n === 0 && haloGain() >= 1;                       // ya puede ascender: Tiberio pide ayuda
+  const frontier = () => { let m = 0; CATS.forEach((_, i) => { if (S.cats[i] && i > m) m = i; }); return m; };
+  const stage2 = () => E().n === 0 && haloGain() >= 1;                       // ya puede ascender: Tiberio pide ayuda y hay que ascender
   const stage1 = () => E().n === 0 && !E().l1 && !stage2() && prog0() >= 0.5; // 50 % del primer gato: primera carta
-  const signMode = () => stage2() && viewIdx() === 0 && !isPv() && !nipOnNow(); // Tiberio se fue a esperar: cartel en su lugar
-  const glotNow = () => E().n > 0 && S.cats[CLEO] && viewIdx() === CLEO && !isPv();
+  const atIdx = () => stage2() ? (E().at == null ? frontier() : E().at) : -1; // gato donde el jugador consiguió los requisitos
+  const pairNow = () => stage2() && atIdx() > 0 && viewIdx() === atIdx() && !isPv();   // Tiberio junto a ese gato
+  const signMode = () => stage2() && atIdx() > 0 && viewIdx() === 0 && !isPv();        // Tiberio se fue: cartel en su lugar
+  const glotNow = () => S.cats[CLEO] && viewIdx() === CLEO && !isPv() && !pairNow();
   window.esGlotona = glotNow; window.esEspecial = SPECIAL;
   const ga = (n, d) => { try { gtag('event', n, d || {}); } catch (e) {} };
 
@@ -41,6 +45,8 @@
 /* Gato completo: verde como las casillas ganadoras del Triki */
 #strip .chip.done{background:linear-gradient(#3fd98a66,#2fbf71bb);box-shadow:inset 0 0 0 2px #2fbf71,0 0 12px #2fbf7199;animation:none}
 #strip .chip.done small{color:#eafff3}
+#strip .chip.gold.done{background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.8) 50%,transparent 62%) 0 0/260% 100% no-repeat,linear-gradient(140deg,#fff0a0,#f4b800 42%,#ffd95e 62%,#c98a00);box-shadow:inset 0 0 0 3px #f7f9ff,inset 0 0 0 5px #8f9bb3,0 0 0 2px #cfd6e6,0 0 14px #e6ecffaa;animation:spGold 3.2s linear infinite}
+#strip .chip.gold.done small{color:#3b2600}
 @media (prefers-reduced-motion:reduce){#strip .chip.gold{animation:none}}
 /* Sobre de Tiberio */
 #tibEnv{position:absolute;z-index:3;left:calc(50% - min(44vw,26dvh,210px)/2 - 54px);top:34%;width:56px;height:46px;padding:0;background:none;filter:drop-shadow(0 4px 4px #0008);animation:spEnv 1.6s ease-in-out infinite}
@@ -48,13 +54,19 @@
 #tibEnv[hidden]{display:none}
 #tibEnv svg.ev{width:100%;height:100%;overflow:visible}
 #tibEnv::after{content:"!";position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e5484d;color:#fff;font:900 14px/20px system-ui;text-align:center;box-shadow:0 0 0 2px #fff;animation:spBadge 1s ease-in-out infinite}
-#tibEnv.peek{width:64px;height:78px;top:30%}
-#tibEnv .av{position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none}
-#tibEnv .av svg{width:100%;height:100%;overflow:visible}
-#tibEnv.peek .evw{position:absolute;left:14px;top:0;width:44px;height:34px;z-index:1}
 @keyframes spEnv{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
 @keyframes spBadge{50%{transform:scale(1.25)}}
+/* Tiberio junto al gato que llega al ascenso */
+#catBtn.sp-pair{translate:calc(var(--pw,160px) * -.5 - 6px) 0;transition:translate .55s cubic-bezier(.2,1.2,.4,1)}
+#tibSide{position:absolute;z-index:3;padding:0;background:none;animation:spSideIn .6s cubic-bezier(.2,1.3,.4,1) both}
+#tibSide[hidden]{display:none}
+#tibSide .ts-cat{position:absolute;inset:0;pointer-events:none}#tibSide .ts-cat svg{width:100%;height:100%;overflow:visible}
+#tibSide .ts-env{position:absolute;right:2%;top:-2%;width:34%;pointer-events:none;filter:drop-shadow(0 4px 4px #0008);animation:spEnv 1.6s ease-in-out infinite}
+#tibSide .ts-env svg{width:100%;display:block;overflow:visible}
+#tibSide .ts-env::after{content:"!";position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e5484d;color:#fff;font:900 14px/20px system-ui;text-align:center;box-shadow:0 0 0 2px #fff;animation:spBadge 1s ease-in-out infinite}
+@keyframes spSideIn{from{opacity:0;transform:translateX(60px) scale(.7)}to{opacity:1;transform:none}}
 /* Carta */
+#tibLetter .lx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#e8d6ac;color:#5a3a10;font-weight:900;font-size:16px;line-height:1;padding:0;z-index:2}
 #tibLetter{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:14px;background:#000c;opacity:0;transition:opacity .25s}
 #tibLetter.on{opacity:1}#tibLetter[hidden]{display:none}
 #tibLetter .lw{position:relative;width:min(90vw,340px);min-height:210px;display:grid;place-items:center}
@@ -74,16 +86,14 @@
 #tibGuide .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}
 #tibGuide .m{position:fixed;left:8%;right:8%;top:30%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:1.35}
 #tibGuide button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}
-/* Cartel de madera (Tiberio se fue a esperar) */
-#catBtn.sp-sign{cursor:default}
-.sp-signw{position:relative;width:100%;height:100%;animation:spSignIn .5s cubic-bezier(.2,1.4,.4,1)}
+/* Cartel de madera (Tiberio se fue a esperar): el texto se adapta al tamaño del gato, con los menús abiertos o cerrados */
+#catBtn.sp-sign{cursor:default;container-type:inline-size}
+.sp-signw{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;animation:spSignIn .5s cubic-bezier(.2,1.4,.4,1)}
 .sp-signw.wig{animation:spWig .4s}
-.sp-plank{position:absolute;left:3%;right:3%;top:12%;height:46%;display:grid;place-items:center;padding:6px 10px;border-radius:10px;background:repeating-linear-gradient(0deg,#c98d50 0 9px,#b97d42 9px 11px);border:4px solid #6f4220;box-shadow:0 4px 0 #4a2a12,0 8px 14px #0006;transform:rotate(-3deg)}
-.sp-plank span{font:900 clamp(11px,3.3vw,15px)/1.2 Georgia,"Times New Roman",serif;color:#3a200d;text-shadow:0 1px 0 #e9bd86}
-.sp-plank::before,.sp-plank::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#3a200d;box-shadow:inset 1px 1px 0 #8b6a4a}
-.sp-plank::before{left:6px}.sp-plank::after{right:6px}
-.sp-post{position:absolute;left:44%;width:12%;top:56%;height:34%;background:linear-gradient(90deg,#8a5a2b,#a8723a 50%,#6f4220);clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%)}
-.sp-grass{position:absolute;left:26%;right:26%;bottom:6%;height:11%;border-radius:50%;background:radial-gradient(#6fbf5a,#3f8f3a);box-shadow:0 3px 0 #2a5f28}
+.sp-plank{position:relative;flex:0 0 auto;width:96%;margin-top:4%;box-sizing:border-box;padding:5% 8%;text-align:center;border-radius:10px;background:repeating-linear-gradient(0deg,#c98d50 0 9px,#b97d42 9px 11px);border:4px solid #6f4220;box-shadow:0 4px 0 #4a2a12,0 8px 14px #0006;transform:rotate(-2deg);z-index:1}
+.sp-plank span{display:block;font:900 clamp(9px,7.4cqw,17px)/1.18 Georgia,"Times New Roman",serif;color:#3a200d;text-shadow:0 1px 0 #e9bd86;overflow-wrap:anywhere}
+.sp-post{flex:1 1 0;min-height:14%;width:12%;margin-top:-3px;background:linear-gradient(90deg,#8a5a2b,#a8723a 50%,#6f4220);clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%)}
+.sp-grass{position:absolute;left:26%;right:26%;bottom:3%;height:9%;border-radius:50%;background:radial-gradient(#6fbf5a,#3f8f3a);box-shadow:0 3px 0 #2a5f28;z-index:0}
 @keyframes spSignIn{from{opacity:0;transform:translateY(40px) scale(.8)}to{opacity:1;transform:none}}
 @keyframes spWig{25%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
 /* Cleo, la gata glotona */
@@ -94,26 +104,31 @@
 #feedBurger svg{display:block;width:100%;height:auto;overflow:visible;animation:spBob 1.1s ease-in-out infinite;pointer-events:none}
 #feedBurger.drag{transition:none;--sc:1.2;cursor:grabbing}#feedBurger.drag svg,#feedBurger.eat svg{animation:none}
 #feedBurger.eat{transition:left .25s,top .25s,transform .45s}
+#feedBurger.fall{transition:none;animation:spFall .55s ease-in forwards;pointer-events:none}
+@keyframes spFall{from{transform:translate(-50%,-50%) scale(1) rotate(0)}to{transform:translate(-50%,calc(-50% + 90px)) scale(.7) rotate(40deg);opacity:0}}
 #feedBurger.new{animation:spNew .45s cubic-bezier(.2,1.6,.4,1)}
 #feedSign{position:absolute;z-index:4;left:0;top:0;pointer-events:none;white-space:nowrap;padding:3px 9px;border-radius:99px;background:#fff6d8;color:#5a3300;font-weight:900;font-size:11.5px;box-shadow:0 2px 0 #b8860b,0 0 0 2px #ffd45e;animation:spSign 1.3s ease-in-out infinite}
 #feedSign b{display:inline-block;margin-left:3px;animation:spArr .7s ease-in-out infinite alternate}
 #nipTable{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;display:none;overflow:visible}
 body.glot #nipMic{display:none!important}
+body.glot .nipgl{display:none!important}   /* Cleo no lleva gafas en el Catnip */
 body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes spBob{50%{transform:translateY(-4px) rotate(-3deg)}}
 @keyframes spNew{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
 @keyframes spSign{50%{transform:translateY(-3px)}}
 @keyframes spArr{to{transform:translateX(4px)}}
-@media (prefers-reduced-motion:reduce){#tibEnv,#feedBurger svg,#feedSign,#feedSign b,#tibEnv::after{animation:none}}
+@media (prefers-reduced-motion:reduce){#tibSide .ts-env,#tibEnv,#feedBurger svg,#feedSign,#feedSign b,#tibEnv::after{animation:none}}
 `;
   document.head.appendChild(st);
 
   /* ---------------- Halos: solo los gatos que ascendieron ---------------- */
-  CATS.forEach(c => { if (c.o && c.o.acc === 'halo') c.o.acc = null; });   // los gatos generados ya no nacen con aureola
+  const SAFE = ['bell', 'bow', 'scarf', 'flower', 'bandana', 'phones', 'witch', 'wiz', 'tie', 'party'];   // ni aureola ni gafas (en el Catnip todos llevan gafas): cambian por otro accesorio
+  CATS.forEach((c, i) => { if (c.o && ['halo', 'glasses', 'shades'].includes(c.o.acc)) c.o.acc = SAFE[(i * 3 + 1) % SAFE.length]; });
   const HALO_G = '<g class="halo"><ellipse cx="100" cy="6" rx="30" ry="8" fill="none" stroke="#fff0a8" stroke-opacity=".45" stroke-width="11"/><ellipse cx="100" cy="6" rx="30" ry="8" fill="none" stroke="#ffd45e" stroke-width="5"/></g>';
   const _cat = catSVG;
   catSVG = function (i) {
     let s = _cat(i); const up = E().asc[i];
+    if (!up && i !== 0) s = s.replace(/<g class="halo">[\s\S]*?<\/g>/g, '');
     if (i === 0 && CATS[0].o.custom === 'tiberio') { if (!up) s = s.replace(/<g class="halo">[\s\S]*?<\/g>/, ''); }
     else if (up) s = s.replace(/<\/svg>\s*$/, HALO_G + '</svg>');
     return s;
@@ -121,7 +136,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   const _aa = ascendAnim;
   ascendAnim = function (apply) {                            // el primer ascenso es el de Tiberio; los siguientes, el gato que estés viendo
     const first = E().n === 0, who = first ? 0 : S.cur;
-    _aa(function () { apply(); const e = E(); e.n++; e.asc[who] = 1; e.l2 = 2; renderAll(); save(true); ga('ascension_especial', { gato: who + 1, n: e.n }); });
+    _aa(function () { apply(); const e = E(); e.n++; e.asc[who] = 1; e.l2 = 2; delete e.at; e.auto = 0; renderAll(); save(true); ga('ascension_especial', { gato: who + 1, n: e.n }); });
     if (first) { const c = $('ascCat'); if (c) c.innerHTML = WINGS + catSVG(0) + HRING; }
   };
 
@@ -143,6 +158,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   renderCat = function () {
     _rc(); const b = $('catBtn'), sg = signMode(); wasSign = sg;
     b.classList.toggle('sp-sign', sg); if (sg) b.innerHTML = SIGN();
+    placeSide();
     const nm = $('catName'), g = glotNow(); nm.classList.toggle('sp-has', g);
     if (g) nm.insertAdjacentHTML('beforeend', `<small class="sp-sub">${es() ? 'Gata Glotona' : 'Glutton Cat'} 🍔</small>`);
   };
@@ -151,8 +167,18 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   const ENV = '<svg class="ev" viewBox="0 0 64 48"><rect x="3" y="8" width="58" height="36" rx="5" fill="#fbe9b8" stroke="#c9a35c" stroke-width="2.5"/><path d="M4 11L32 31 60 11" fill="#f1d58a" stroke="#c9a35c" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 40c-7-5-10-9-6-12 2.4-1.6 4.8-.4 6 2 1.2-2.4 3.6-3.6 6-2 4 3 1 7-6 12z" fill="#e5484d" stroke="#a82a30" stroke-width="1.2"/></svg>';
   const env = document.createElement('button'); env.id = 'tibEnv'; env.hidden = true; env.type = 'button'; env.setAttribute('aria-label', 'Tiberio'); stg.appendChild(env);
   let envMode = '';
-  function paintEnv(m) { return m === 'peek' ? `<span class="evw">${ENV}</span><span class="av">${catSVG(0)}</span>` : ENV; }
+  function paintEnv() { return ENV; }
   env.addEventListener('click', e => { e.stopPropagation(); openLetter(stage2() ? 2 : 1); });
+  /* Tiberio junto al gato donde se consiguen los requisitos del ascenso (ambos con tamaño completo y simétricos) */
+  const side = document.createElement('button'); side.id = 'tibSide'; side.hidden = true; side.type = 'button'; side.setAttribute('aria-label', 'Tiberio'); stg.appendChild(side);
+  let sideOn = false;
+  function placeSide() {
+    const on = pairNow(), b = $('catBtn'), W = b.offsetWidth, H = b.offsetHeight, sr = stg.getBoundingClientRect(), cr = b.getBoundingClientRect();
+    b.style.setProperty('--pw', W + 'px'); b.classList.toggle('sp-pair', on);
+    if (on !== sideOn) { sideOn = on; side.hidden = !on; side.innerHTML = on ? `<span class="ts-cat">${catSVG(0)}</span><span class="ts-env">${ENV}</span>` : ''; if (on) Snd.fx('gato-nuevo'); }
+    if (on) { side.style.width = W + 'px'; side.style.height = H + 'px'; side.style.left = (sr.width / 2 + 6) + 'px'; side.style.top = (cr.top - sr.top) + 'px'; }
+  }
+  side.addEventListener('click', e => { e.stopPropagation(); openLetter(2); });
 
   /* ---------------- Carta ---------------- */
   const lt = document.createElement('div'); lt.id = 'tibLetter'; lt.hidden = true; document.body.appendChild(lt);
@@ -168,7 +194,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   function openLetter(n) {
     if (letterBusy) return; letterBusy = true; const T = TXT[es() ? 'es' : 'en'], tx = T[n], e = E();
     e.l1 = 1; save(true); ga('carta_tiberio', { carta: n });
-    lt.innerHTML = `<div class="lw"><div class="lenv"><div class="lback"></div><div class="lflap"></div><div class="lseal">❤️</div></div><div class="lpaper"><div class="lav">${catSVG(0)}</div><h3>${tx[0]}</h3>${tx.slice(1).map(p => `<p>${p}</p>`).join('')}<div class="lact">${n === 2 ? `<button data-a="no">${T.no}</button><button class="go" data-a="help">${T.help}</button>` : `<button class="go" data-a="ok">${T.ok}</button>`}</div></div></div>`;
+    lt.innerHTML = `<div class="lw"><div class="lenv"><div class="lback"></div><div class="lflap"></div><div class="lseal">❤️</div></div><div class="lpaper"><button class="lx" data-a="x" aria-label="X">✕</button><div class="lav">${catSVG(0)}</div><h3>${tx[0]}</h3>${tx.slice(1).map(p => `<p>${p}</p>`).join('')}<div class="lact">${n === 2 ? `<button data-a="no">${T.no}</button><button class="go" data-a="help">${T.help}</button>` : `<button class="go" data-a="ok">${T.ok}</button>`}</div></div></div>`;
     lt.hidden = false; void lt.offsetWidth; lt.classList.add('on'); Snd.init(); Snd.fx('cofre');
     const envEl = lt.querySelector('.lenv'), flap = lt.querySelector('.lflap'), paper = lt.querySelector('.lpaper');
     const A = (el, kf, o) => { try { return el.animate(kf, o); } catch (x) { return null; } };
@@ -187,6 +213,15 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
     if (b.dataset.a === 'help') { E().l2 = 1; save(true); ga('tiberio_ayudar'); closeLetter(); openTab('heaven'); return; }
     closeLetter();
   });
+
+  /* Mientras Tiberio espera: no se puede comprar el siguiente gato ni usar Catnip (hay que ascender sí o sí) */
+  window.addEventListener('click', e => {
+    if (!stage2()) return; const b = e.target && e.target.closest && e.target.closest('#buyHere,#nipMain'); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault(); Snd.fx('error');
+    toast(es() ? '¡Primero ayuda a Tiberio a ascender!' : 'First help Tiberio ascend!');
+    if (atIdx() > 0 && viewIdx() !== atIdx()) { S.cur = atIdx(); prevIdx = -1; renderAll(); }
+    setTimeout(() => { if (lt.hidden) openLetter(2); }, 350);
+  }, true);
 
   /* ---------------- Manito guía del ascenso ---------------- */
   const gd = document.createElement('div'); gd.id = 'tibGuide'; gd.hidden = true; gd.innerHTML = '<div class="m"><span></span><button type="button"></button></div><div class="h">👆</div>'; document.body.appendChild(gd);
@@ -210,7 +245,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   const burger = document.createElement('div'); burger.id = 'feedBurger'; burger.hidden = true; burger.innerHTML = BURGER; stg.appendChild(burger);
   const fsign = document.createElement('div'); fsign.id = 'feedSign'; fsign.hidden = true; stg.appendChild(fsign);
   const tbl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tbl.id = 'nipTable'; stg.appendChild(tbl);
-  let eating = false, drag = null, lastHint = 0, tblKey = '', swp = null;
+  let drag = null, lastHint = 0, tblKey = '', swp = null;
 
   function geo() {
     const sr = stg.getBoundingClientRect(), cr = $('catBtn').getBoundingClientRect(); if (!cr.width || !sr.width) return null;
@@ -222,11 +257,11 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   const put = (x, y) => { burger.style.left = x + 'px'; burger.style.top = y + 'px'; };
   function layoutGlot() {
     const on = glotNow(); document.body.classList.toggle('glot', on);
-    burger.hidden = !on; fsign.hidden = !on || eating || !!drag || document.body.classList.contains('nipshow');
+    burger.hidden = !on; fsign.hidden = !on || !!drag || document.body.classList.contains('nipshow');
     if (!on) { tbl.innerHTML = ''; tblKey = ''; return; }
     const g = geo(); if (!g) return;
     burger.style.width = Math.round(56 * g.s) + 'px';
-    if (!drag && !eating) put(g.home.x, g.home.y);
+    if (!drag && !burger.classList.contains('fall')) put(g.home.x, g.home.y);
     fsign.textContent = ''; fsign.innerHTML = (es() ? 'Alimenta a ' : 'Feed ') + CATS[CLEO].name + ' <b>🍔</b>';
     fsign.style.left = Math.max(4, g.home.x - 28 * g.s) + 'px'; fsign.style.top = Math.max(2, g.home.y - 50 * g.s) + 'px';
     const key = [g.sw, g.sh, g.L, g.T, g.s].map(Math.round).join('|'); if (key === tblKey) return; tblKey = key;
@@ -254,75 +289,74 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   }
   function wiggle() { const w = document.querySelector('.sp-signw'); if (!w) return; w.classList.remove('wig'); void w.offsetWidth; w.classList.add('wig'); Snd.fx('error'); }
 
-  function feedBite(n, x, y) {                                // n toques seguidos, igual que tocar al gato (combo y críticos incluidos)
-    let sum = 0, crit = false;
-    for (let k = 0; k < n; k++) {
-      const t0 = Date.now(); combo = t0 - lastTap < 700 ? Math.min(combo + 1, COMBO_MAX) : 1; lastTap = t0;
-      const c = Math.random() < CRIT_CHANCE; crit = crit || c;
-      const v = clickVal() * (1 + combo * 0.01) * (c ? CRIT_MULT : 1); gain(v); S.clicks++; sum += v;
+  /* Un toque de Cleo comiendo: igual que tocar al gato (combo y críticos incluidos) */
+  let feedT = null, feedN = 0, feedSum = 0, eating = false;
+  function feedClick() {
+    const t0 = Date.now(); combo = t0 - lastTap < 700 ? Math.min(combo + 1, COMBO_MAX) : 1; lastTap = t0;
+    const c = Math.random() < CRIT_CHANCE, v = clickVal() * (1 + combo * 0.01) * (c ? CRIT_MULT : 1);
+    gain(v); S.clicks++; feedSum += v; feedN++;
+    showCombo(false); $('coins').textContent = fmt(S.coins);
+    if (c) { Snd.crit(); haptic(); } else Snd.pop(1 + combo * 0.012);
+    if (feedN % 2 === 0) haptic();
+    if (feedN % 4 === 0 || c) {                                // un solo número cada medio segundo (no uno por toque)
+      const g = geo(), sr = sRect(); floatText(sr.left + (g ? g.mouth.x : sr.width / 2), sr.top + (g ? g.mouth.y - 30 * g.s : sr.height / 2), (c ? t('crit') + ' ' : '') + '+' + fmt(feedSum), c ? 'big' : ''); feedSum = 0;
     }
-    showCombo(false); $('coins').textContent = fmt(S.coins); haptic();
-    if (crit) Snd.crit(); else Snd.pop(1 + combo * 0.012);
-    floatText(x, y - 30, (crit ? t('crit') + ' ' : '') + '+' + fmt(sum), crit ? 'big' : '');
-    stg.classList.add('happy'); clearTimeout(window.__spH); window.__spH = setTimeout(() => stg.classList.remove('happy'), 700);
-    const svg = $('catBtn').firstElementChild; if (svg && svg.animate) svg.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06,.93)' }, { transform: 'scale(1)' }], { duration: 260 });
+    const svg = $('catBtn').firstElementChild; if (feedN % 3 === 0 && svg && svg.animate) svg.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05,.95)' }, { transform: 'scale(1)' }], { duration: 220 });
   }
-  function startEat() {
-    eating = true; burger.classList.remove('drag'); burger.classList.add('eat'); ga('cleo_hamburguesa');
-    const g = geo(); if (g) put(g.mouth.x, g.mouth.y + 6 * g.s);
-    let b = 0;
-    const tm = setInterval(() => {
-      if (!glotNow() || b >= BITES.length) { clearInterval(tm); return endEat(); }
-      const gg = geo(), sr = sRect(); feedBite(BITES[b], sr.left + (gg ? gg.mouth.x : sr.width / 2), sr.top + (gg ? gg.mouth.y : sr.height / 2)); b++;
-      burger.style.setProperty('--sc', String(Math.max(0.05, 1 - b / (BITES.length + 0.6))));
-      if (b >= BITES.length) { clearInterval(tm); setTimeout(endEat, 350); }
-    }, BITE_MS);
+  function eatStart() {                                       // la hamburguesa está en su boca: come mientras la sostengas
+    if (eating) return; eating = true; feedN = 0; feedSum = 0; burger.classList.add('eat'); stg.classList.add('happy'); ga('cleo_hamburguesa');
+    feedT = setInterval(() => { if (!glotNow() || !drag) return eatStop(); feedClick(); }, FEED_MS);
   }
-  function endEat() {
-    burger.style.removeProperty('--sc'); burger.classList.remove('eat'); burger.classList.remove('new'); void burger.offsetWidth; burger.classList.add('new');
-    eating = false; save(); layoutGlot(); setTimeout(() => burger.classList.remove('new'), 500);
+  function eatStop() {
+    if (!eating) return; eating = false; clearInterval(feedT); feedT = null; burger.classList.remove('eat'); stg.classList.remove('happy'); save();
+  }
+  function overMouth() {
+    const m = mouthOf(); if (!m) return false; const sr = sRect(), br = burger.getBoundingClientRect();
+    return Math.hypot(br.left + br.width / 2 - sr.left - m.x, br.top + br.height / 2 - sr.top - m.y) < m.r * 1.35;
+  }
+  function dropBurger() {                                     // soltarla: se cae y deja de dar toques; vuelve a aparecer junto a sus patas
+    drag = null; eatStop(); burger.classList.remove('drag'); burger.classList.add('fall');
+    setTimeout(() => { burger.classList.remove('fall'); burger.classList.remove('new'); layoutGlot(); void burger.offsetWidth; burger.classList.add('new'); setTimeout(() => burger.classList.remove('new'), 500); }, 560);
   }
   function startDrag(e) {
-    if (eating) return; const br = burger.getBoundingClientRect();
+    if (burger.classList.contains('fall')) return; const br = burger.getBoundingClientRect();
     drag = { id: e.pointerId, dx: e.clientX - (br.left + br.width / 2), dy: e.clientY - (br.top + br.height / 2) };
     burger.classList.add('drag'); Snd.fx('seleccion'); haptic(); fsign.hidden = true;
   }
-  window.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const sr = sRect(); put(e.clientX - drag.dx - sr.left, e.clientY - drag.dy - sr.top); }, true);
+  window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return; const sr = sRect(); put(e.clientX - drag.dx - sr.left, e.clientY - drag.dy - sr.top);
+    if (overMouth()) eatStart(); else eatStop();
+  }, true);
 
-  /* Toques sobre el escenario: la gata glotona y el cartel NO dan monedas; el sobre tampoco cuenta como toque al gato */
+  /* Toques sobre el escenario: la gata glotona y el cartel NO dan monedas; el sobre y Tiberio tampoco cuentan como toque al gato */
   window.addEventListener('pointerdown', e => {
     const x = e.target; if (!x || !x.closest || !stg.contains(x)) return;
     if (x.closest('#catPrev,#catNext,#buyHere,#nipMain,#wheelBtn,#catName,#nipNum')) return;
-    if (x.closest('#tibEnv')) { Snd.init(); e.stopImmediatePropagation(); return; }
+    if (x.closest('#tibEnv,#tibSide')) { Snd.init(); e.stopImmediatePropagation(); return; }
     const g = glotNow(), sg = signMode(); if (!g && !sg) return;       // gato normal: lo maneja movil.js
     e.stopImmediatePropagation(); e.preventDefault(); Snd.init();
-    if (g && x.closest('#feedBurger')) return startDrag(e);
+    if (g && x.closest('#feedBurger')) { startDrag(e); if (overMouth()) eatStart(); return; }
     swp = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
     if (sg) wiggle(); else angry(e);
   }, true);
   window.addEventListener('pointerup', e => {
-    if (drag && e.pointerId === drag.id) {
-      drag = null; burger.classList.remove('drag'); const m = mouthOf(), sr = sRect(), bx = e.clientX - sr.left, by = e.clientY - sr.top;
-      const br = burger.getBoundingClientRect(), cx = br.left + br.width / 2 - sr.left, cy = br.top + br.height / 2 - sr.top;
-      if (m && Math.hypot(cx - m.x, cy - m.y) < m.r * 1.5 && glotNow()) startEat(); else layoutGlot();
-      return;
-    }
+    if (drag && e.pointerId === drag.id) return dropBurger();
     if (!swp || e.pointerId !== swp.id) return; const s = swp; swp = null;
     const dx = e.clientX - s.x, dy = e.clientY - s.y;
     if (performance.now() - s.t < 600 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) goCat(dx < 0 ? 1 : -1);
   }, true);
-  window.addEventListener('pointercancel', () => { swp = null; if (drag) { drag = null; burger.classList.remove('drag'); layoutGlot(); } }, true);
+  window.addEventListener('pointercancel', () => { swp = null; if (drag) dropBurger(); }, true);
 
   /* ---------------- Vigilante general ---------------- */
   function sync() {
     let m = '';
-    if (!isPv() && !nipOnNow() && !document.body.classList.contains('nipshow') && lt.hidden) {
-      const v = viewIdx();
-      if (stage1() && v === 0) m = 'near'; else if (stage2() && v !== 0 && S.cats[v]) m = 'peek';
-    }
-    if (m !== envMode) { envMode = m; env.hidden = !m; env.className = m; env.innerHTML = m ? paintEnv(m) : ''; env.id = 'tibEnv'; }
+    if (!isPv() && lt.hidden && !document.body.classList.contains('nipshow') && viewIdx() === 0 && (stage1() || (stage2() && atIdx() === 0))) m = 'near';
+    if (m !== envMode) { envMode = m; env.hidden = !m; env.className = m; env.innerHTML = m ? paintEnv() : ''; env.id = 'tibEnv'; }
+    if (stage2() && E().at == null) { E().at = frontier(); save(true); }     // Tiberio se queda con el gato donde se alcanzó el ascenso
     if (signMode() !== wasSign) renderCat();
-    if (glotNow() !== document.body.classList.contains('glot')) { renderCat(); }
+    if (pairNow() !== sideOn) renderCat(); else placeSide();
+    if (glotNow() !== document.body.classList.contains('glot')) renderCat();
+    if (pairNow() && !E().auto && lt.hidden && $('modal').hidden && $('infoOv').hidden) { E().auto = 1; save(true); setTimeout(() => { if (pairNow() && lt.hidden) openLetter(2); }, 900); }
     layoutGlot(); guide();
   }
   setInterval(sync, 160);

@@ -11,13 +11,16 @@ main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
 h1{color:#ffd45e;font-size:28px}
 h2{color:#cbbfff;font-size:19px;margin-top:28px}
 a{color:#ffd45e}
-.back{display:inline-block;margin-bottom:10px}
+.back{display:none}
+.topx{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#1a1330f2;border-bottom:2px solid #ffd45e55;animation:topin .35s ease-out both}
+.topx a{text-decoration:none;font-weight:800}
+.topx .xb{width:44px;height:44px;border-radius:50%;background:#2a1f4a;color:#fff;border:2px solid #ffd45e;font:700 24px/40px sans-serif;text-align:center}
+@keyframes topin{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a href="index.html" aria-label="Cerrar" style="position:fixed;top:12px;right:12px;z-index:9;width:44px;height:44px;border-radius:50%;background:#2a1f4a;color:#fff;border:2px solid #ffd45e;font:700 28px/40px sans-serif;text-align:center;text-decoration:none">×</a>
+<div class="topx"><a href="index.html">← Volver al juego</a><a href="index.html" class="xb" aria-label="Cerrar">✕</a></div>
 <main>
-<a class="back" href="index.html">← Volver al juego</a>
 <h1>Política de privacidad</h1>
 <p>Última actualización: 10/12/2026</p>
 <p>Esta política explica qué datos se usan cuando juegas a Purr Tycoon en el navegador. La usamos para cumplir con las redes de publicidad que mostramos en el juego.</p>

@@ -38,6 +38,14 @@ body.inmg #tbClose{display:grid}
 #topbar .giftfab small{position:static;padding:0;background:none;box-shadow:none;font-size:12px;line-height:1;color:#ffd45e}
 /* en los minijuegos el ✕ de siempre se esconde: el de la barra hace lo mismo */
 .wlg .wlbar>button[id$="Close"]{display:none!important}
+/* botón "¿Cómo jugar?" (solo dentro de un minijuego): reemplaza al botoncito "i" de cada minijuego */
+#tbM{flex:1 1 auto;min-width:0;display:none;justify-content:center}
+body.inmg #tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.4,1) both}
+#tbHow{max-width:88px;min-height:34px;padding:3px 10px;border-radius:99px;background:linear-gradient(#ffd45e,#f5b301);color:#3b2600;font:900 11.5px/1.05 system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #b8860b,0 0 0 2px #ffffff40;white-space:normal;animation:tbHowPulse 2.4s ease-in-out infinite}
+#tbHow:active{transform:scale(.94)}
+@keyframes tbHowIn{from{opacity:0;transform:translateY(-14px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes tbHowPulse{50%{box-shadow:0 2px 0 #b8860b,0 0 0 4px #ffd45e55}}
+.wlg .wlbar .infob{display:none!important}
 /* los minijuegos empiezan debajo de la barra y su contenido se centra (arriba el título; el resto, al centro) */
 .wlg{padding-top:var(--tb)!important;box-sizing:border-box}
 .wlg .wlbox>*{order:2}
@@ -49,7 +57,7 @@ body.inmg #tbClose{display:grid}
 
   // ---------- La barra (fija) y un espacio del mismo alto en el juego principal para que no tape las monedas
   const bar = doc.createElement('div'); bar.id = 'topbar';
-  bar.innerHTML = '<div id="tbL"><button id="tbClose" class="tbb" type="button" aria-label="Close">✕</button></div><div id="tbR"><button id="fsBtn" class="tbb" type="button" hidden></button></div>';
+  bar.innerHTML = '<div id="tbL"><button id="tbClose" class="tbb" type="button" aria-label="Close">✕</button></div><div id="tbM"><button id="tbHow" class="tbb" type="button"></button></div><div id="tbR"><button id="fsBtn" class="tbb" type="button" hidden></button></div>';
   doc.body.appendChild(bar);
   const sp = doc.createElement('div'); sp.id = 'tbSpacer'; app.insertBefore(sp, app.firstChild);
 
@@ -61,6 +69,15 @@ body.inmg #tbClose{display:grid}
   doc.getElementById('tbClose').addEventListener('click', e => {
     e.stopPropagation(); const w = abierto(), b = w && w.querySelector('.wlbar>button[id$="Close"]'); if (b) b.click();
   });
+  // ---------- "¿Cómo jugar?": abre la explicación del minijuego que esté abierto (la misma de antes, ahora siempre a la vista)
+  const INFO = [['wlg', 'wl'], ['ttg', 'tt'], ['c4g', 'c4'], ['wsg', 'ws'], ['dpg', 'dp'], ['dmg', 'dm'], ['sdg', 'sd']];
+  const how = doc.getElementById('tbHow');
+  function pintarHow() {
+    const w = abierto(), k = w && (INFO.find(p => p[0] === w.id) || [])[1];
+    if (k) how.dataset.info = k; else delete how.dataset.info;
+    how.innerHTML = (window.S && S.lang === 'es') ? '¿Cómo<br>jugar?' : 'How to<br>play?';
+  }
+  setInterval(pintarHow, 300);
   const marcar = () => doc.body.classList.toggle('inmg', !!abierto());
   new MutationObserver(marcar).observe(doc.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   marcar();
