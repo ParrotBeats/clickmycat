@@ -217,7 +217,7 @@ function askNoGames(o) {
   ov.addEventListener('click', async e => {
     if (busy) return;
     if (e.target === ov || e.target.closest('.cfx,.no')) { fin(); if (o.exit) o.exit(); }
-    else if (e.target.closest('.ad')) { busy = true; let ok = false; try { ok = await o.more(); } catch (x) {} busy = false; if (ok) { fin(); o.start(); } }
+    else if (e.target.closest('.ad')) { busy = true; ov.style.visibility = 'hidden'; let ok = false; try { ok = await o.more(); } catch (x) {} busy = false; if (ok) { fin(); o.start(); } else ov.style.visibility = ''; } // el aviso se esconde mientras corre el anuncio (si no, tapaba al anuncio propio y no se podía cerrar)
   });
   requestAnimationFrame(() => ov.classList.add('on'));
 }
