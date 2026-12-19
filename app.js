@@ -80,7 +80,7 @@ const I18N = {
     heaven: 'Heaven', heavenDesc: 'Ascend to earn Halos. Each Halo gives +{b}% production and taps forever. You restart from zero, but stronger.', ascend: 'Ascend',
     ascendHint: 'Next Halo at {v} total coins earned', ascending: 'Ascending to Heaven…', ascended: '✨ You ascended! +{n} Halos', noHalos: 'Keep playing: you need more total coins to earn a Halo', confirmAscend: 'Ascend now? Cats, buildings and upgrades reset. You earn {n} Halo(s).',
     pawName: 'Strong Paws', pawDesc: '+1 coin per tap (max 15)', goldName: 'Golden Paws', goldDesc: '+0.2% of your coins/sec per tap (max 20)', needDia: 'Win 💎 in the Minigames tab to get Catnip!',
-    crit: 'CRIT!', combo: 'combo', happyCat: 'Happy cat!', producing: 'Total production', wheel: 'Daily Wheel', wheelDesc: 'Spin for coins, 💎 or a free Catnip!', spinFree: 'SPIN (free)', spinAd: 'Watch ad to spin ({n} left)', claim: 'Claim', claimX2: 'Claim x2 (watch ad)', adNote: 'Ads are optional. Rewards are only given after the ad finishes.', adWait: 'Ad not ready yet, try again in a few seconds', adLimit: 'Daily ad limit reached. Come back tomorrow!', adFail: 'No ad available right now', nextFree: 'Next free spin in', welcomeBack: 'Welcome back!', tapOpen: 'Tap the gift to open it!', awayFor: 'You were away for {v}', streakDay: 'Day {n} reward', music: 'Music', spin: 'Spin', comeBack: 'Come back later', spinDia: 'Spin', doubled: '🎉 Prize doubled! {v}', doubledOff: '🎉 Doubled! +{v} coins', milestone: '🎉 {b} milestone! Production x2', nextX2: 'Next ×2 at {n}', freeUsed: 'Free spin used', dailyTitle: 'Daily rewards', dailyDesc: 'Open the game every day for better prizes. Miss a day and the streak restarts at Day 1.', view: 'View', dayN: 'Day {n}', dailyDay: 'Day {n} of 7', nextReward: 'Next reward in', wsTitle: 'Word Search', wsDesc: 'Find the hidden words. Win 💎5!', wsLv0: 'Easy', wsLv1: 'Medium', wsLv2: 'Hard', wsLv3: 'Expert', wsWords: 'words', wsPick: 'Choose your board', wsSolved: 'Solved in {s}!', wsGaveUp: 'You gave up. These were the missing words.', wsHintOk: 'Look at the glowing letter: a word starts there!', houseTag: 'A word from us', houseWait: 'Reward in {s}s', houseDone: 'Claim reward ✓', wlDesc: 'Guess the 6-letter word in 6 tries. Win 💎5-10: fewer tries, more diamonds!', wlPlay: 'Play', wlResume: 'Resume', wlLeft: 'Games: {n}/{m}', wlMore: '+3 games (watch ad)', wlHint: 'Hint', wlGive: 'Give up', wlGiveAsk: 'Give up this game? It still counts as played today.', wlWin: 'You got it!', wlLose: 'The word was {w}', wlLast: 'Last chance (watch ad)', wlLastAsk: 'Out of tries! Want one last chance?', wlNoThanks: 'No thanks, show the word', wlAgain: 'New game', wlExit: 'Close', wlShort: 'Not enough letters', wlNotWord: 'Not in the word list', wlNoHints: 'No more letters left to reveal', wlHintOk: 'Hint: letter {p} is {c}', wlHelpTitle: 'Hint', wlHelpAsk: 'Tap the button to get a hint', wlHelpHave: 'Letters you already revealed', wlHelpGo: 'Show hint', wlGot: '+{v} 💎', wlDoubled: '🎉 Doubled! +{v} 💎', wlMoreOk: '+{n} games unlocked!', wlNoGames: 'No games left today', ttTitle: 'Tic-Tac-Toe', ttDesc: 'Beat the mouse bot! Win 💎3 (draw 💎1)', ttYour: 'Your turn', ttThinking: 'The mouse is thinking', ttWin: 'You win!', ttLose: 'The mouse won', ttDraw: "It's a draw", ttRematch: 'Free rematch (watch ad)', wlWinN: 'You got it in {n}!', c4Title: 'Connect Four', c4Desc: 'Connect four before the mouse does! Win 💎6 (draw 💎2)', volume: 'Volume', needDiaSpin: 'You need {n} 💎 to spin. Earn more in the Minigames tab!', luckyPaw: '👻 Ghost cat! +{v} coins', diamonds: 'Diamonds', lockedCat: 'This cat is locked!', lockedShop: 'Unlock {n} to open its shop', needCoins: 'Not enough coins yet!', allTime: 'Total coins earned: {v}', legalPriv: 'Privacy', legalContact: 'Contact', gamesHero: 'Win 💎 Diamonds here!', gamesSub: 'Play mini-games to earn diamonds, then spend them on Catnip for x7 production.' },
+    crit: 'CRIT!', combo: 'combo', happyCat: 'Happy cat!', producing: 'Total production', wheel: 'Daily Wheel', wheelDesc: 'Spin for coins, 💎 or a free Catnip!', spinFree: 'SPIN (free)', spinAd: 'Watch ad to spin ({n} left)', claim: 'Claim', claimX2: 'Claim x2 (watch ad)', adNote: 'Ads are optional. Rewards are only given after the ad finishes.', adWait: 'Ad not ready yet, try again in a few seconds', adLimit: 'Daily ad limit reached. Come back tomorrow!', adFail: 'No ad available right now', nextFree: 'Next free spin in', welcomeBack: 'Welcome back!', tapOpen: 'Tap the gift to open it!', awayFor: 'You were away for {v}', streakDay: 'Day {n} reward', music: 'Music', spin: 'Spin', comeBack: 'Come back later', spinDia: 'Spin', doubled: '🎉 Prize doubled! {v}', doubledOff: '🎉 Doubled! +{v} coins', milestone: '🎉 {b} milestone! Production x2', nextX2: 'Next ×2 at {n}', freeUsed: 'Free spin used', dailyTitle: 'Daily rewards', dailyDesc: 'Open the game every day for better prizes. Miss a day and the streak restarts at Day 1.', view: 'View', dayN: 'Day {n}', dailyDay: 'Day {n} of 7', nextReward: 'Next reward in', wsTitle: 'Word Search', wsDesc: 'Find the hidden words. Win 💎5!', wsLv0: 'Easy', wsLv1: 'Medium', wsLv2: 'Hard', wsLv3: 'Expert', wsWords: 'words', wsPick: 'Choose your board', wsSolved: 'Solved in {s}!', wsGaveUp: 'You gave up. These were the missing words.', wsHintOk: 'Look at the glowing letter: a word starts there!', houseTag: 'A word from us', houseWait: 'Reward in {s}s', houseDone: 'Claim reward ✓', wlDesc: 'Guess the 6-letter word in 6 tries. Win 💎5-10: fewer tries, more diamonds!', wlPlay: 'Play', wlResume: 'Resume', wlLeft: 'Games: {n}/{m}', wlMore: '+3 games (watch ad)', wlHint: 'Hint', wlGive: 'Give up', wlGiveAsk: 'Give up this game? It still counts as played today.', wlWin: 'You got it!', wlLose: 'The word was {w}', wlLast: 'Last chance (watch ad)', wlLastAsk: 'Out of tries! Want one last chance?', wlNoThanks: 'No thanks, show the word', wlAgain: 'New game', wlExit: 'Close', wlShort: 'Not enough letters', wlNotWord: 'Not in the word list', wlNoHints: 'No more letters left to reveal', wlHintOk: 'Hint: letter {p} is {c}', wlHelpTitle: 'Hint', wlHelpAsk: 'Tap the button to get a hint', wlHelpHave: 'Letters you already revealed', wlHelpGo: 'Show hint', wlGot: '+{v} 💎', wlDoubled: '🎉 Doubled! +{v} 💎', wlMoreOk: '+{n} games unlocked!', wlNoGames: 'No games left today', wlNoMore: 'You are out of games for today', ttTitle: 'Tic-Tac-Toe', ttDesc: 'Beat the mouse bot! Win 💎3 (draw 💎1)', ttYour: 'Your turn', ttThinking: 'The mouse is thinking', ttWin: 'You win!', ttLose: 'The mouse won', ttDraw: "It's a draw", ttRematch: 'Free rematch (watch ad)', wlWinN: 'You got it in {n}!', c4Title: 'Connect Four', c4Desc: 'Connect four before the mouse does! Win 💎6 (draw 💎2)', volume: 'Volume', needDiaSpin: 'You need {n} 💎 to spin. Earn more in the Minigames tab!', luckyPaw: '👻 Ghost cat! +{v} coins', diamonds: 'Diamonds', lockedCat: 'This cat is locked!', lockedShop: 'Unlock {n} to open its shop', needCoins: 'Not enough coins yet!', allTime: 'Total coins earned: {v}', legalPriv: 'Privacy', legalContact: 'Contact', gamesHero: 'Win 💎 Diamonds here!', gamesSub: 'Play mini-games to earn diamonds, then spend them on Catnip for x7 production.' },
   es: { coin: 'Moneda', coins: 'Monedas', perSec: '/s', lvl: 'Nv', nextWave: 'Próxima lluvia de monedas: {v}', shop: 'Tienda', upgrades: 'Mejoras', play: 'Minijuegos', settings: 'Ajustes',
     food: 'Comida', treat: 'Premio', toy: 'Juguete', litter: 'Arenero', accessory: 'Accesorio', owned: 'Tienes', each: 'c/u', buy: 'Comprar',
     nextCat: 'Siguiente gato', allCats: '¡Todos los gatos desbloqueados! 😻', needPrev: '¡Desbloquea primero el gato anterior!', nipLock: '¡Catnip activo! Podrás cambiar de gato cuando termine.', newCat: '¡Nuevo gato: {n}!',
@@ -93,7 +93,7 @@ const I18N = {
     heaven: 'Cielo', heavenDesc: 'Asciende para ganar Halos. Cada Halo da +{b}% de producción y toques para siempre. Empiezas de cero, pero más fuerte.', ascend: 'Ascender',
     ascendHint: 'Siguiente Halo al acumular {v} monedas en total', ascending: 'Ascendiendo al cielo…', ascended: '✨ ¡Ascendiste! +{n} Halos', noHalos: 'Sigue jugando: necesitas más monedas acumuladas para ganar un Halo', confirmAscend: '¿Ascender ahora? Gatos, edificios y mejoras se reinician. Ganas {n} Halo(s).',
     pawName: 'Patitas fuertes', pawDesc: '+1 moneda por toque (máx. 15)', goldName: 'Patitas doradas', goldDesc: '+0.2% de tus monedas/s por toque (máx. 20)', needDia: '¡Gana 💎 en la pestaña Minijuegos para conseguir Catnip!',
-    crit: '¡CRÍTICO!', combo: 'combo', happyCat: '¡Gato feliz!', producing: 'Producción total', wheel: 'Ruleta diaria', wheelDesc: '¡Gira por monedas, 💎 o un Catnip gratis!', spinFree: 'GIRAR (gratis)', spinAd: 'Ver anuncio para girar (quedan {n})', claim: 'Reclamar', claimX2: 'Reclamar x2 (ver anuncio)', adNote: 'Los anuncios son opcionales. El premio solo se da cuando termina el anuncio.', adWait: 'El anuncio aún no está listo, intenta en unos segundos', adLimit: 'Límite diario de anuncios alcanzado. ¡Vuelve mañana!', adFail: 'No hay anuncio disponible ahora', nextFree: 'Próximo giro gratis en', welcomeBack: '¡Bienvenido de vuelta!', tapOpen: '¡Toca el regalo para abrirlo!', awayFor: 'Estuviste fuera {v}', streakDay: 'Premio del día {n}', music: 'Música', spin: 'Girar', comeBack: 'Vuelve más tarde', spinDia: 'Girar', doubled: '🎉 ¡Premio duplicado! {v}', doubledOff: '🎉 ¡Duplicado! +{v} monedas', milestone: '🎉 ¡Hito de {b}! Producción x2', nextX2: 'Próx. ×2 a las {n}', freeUsed: 'Giro gratis usado', dailyTitle: 'Recompensas diarias', dailyDesc: 'Entra todos los días para premios cada vez mejores. Si faltas un día, la racha vuelve al Día 1.', view: 'Ver', dayN: 'Día {n}', dailyDay: 'Día {n} de 7', nextReward: 'Próxima recompensa en', wsTitle: 'Sopa de letras', wsDesc: 'Encuentra las palabras ocultas. ¡Gana 💎5!', wsLv0: 'Fácil', wsLv1: 'Medio', wsLv2: 'Difícil', wsLv3: 'Experto', wsWords: 'palabras', wsPick: 'Elige tu tablero', wsSolved: '¡Resuelta en {s}!', wsGaveUp: 'Te rendiste. Estas eran las palabras que faltaban.', wsHintOk: 'Mira la letra que brilla: ¡ahí empieza una palabra!', houseTag: 'Un mensaje nuestro', houseWait: 'Premio en {s} s', houseDone: 'Reclamar premio ✓', wlDesc: 'Adivina la palabra de 6 letras en 6 intentos. Gana 💎5-10: ¡menos intentos, más diamantes!', wlPlay: 'Jugar', wlResume: 'Continuar', wlLeft: 'Partidas: {n}/{m}', wlMore: '+3 partidas (ver anuncio)', wlHint: 'Ayuda', wlGive: 'Rendirme', wlGiveAsk: '¿Abandonar esta partida? Igual cuenta como jugada hoy.', wlWin: '¡Lo lograste!', wlLose: 'La palabra era {w}', wlLast: 'Última oportunidad (ver anuncio)', wlLastAsk: '¡Se acabaron los intentos! ¿Quieres una última oportunidad?', wlNoThanks: 'No, gracias. Ver la palabra', wlAgain: 'Nueva partida', wlExit: 'Cerrar', wlShort: 'Faltan letras', wlNotWord: 'No está en la lista de palabras', wlNoHints: 'No quedan letras por revelar', wlHintOk: 'Ayuda: la letra {p} es {c}', wlHelpTitle: 'Pista', wlHelpAsk: 'Toca el botón para obtener una pista', wlHelpHave: 'Letras que ya descubriste', wlHelpGo: 'Mostrar pista', wlGot: '+{v} 💎', wlDoubled: '🎉 ¡Duplicado! +{v} 💎', wlMoreOk: '¡{n} partidas más!', wlNoGames: 'No te quedan partidas hoy', ttTitle: 'Triki', ttDesc: '¡Gánale al ratón! Gana 💎3 (empate 💎1)', ttYour: 'Tu turno', ttThinking: 'El ratón está pensando', ttWin: '¡Ganaste!', ttLose: 'Ganó el ratón', ttDraw: 'Empate', ttRematch: 'Revancha gratis (ver anuncio)', wlWinN: '¡Lo lograste en {n}!', c4Title: 'Cuatro en línea', c4Desc: '¡Conecta cuatro antes que el ratón! Gana 💎6 (empate 💎2)', volume: 'Volumen', needDiaSpin: 'Necesitas {n} 💎 para girar. ¡Consigue más en la pestaña Minijuegos!', luckyPaw: '👻 ¡Gato fantasma! +{v} monedas', diamonds: 'Diamantes', lockedCat: '¡Este gato está bloqueado!', lockedShop: 'Desbloquea a {n} para abrir su tienda', needCoins: 'Aún no te alcanzan las monedas', allTime: 'Monedas totales ganadas: {v}', legalPriv: 'Privacidad', legalContact: 'Contacto', gamesHero: '¡Gana 💎 Diamantes aquí!', gamesSub: 'Juega minijuegos para ganar diamantes y gástalos en Catnip: producción x7.' }
+    crit: '¡CRÍTICO!', combo: 'combo', happyCat: '¡Gato feliz!', producing: 'Producción total', wheel: 'Ruleta diaria', wheelDesc: '¡Gira por monedas, 💎 o un Catnip gratis!', spinFree: 'GIRAR (gratis)', spinAd: 'Ver anuncio para girar (quedan {n})', claim: 'Reclamar', claimX2: 'Reclamar x2 (ver anuncio)', adNote: 'Los anuncios son opcionales. El premio solo se da cuando termina el anuncio.', adWait: 'El anuncio aún no está listo, intenta en unos segundos', adLimit: 'Límite diario de anuncios alcanzado. ¡Vuelve mañana!', adFail: 'No hay anuncio disponible ahora', nextFree: 'Próximo giro gratis en', welcomeBack: '¡Bienvenido de vuelta!', tapOpen: '¡Toca el regalo para abrirlo!', awayFor: 'Estuviste fuera {v}', streakDay: 'Premio del día {n}', music: 'Música', spin: 'Girar', comeBack: 'Vuelve más tarde', spinDia: 'Girar', doubled: '🎉 ¡Premio duplicado! {v}', doubledOff: '🎉 ¡Duplicado! +{v} monedas', milestone: '🎉 ¡Hito de {b}! Producción x2', nextX2: 'Próx. ×2 a las {n}', freeUsed: 'Giro gratis usado', dailyTitle: 'Recompensas diarias', dailyDesc: 'Entra todos los días para premios cada vez mejores. Si faltas un día, la racha vuelve al Día 1.', view: 'Ver', dayN: 'Día {n}', dailyDay: 'Día {n} de 7', nextReward: 'Próxima recompensa en', wsTitle: 'Sopa de letras', wsDesc: 'Encuentra las palabras ocultas. ¡Gana 💎5!', wsLv0: 'Fácil', wsLv1: 'Medio', wsLv2: 'Difícil', wsLv3: 'Experto', wsWords: 'palabras', wsPick: 'Elige tu tablero', wsSolved: '¡Resuelta en {s}!', wsGaveUp: 'Te rendiste. Estas eran las palabras que faltaban.', wsHintOk: 'Mira la letra que brilla: ¡ahí empieza una palabra!', houseTag: 'Un mensaje nuestro', houseWait: 'Premio en {s} s', houseDone: 'Reclamar premio ✓', wlDesc: 'Adivina la palabra de 6 letras en 6 intentos. Gana 💎5-10: ¡menos intentos, más diamantes!', wlPlay: 'Jugar', wlResume: 'Continuar', wlLeft: 'Partidas: {n}/{m}', wlMore: '+3 partidas (ver anuncio)', wlHint: 'Ayuda', wlGive: 'Rendirme', wlGiveAsk: '¿Abandonar esta partida? Igual cuenta como jugada hoy.', wlWin: '¡Lo lograste!', wlLose: 'La palabra era {w}', wlLast: 'Última oportunidad (ver anuncio)', wlLastAsk: '¡Se acabaron los intentos! ¿Quieres una última oportunidad?', wlNoThanks: 'No, gracias. Ver la palabra', wlAgain: 'Nueva partida', wlExit: 'Cerrar', wlShort: 'Faltan letras', wlNotWord: 'No está en la lista de palabras', wlNoHints: 'No quedan letras por revelar', wlHintOk: 'Ayuda: la letra {p} es {c}', wlHelpTitle: 'Pista', wlHelpAsk: 'Toca el botón para obtener una pista', wlHelpHave: 'Letras que ya descubriste', wlHelpGo: 'Mostrar pista', wlGot: '+{v} 💎', wlDoubled: '🎉 ¡Duplicado! +{v} 💎', wlMoreOk: '¡{n} partidas más!', wlNoGames: 'No te quedan partidas hoy', wlNoMore: 'Ya no te quedan más partidas por hoy', ttTitle: 'Triki', ttDesc: '¡Gánale al ratón! Gana 💎3 (empate 💎1)', ttYour: 'Tu turno', ttThinking: 'El ratón está pensando', ttWin: '¡Ganaste!', ttLose: 'Ganó el ratón', ttDraw: 'Empate', ttRematch: 'Revancha gratis (ver anuncio)', wlWinN: '¡Lo lograste en {n}!', c4Title: 'Cuatro en línea', c4Desc: '¡Conecta cuatro antes que el ratón! Gana 💎6 (empate 💎2)', volume: 'Volumen', needDiaSpin: 'Necesitas {n} 💎 para girar. ¡Consigue más en la pestaña Minijuegos!', luckyPaw: '👻 ¡Gato fantasma! +{v} monedas', diamonds: 'Diamantes', lockedCat: '¡Este gato está bloqueado!', lockedShop: 'Desbloquea a {n} para abrir su tienda', needCoins: 'Aún no te alcanzan las monedas', allTime: 'Monedas totales ganadas: {v}', legalPriv: 'Privacidad', legalContact: 'Contacto', gamesHero: '¡Gana 💎 Diamantes aquí!', gamesSub: 'Juega minijuegos para ganar diamantes y gástalos en Catnip: producción x7.' }
 };
 let lang = 'en';
 function deviceLang() { // idioma del celular: español si está en español (o Telegram en español); cualquier otro idioma -> inglés
@@ -198,6 +198,27 @@ function askConfirm(msg, cb) {                       // ventana propia del juego
   ov.querySelector('p').textContent = msg; document.body.appendChild(ov);
   const fin = v => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 220); cb(v); };
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.cfx,.no')) fin(false); else if (e.target.closest('.go')) fin(true); });
+  requestAnimationFrame(() => ov.classList.add('on'));
+}
+
+/* ===== AVISO "NO TE QUEDAN PARTIDAS POR HOY" (lo usan los 7 minijuegos) =====
+   Sale cuando el jugador intenta empezar otra partida y ya no le quedan. Dos botones: Cerrar (izquierda) y
+   "+3 partidas (ver anuncio)" (derecha). Si ve el anuncio, la partida nueva empieza directamente.
+   o.more  = función que muestra el anuncio y da las 3 partidas (devuelve true si el jugador las ganó)
+   o.start = empieza la partida nueva · o.exit = qué hacer al cerrar (dentro de un juego: salir al menú; desde el menú: nada) */
+function askNoGames(o) {
+  if (!document.getElementById('ngStyle')) { const st = document.createElement('style'); st.id = 'ngStyle'; st.textContent = '#cfOv .cfa .ad{background:linear-gradient(90deg,#ff9f1c,#ff6f9c);color:#2b1a3a;box-shadow:0 3px 0 #b8416a}'; document.head.appendChild(st); }
+  const old = document.getElementById('cfOv'); if (old) old.remove();
+  const ov = document.createElement('div'); ov.id = 'cfOv';
+  ov.innerHTML = '<div class="cfb" role="dialog" aria-modal="true"><button class="cfx" type="button" aria-label="X">✕</button><p></p><div class="cfa"><button class="no" type="button"></button><button class="ad" type="button"></button></div></div>';
+  ov.querySelector('p').textContent = '😿 ' + t('wlNoMore'); ov.querySelector('.no').textContent = t('wlExit'); ov.querySelector('.ad').textContent = '🎬 ' + t('wlMore');
+  document.body.appendChild(ov);
+  let busy = false; const fin = () => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 220); };
+  ov.addEventListener('click', async e => {
+    if (busy) return;
+    if (e.target === ov || e.target.closest('.cfx,.no')) { fin(); if (o.exit) o.exit(); }
+    else if (e.target.closest('.ad')) { busy = true; let ok = false; try { ok = await o.more(); } catch (x) {} busy = false; if (ok) { fin(); o.start(); } }
+  });
   requestAnimationFrame(() => ov.classList.add('on'));
 }
 
@@ -532,7 +553,7 @@ function refresh() {
   $('app').classList.toggle('nip', nip); $('nipBadge').hidden = !nip; if (nip) $('nipBadge').textContent = `🌿 x${NIP_MULT} · ${left}s`;
   $('nipTimer').textContent = nip ? `${t('active')}: ${left}s` : ''; const p = nipPrice(), bn = $('buyNip');
   bn.textContent = '💎 ' + fmt(p); bn.classList.toggle('can', S.diamonds >= p);
-  const nm = $('nipMain'); nm.classList.toggle('on', nip); nm.classList.toggle('can', S.freeNip > 0 || S.diamonds >= p); $('nipMainSub').textContent = nip ? `${left}s` : 'x' + NIP_MULT; nm.style.setProperty('--p', nip ? Math.min(100, (S.nip.until - Date.now()) / (NIP_SECONDS * 10)) : 0); $('nipMainPrice').textContent = S.freeNip > 0 ? `🌿 FREE x${S.freeNip}` : '💎 ' + fmt(p);
+  const nm = $('nipMain'); nm.classList.toggle('on', nip); nm.classList.toggle('can', S.freeNip > 0 || S.diamonds >= p); $('nipMainSub').textContent = nip ? `${left}s` : 'x' + NIP_MULT; nm.style.setProperty('--p', nip ? Math.min(100, (S.nip.until - Date.now()) / (NIP_SECONDS * 10)) : 0); $('nipMainPrice').textContent = S.freeNip > 0 ? `🌿 ${t('free')} x${S.freeNip}` : '💎 ' + fmt(p);
   const as = $('ascend'); if (as) { const g = haloGain(); setHTML(as, `${t('ascend')} (+${fmt(g)} ${HALO})`); as.classList.toggle('can', g > 0); }
   updateNotif();
   const nipOn = Date.now() < S.nip.until; $('x7').classList.toggle('on', nipOn); const synthOn = nipOn && S.music && (!AUDIO.catnip || Bgm.fail.catnip); if (synthOn && !Snd.mt) Snd.musicStart(); if (!synthOn && Snd.mt) Snd.musicStop();
@@ -704,7 +725,7 @@ const AdGate = {
 /* ============ REWARDS: coins that scale with your production ============ */
 const prizeCoins = m => Math.max(base * 60 * m, clickVal() * 40 * m); // m minutes of production (with a floor for new players)
 const SREW = [{ k: 'coins', m: 3 }, { k: 'coins', m: 5 }, { k: 'dia', v: 2 }, { k: 'coins', m: 8 }, { k: 'dia', v: 3 }, { k: 'coins', m: 12 }, { k: 'nip', v: 1 }]; // daily login: minutes of production / diamonds / free catnip
-const rewTxt = r => r.k === 'coins' ? `${PC} ${fmt(prizeCoins(r.m))}` : r.k === 'dia' ? `💎 ${r.v}` : '🌿 FREE Catnip';
+const rewTxt = r => r.k === 'coins' ? `${PC} ${fmt(prizeCoins(r.m))}` : r.k === 'dia' ? `💎 ${r.v}` : '🌿 ' + (lang === 'es' ? 'Catnip Gratis' : 'Free Catnip');
 function giveReward(r, x = 1) { if (r.k === 'coins') gain((r.v !== undefined ? r.v : prizeCoins(r.m)) * x); else if (r.k === 'dia') S.diamonds += r.v * x; else S.freeNip += r.v * x; }
 function useFreeNip() { if (S.freeNip < 1) return; S.freeNip--; S.nip.until = Math.max(Date.now(), S.nip.until) + NIP_SECONDS * 1000; Snd.init(); Snd.fanfare(); save(true); }
 
@@ -717,12 +738,12 @@ let wheelRot = 0, spinning = false, wMode = '';
 function wheelHTML() {
   const n = WSEGS.length, a = 360 / n;
   const grad = WSEGS.map((_, i) => `${WCOL[i]} ${i * a}deg ${(i + 1) * a}deg`).join(',');
-  const labels = WSEGS.map((id, i) => { const p = WPRIZES.find(q => q.id === id); const tx = p.k === 'coins' ? `${PC}<br>${fmt(wAmt[p.id] = prizeCoins(p.m))}` : p.k === 'dia' ? `💎<br>${p.v}` : '🌿<br>FREE'; return `<div class="wl" style="--a:${i * a + a / 2}deg"><span>${tx}</span></div>`; }).join('');
+  const labels = WSEGS.map((id, i) => { const p = WPRIZES.find(q => q.id === id); const tx = p.k === 'coins' ? `${PC}<br>${fmt(wAmt[p.id] = prizeCoins(p.m))}` : p.k === 'dia' ? `💎<br>${p.v}` : '🌿<br>' + t('free'); return `<div class="wl" style="--a:${i * a + a / 2}deg"><span>${tx}</span></div>`; }).join('');
   return `<div class="wheel-wrap"><div class="wptr">▼</div><div class="wheel" id="wheel" style="background:conic-gradient(${grad});transform:rotate(${wheelRot}deg)">${labels}</div><div class="whub">🐱</div></div>`;
 }
 function renderWheel() {
   wMode = 'wheel'; const d = S.daily, free = d.free < 1, p = S.pendPrize, left = AD_CFG.spins - d.adSpins; let b = wheelHTML();
-  if (p) b += `<div class="prize">${p.k === 'coins' ? '+' + PC + ' ' + fmt(p.v) : p.k === 'dia' ? '+💎 ' + p.v : '🌿 FREE Catnip'}</div><div class="btns"><button id="wClaim" class="go">${t('claim')}</button>${d.dbl < AD_CFG.dbl ? `<button id="wX2" class="ad">🎬 ${t('claimX2')}</button>` : ''}</div>`;
+  if (p) b += `<div class="prize">${p.k === 'coins' ? '+' + PC + ' ' + fmt(p.v) : p.k === 'dia' ? '+💎 ' + p.v : '🌿 ' + (lang === 'es' ? 'Catnip Gratis' : 'Free Catnip')}</div><div class="btns"><button id="wClaim" class="go">${t('claim')}</button>${d.dbl < AD_CFG.dbl ? `<button id="wX2" class="ad">🎬 ${t('claimX2')}</button>` : ''}</div>`;
   else {
     b += `<div class="btns col"><button id="wSpin" class="${free ? 'go' : ''}" ${free ? '' : 'disabled'}>🎁 ${free ? t('spinFree') : t('freeUsed')}</button>
 <button id="wSpinA" class="ad" ${left > 0 ? '' : 'disabled'}>🎬 ${t('spinAd', { n: left })}</button></div>`; }
@@ -801,7 +822,7 @@ function wlEval(g, a) { // g = green (right place), y = yellow (elsewhere), x = 
 function wlSanity() { const g = S.wg; if (g && !g.done && !wlWords(g.l).a.includes(g.w)) { S.wg = null; S.daily.wgames = Math.max(0, S.daily.wgames - 1); save(); } else if (g && !g.done && g.g.length >= WL_MAX + (g.extra || 0)) { g.done = 2; save(); } } // (una partida guardada con más intentos de los permitidos se cierra)
 function renderMinigames() {
   wlSanity(); wsSanity(); const ds = $('dailySub'); if (ds) ds.textContent = t('dailyDay', { n: Math.max(1, S.streak.n) });
-  const card = (icon, title, desc, id, g, left, tot) => { const btn = g && !g.done ? `<button class="buy can" id="${id}Play">${t('wlResume')}</button>` : left > 0 ? `<button class="buy can" id="${id}Play">${t('wlPlay')}</button>` : `<button class="buy" id="${id}More">🎬 ${t('wlMore')}</button>`;
+  const card = (icon, title, desc, id, g, left, tot) => { const btn = g && !g.done ? `<button class="buy can" id="${id}Play">${t('wlResume')}</button>` : `<button class="buy can" id="${id}Play">${t('wlPlay')}</button>`; // sin partidas también dice Jugar: al tocarlo sale el aviso con el anuncio
     return `<div class="card wlcard"><span class="ico big">${icon}</span><div class="info"><b>${title}</b><small>${desc}</small></div>${btn}</div>`; };
   $('minigames-root').innerHTML = card('🔤', 'Worldly', t('wlDesc'), 'wl', S.wg, wlLeft(), WL_FREE + S.daily.wextra) + card('⭕', t('ttTitle'), t('ttDesc'), 'tt', S.tt, ttLeft(), TT_FREE + S.daily.ttextra) + card('🔴', t('c4Title'), t('c4Desc'), 'c4', S.c4, c4Left(), C4_FREE + S.daily.c4extra) + card('🔍', t('wsTitle'), t('wsDesc'), 'ws', S.ws, wsLeft(), WS_FREE + S.daily.wsextra);
 }
@@ -820,13 +841,13 @@ function renderWL() {
   $('wlBoard').innerHTML = bd;
   $('wlInfo').textContent = t('wlLeft', { n: Math.min(3, wlLeft()), m: 3 });
   renderHelp(); // la ayuda vive en su propia ventana (no ocupa espacio del tablero)
-  const next = wlLeft() > 0 ? `<button id="wlAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="wlMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="wlExit">${t('wlExit')}</button>`;
+  const next = `<button id="wlAgain" class="go">▶ ${t('wlAgain')}</button>`, exit = `<button id="wlExit">${t('wlExit')}</button>`;
   let msg = '', act = '';
   if (!g.done) act = `<button id="wlHintBtn" class="ad">💡 ${t('wlHint')}<small id="wlHintCd"></small></button><button id="wlGive">🏳 ${t('wlGive')}</button>`;
   else if (wait) { msg = ''; act = ''; }
-  else if (g.done === 1) { msg = `😸 ${t('wlWinN', { n: g.g.length })}`; act = g.reward ? `<button id="wlClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="wlX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : next + exit; }
+  else if (g.done === 1) { msg = `😸 ${t('wlWinN', { n: g.g.length })}`; act = g.reward ? `<button id="wlClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="wlX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : exit + next; }
   else if (!g.extra && !g.gaveUp && !g.declined) { msg = `😿 ${t('wlLastAsk')}`; act = `<button id="wlLast" class="ad">🎬 ${t('wlLast')}</button><button id="wlDecline">${t('wlNoThanks')}</button>`; } // the word stays hidden until the player decides
-  else { msg = `😿 ${t('wlLose', { w: g.w })}`; act = next + exit; }
+  else { msg = `😿 ${t('wlLose', { w: g.w })}`; act = exit + next; }
   $('wlMsg').textContent = msg; $('wlAct').innerHTML = act;
   const key = c => `<button class="key ${km[c] || ''}" data-k="${c}">${c}</button>`;
   $('wlKb').className = 'wlkb' + (g.done ? ' off' : '');
@@ -853,7 +874,7 @@ const openWL = () => { $('wlBg').innerHTML = $('bg').innerHTML; closeHelp(); $('
 function closeWL() { if (S.wg && S.wg.done === 1 && S.wg.reward) wlClaim(1); closeHelp(); $('wlg').hidden = true; renderMinigames(); save(); }
 function wlStart() {
   wlSanity();
-  if (S.wg && !S.wg.done) return openWL(); if (wlLeft() <= 0) return toast(t('wlNoGames'));
+  if (S.wg && !S.wg.done) return openWL(); if (wlLeft() <= 0) return askNoGames({ more: wlMore, start: wlStart, exit: $('wlg').hidden ? null : closeWL });
   const l = lang === 'es' ? 'es' : 'en', A = wlWords(l).a; S.daily.wgames++; // the game counts as soon as it starts (win, lose or abandon)
   S.wg = { w: A[Math.floor(Math.random() * A.length)], l, g: [], cur: '', hint: [], extra: 0, done: 0, reward: 0 }; wlFresh = -1; save(true); Snd.init(); openWL();
 }
@@ -885,7 +906,7 @@ function wlClaim(x) {
   const g = S.wg; if (!g || !g.reward) return; const v = g.reward * x; g.reward = 0; S.diamonds += v; Snd.cash(); confetti(); save(true); toast(t(x > 1 ? 'wlDoubled' : 'wlGot', { v }));
   if (!$('wlg').hidden) renderWL();
 }
-async function wlMore() { if (wlLeft() > 0) return; if (await AdGate.show('more')) { S.daily.wextra += WL_MORE; save(true); toast(t('wlMoreOk', { n: WL_MORE })); renderMinigames(); if (!$('wlg').hidden) renderWL(); } }
+async function wlMore() { if (wlLeft() > 0) return true; if (await AdGate.show('more')) { S.daily.wextra += WL_MORE; save(true); toast(t('wlMoreOk', { n: WL_MORE })); renderMinigames(); if (!$('wlg').hidden) renderWL(); return true; } return false; }
 $('wlg').addEventListener('click', async e => {
   if (e.target.id === 'wlHelp') return closeHelp(); // tocar fuera de la ventana de ayuda la cierra
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) return wlKey(b.dataset.k);
@@ -918,7 +939,7 @@ function ttPick(b) {
 function renderTT() {
   const g = S.tt; if (!g) return; const wait = g.done && Date.now() < ttShowAt; if (wait) { clearTimeout(ttRevT); ttRevT = setTimeout(renderTT, ttShowAt - Date.now() + 30); } $('ttInfo').textContent = t('wlLeft', { n: Math.min(3, ttLeft()), m: 3 });
   $('ttBoard').innerHTML = g.b.map((v, i) => `<button class="tcell ${!wait && g.line && g.line.includes(i) ? 'win' : ''}" data-c="${i}" ${v || g.done || g.turn !== 1 ? 'disabled' : ''}>${v === 1 ? '<span class="cat">🐱</span>' : v === 2 ? `<span class="mouse">${MOUSE}</span>` : ''}</button>`).join('');
-  const next = ttLeft() > 0 ? `<button id="ttAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="ttMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="ttExit">${t('wlExit')}</button>`;
+  const next = `<button id="ttAgain" class="go">▶ ${t('wlAgain')}</button>`, exit = `<button id="ttExit">${t('wlExit')}</button>`;
   let msg, act = '';
   if (!g.done) { msg = g.turn === 1 ? t('ttYour') : `🐭 ${t('ttThinking')}<i class="dots"></i>`; act = `<button id="ttGive">🏳 ${t('wlGive')}</button>`; }
   else if (wait) msg = '';
@@ -933,7 +954,7 @@ const openTT = () => { $('ttBg').innerHTML = $('bg').innerHTML; $('ttg').hidden 
 function closeTT() { if (S.tt && S.tt.done && S.tt.reward) ttClaim(1); $('ttg').hidden = true; renderMinigames(); save(); }
 function ttStart(free) { // free = rematch won with an ad (does not use one of the daily games)
   if (!free && S.tt && !S.tt.done) { openTT(); return ttBot(); }
-  if (!free && ttLeft() <= 0) return toast(t('wlNoGames'));
+  if (!free && ttLeft() <= 0) return askNoGames({ more: ttMoreGames, start: ttStart, exit: $('ttg').hidden ? null : closeTT });
   if (!free) S.daily.ttgames++; // counts as soon as it starts
   S.tt = { b: Array(9).fill(0), turn: 1, done: 0, reward: 0, line: null }; save(true); Snd.init(); openTT();
 }
@@ -956,7 +977,7 @@ function ttGiveUp() { // rendirse: cuenta como partida perdida (ya estaba contad
   const g = S.tt; if (!g || g.done) return;
   askConfirm(t('wlGiveAsk'), ok => { if (!ok || S.tt !== g || g.done) return; clearTimeout(ttTimer); g.done = 2; g.gaveUp = 1; g.reward = 0; ttShowAt = 0; save(true); renderTT(); });
 }
-async function ttMoreGames() { if (ttLeft() > 0) return; if (await AdGate.show('ttmore')) { S.daily.ttextra += TT_MORE; save(true); toast(t('wlMoreOk', { n: TT_MORE })); renderMinigames(); if (!$('ttg').hidden) renderTT(); } }
+async function ttMoreGames() { if (ttLeft() > 0) return true; if (await AdGate.show('ttmore')) { S.daily.ttextra += TT_MORE; save(true); toast(t('wlMoreOk', { n: TT_MORE })); renderMinigames(); if (!$('ttg').hidden) renderTT(); return true; } return false; }
 $('ttg').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.c !== undefined) return ttMove(+b.dataset.c);
   switch (b.id) {
@@ -1005,7 +1026,7 @@ function renderC4() {
   for (let i = 0; i < 42; i++) { const v = g.b[i], col = i % C4_W, r = Math.floor(i / C4_W), on = !g.done && g.turn === 1 && c4Drop(g.b, col) >= 0;
     cells += `<button class="c4c" data-col="${col}" ${on ? '' : 'disabled'}>${v ? `<span class="disc p${v}${!wait && g.line && g.line.includes(i) ? ' win' : ''}${fresh === i ? ' drop' : ''}" style="--fall:${r + 1}">${v === 1 ? '🐱' : '🐭'}</span>` : ''}</button>`; }
   $('c4Board').innerHTML = cells;
-  const next = c4Left() > 0 ? `<button id="c4Again" class="go">▶ ${t('wlAgain')}</button>` : `<button id="c4More" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="c4Exit">${t('wlExit')}</button>`;
+  const next = `<button id="c4Again" class="go">▶ ${t('wlAgain')}</button>`, exit = `<button id="c4Exit">${t('wlExit')}</button>`;
   let msg, act = '';
   if (!g.done) { msg = g.turn === 1 ? t('ttYour') : `🐭 ${t('ttThinking')}<i class="dots"></i>`; act = `<button id="c4Give">🏳 ${t('wlGive')}</button>`; }
   else if (wait) msg = '';
@@ -1020,7 +1041,7 @@ const openC4 = () => { $('c4Bg').innerHTML = $('bg').innerHTML; $('c4g').hidden 
 function closeC4() { if (S.c4 && S.c4.done && S.c4.reward) c4Claim(1); $('c4g').hidden = true; renderMinigames(); save(); }
 function c4Start(free) { // free = rematch won with an ad (does not use one of the daily games)
   if (!free && S.c4 && !S.c4.done) { openC4(); return c4Bot(); }
-  if (!free && c4Left() <= 0) return toast(t('wlNoGames'));
+  if (!free && c4Left() <= 0) return askNoGames({ more: c4MoreGames, start: c4Start, exit: $('c4g').hidden ? null : closeC4 });
   if (!free) S.daily.c4games++; // counts as soon as it starts
   S.c4 = { b: Array(42).fill(0), turn: 1, done: 0, reward: 0, line: null }; c4Fresh = -1; save(true); Snd.init(); openC4();
 }
@@ -1043,7 +1064,7 @@ function c4GiveUp() { // rendirse: cuenta como partida perdida (ya estaba contad
   const g = S.c4; if (!g || g.done) return;
   askConfirm(t('wlGiveAsk'), ok => { if (!ok || S.c4 !== g || g.done) return; clearTimeout(c4Timer); g.done = 2; g.gaveUp = 1; g.reward = 0; c4ShowAt = 0; c4Fresh = -1; save(true); renderC4(); });
 }
-async function c4MoreGames() { if (c4Left() > 0) return; if (await AdGate.show('c4more')) { S.daily.c4extra += C4_MORE; save(true); toast(t('wlMoreOk', { n: C4_MORE })); renderMinigames(); if (!$('c4g').hidden) renderC4(); } }
+async function c4MoreGames() { if (c4Left() > 0) return true; if (await AdGate.show('c4more')) { S.daily.c4extra += C4_MORE; save(true); toast(t('wlMoreOk', { n: C4_MORE })); renderMinigames(); if (!$('c4g').hidden) renderC4(); return true; } return false; }
 $('c4g').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.col !== undefined) return c4Move(+b.dataset.col);
   switch (b.id) {
@@ -1081,15 +1102,15 @@ function renderWS() {
   const g = S.ws, left = wsLeft(); $('wsInfo').textContent = t('wlLeft', { n: Math.min(3, left), m: 3 });
   if (wsMenu || !g) { // no active board: play button, or "no games left" + ad for more
     $('wsMsg').textContent = left > 0 ? '' : t('wlNoGames'); $('wsBody').innerHTML = '';
-    $('wsAct').innerHTML = (left > 0 ? `<button id="wsAgain" class="go">▶ ${t('wlPlay')}</button>` : `<button id="wsMore" class="ad">🎬 ${t('wlMore')}</button>`) + `<button id="wsExit">${t('wlExit')}</button>`; return;
+    $('wsAct').innerHTML = `<button id="wsExit">${t('wlExit')}</button>` + (left > 0 ? `<button id="wsAgain" class="go">▶ ${t('wlPlay')}</button>` : `<button id="wsMore" class="ad">🎬 ${t('wlMore')}</button>`); return;
   }
   const n = wsN(), wait = g.done && Date.now() < wsShowAt; if (wait) { clearTimeout(wsRevT); wsRevT = setTimeout(renderWS, wsShowAt - Date.now() + 30); }
   $('wsBody').innerHTML = `<div class="wsboard" id="wsBoard" style="--n:${n}">${[...g.grid].map((ch, i) => `<div class="wscell" data-i="${i}">${ch}</div>`).join('')}</div><div class="wswords" id="wsWords"></div>`;
   wsPaint(); let msg = '', act = '';
   if (!g.done) act = `<button id="wsHintBtn" class="ad">🎬 ${t('wlHint')}<small id="wsHintCd"></small></button><button id="wsGive">🏳 ${t('wlGive')}</button>`;
   else if (wait) { msg = ''; act = ''; }
-  else if (g.done === 1) { msg = `😸 ${t('wsSolved', { s: fmtTime(g.sec) })}`; act = g.reward ? `<button id="wsClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="wsX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : `<button id="wsAgain" class="go">▶ ${t('wlAgain')}</button><button id="wsExit">${t('wlExit')}</button>`; }
-  else { msg = `😿 ${t('wsGaveUp')}`; act = `<button id="wsAgain" class="go">▶ ${t('wlAgain')}</button><button id="wsExit">${t('wlExit')}</button>`; }
+  else if (g.done === 1) { msg = `😸 ${t('wsSolved', { s: fmtTime(g.sec) })}`; act = g.reward ? `<button id="wsClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="wsX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : `<button id="wsExit">${t('wlExit')}</button><button id="wsAgain" class="go">▶ ${t('wlAgain')}</button>`; }
+  else { msg = `😿 ${t('wsGaveUp')}`; act = `<button id="wsExit">${t('wlExit')}</button><button id="wsAgain" class="go">▶ ${t('wlAgain')}</button>`; }
   if (g.done) $('wsMsg').textContent = msg; $('wsAct').innerHTML = act; wsTick();
 }
 function wsPaint() { // recolor cells without rebuilding the board (called while dragging)
@@ -1124,10 +1145,10 @@ function wsCheck(path) {
   if (g.found.length === g.words.length) { g.done = 1; g.reward = WS_LEVELS[g.lv].reward; wsShowAt = Date.now() + 700; setTimeout(() => { Snd.fanfare(); confetti(); }, 700); save(true); renderWS(); } else { save(); wsPaint(); wsTick(); }
   return true;
 }
-const openWS = () => { wsSanity(); $('wsBg').innerHTML = $('bg').innerHTML; $('wsg').hidden = false; if (S.ws && !S.ws.done) { wsMenu = false; renderWS(); } else if (wsLeft() > 0) wsStart(0); else { wsMenu = true; renderWS(); } };
+const openWS = () => { wsSanity(); if (!(S.ws && !S.ws.done) && wsLeft() <= 0) return askNoGames({ more: wsMore, start: openWS, exit: null }); $('wsBg').innerHTML = $('bg').innerHTML; $('wsg').hidden = false; if (S.ws && !S.ws.done) { wsMenu = false; renderWS(); } else wsStart(0); };
 function closeWS() { if (S.ws && S.ws.done === 1 && S.ws.reward) wsClaim(1); $('wsg').hidden = true; renderMinigames(); save(); }
 function wsStart(lv) {
-  if (wsLeft() <= 0) return toast(t('wlNoGames')); const L = WS_LEVELS[lv], l = lang === 'es' ? 'es' : 'en', gen = wsGenerate(L, l); S.daily.wsgames++; // counts as soon as it starts
+  if (wsLeft() <= 0) return askNoGames({ more: wsMore, start: () => wsStart(0), exit: $('wsg').hidden ? null : closeWS }); const L = WS_LEVELS[lv], l = lang === 'es' ? 'es' : 'en', gen = wsGenerate(L, l); S.daily.wsgames++; // counts as soon as it starts
   S.ws = { lv, l, grid: gen.grid, words: gen.words, found: [], fc: [], hints: [], sec: 0, done: 0, reward: 0 }; wsMenu = false; wsAnchor = null; Snd.init(); save(true); renderWS();
 }
 async function wsHint() {
@@ -1138,12 +1159,12 @@ async function wsHint() {
 }
 function wsGiveUp() { const g = S.ws; if (!g || g.done) return; askConfirm(t('wlGiveAsk'), ok => { if (!ok) return; g.done = 2; save(true); renderWS(); }); }
 function wsClaim(x) { const g = S.ws; if (!g || !g.reward) return; const v = g.reward * x; g.reward = 0; S.diamonds += v; Snd.cash(); confetti(); save(true); toast(t(x > 1 ? 'wlDoubled' : 'wlGot', { v })); if (!$('wsg').hidden) renderWS(); }
-async function wsMore() { if (wsLeft() > 0) return; if (await AdGate.show('wsmore')) { S.daily.wsextra += WS_MORE; save(true); toast(t('wlMoreOk', { n: WS_MORE })); renderMinigames(); if (!$('wsg').hidden) renderWS(); } }
+async function wsMore() { if (wsLeft() > 0) return true; if (await AdGate.show('wsmore')) { S.daily.wsextra += WS_MORE; save(true); toast(t('wlMoreOk', { n: WS_MORE })); renderMinigames(); if (!$('wsg').hidden) renderWS(); return true; } return false; }
 $('wsg').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.lv !== undefined) return wsStart(+b.dataset.lv);
   switch (b.id) {
     case 'wsClose': case 'wsExit': closeWS(); break; case 'wsHintBtn': wsHint(); break; case 'wsGive': wsGiveUp(); break; case 'wsClaim': wsClaim(1); break;
-    case 'wsX2': if (await AdGate.show('wsdbl')) wsClaim(2); break; case 'wsAgain': if (wsLeft() > 0) wsStart(0); else { wsMenu = true; renderWS(); } break; case 'wsMore': wsMore(); break;
+    case 'wsX2': if (await AdGate.show('wsdbl')) wsClaim(2); break; case 'wsAgain': wsStart(0); break; case 'wsMore': wsMore(); break;
   }
 });
 $('wsBody').addEventListener('pointerdown', e => { // drag from the first to the last letter (or tap first letter, then last letter)

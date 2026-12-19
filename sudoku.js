@@ -244,7 +244,7 @@
     }
     $('sdBoard').innerHTML = h;
     $('sdInfo').textContent = t('wlLeft', { n: Math.min(3, left()), m: 3 });
-    const next = left() > 0 ? `<button id="sdAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="sdMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="sdExit">${t('wlExit')}</button>`;
+    const next = `<button id="sdAgain" class="go">▶ ${t('wlAgain')}</button>`, exit = `<button id="sdExit">${t('wlExit')}</button>`;
     let msg = '', act = '', tools = '', pad = '';
     if (!g.done) {
       msg = statusHTML(g);
@@ -258,9 +258,9 @@
       const s = stats(); msg = `😸 ${t('sdWin', { s: fmtTime(g.sec) })}`;
       if (g.rewInfo) msg += `<small class="sdrew">💎${SD_WIN} ${t('sdBase')}${g.err === 0 ? ` + 💎${SD_PERFECT} ${t('sdNoErr')}` : ''}${g.hint === 0 ? ` + 💎${SD_NOHELP} ${t('sdNoHelp')}` : ''}</small>`;
       msg += `<small class="sdhint">🔥 ${t('sdStreak')}: ${s.streak} · 🏆 ${t('sdBest')}: ${s.best ? fmtTime(s.best) : '-'}</small>`;
-      act = g.reward ? `<button id="sdClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="sdX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : next + exit;
+      act = g.reward ? `<button id="sdClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="sdX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : exit + next;
     } else if (!g.extra && !g.gaveUp && !g.declined) { msg = `😿 ${t('sdLoseAsk')}`; act = `<button id="sdLast" class="ad">🎬 ${t('sdLast')}</button><button id="sdDecline">${t('sdNoThanks')}</button>`; }
-    else { msg = `😿 ${t('sdLose')}`; act = next + exit; }
+    else { msg = `😿 ${t('sdLose')}`; act = exit + next; }
     $('sdMsg').innerHTML = msg; $('sdTools').innerHTML = tools; $('sdPad').innerHTML = pad; $('sdAct').innerHTML = act;
     sdTick(false);
   }
@@ -356,7 +356,7 @@
     sanity();
     if (S.sd && !S.sd.done) { sdSel = -1; sdHL = 0; openSD(); return; }       // continuar la partida donde quedó
     if (S.sd && S.sd.done === 2) loseFinal(S.sd);                             // (una derrota que había quedado sin decidir se da por perdida)
-    if (left() <= 0) return toast(t('wlNoGames'));
+    if (left() <= 0) return askNoGames({ more: moreGames, start: start, exit: sdg.hidden ? null : closeSD });
     S.daily.sdgames++; mirror();                                              // la partida cuenta desde que empieza
     const pz = makePuzzle();
     S.sd = { p: Array.from(pz.p).join(''), s: Array.from(pz.full).join(''), v: Array.from(pz.p), n: Array(81).fill(0), err: 0, hint: 0, sec: 0, done: 0, reward: 0, hc: [] };
@@ -368,8 +368,9 @@
     toast(t(x > 1 ? 'wlDoubled' : 'wlGot', { v })); if (!sdg.hidden) render();
   }
   async function moreGames() {
-    if (left() > 0) return;
-    if (await AdGate.show('sdmore')) { S.daily.sdextra += SD_MORE; mirror(); save(true); toast(t('wlMoreOk', { n: SD_MORE })); renderMinigames(); if (!sdg.hidden) render(); }
+    if (left() > 0) return true;
+    if (await AdGate.show('sdmore')) { S.daily.sdextra += SD_MORE; mirror(); save(true); toast(t('wlMoreOk', { n: SD_MORE })); renderMinigames(); if (!sdg.hidden) render(); return true; }
+    return false;
   }
 
   sdg.addEventListener('click', async e => {
@@ -395,8 +396,7 @@
     sanity(); _renderMinigames();
     const g = S.sd, l = left(), s = stats();
     const btn = g && !g.done ? `<button class="buy can" id="sdPlay">${t('wlResume')}</button>`
-      : l > 0 ? `<button class="buy can" id="sdPlay">${t('wlPlay')}</button>`
-      : `<button class="buy" id="sdMore">🎬 ${t('wlMore')}</button>`;
+      : `<button class="buy can" id="sdPlay">${t('wlPlay')}</button>`;   // sin partidas también dice Jugar: al tocarlo sale el aviso con el anuncio
     $('minigames-root').insertAdjacentHTML('beforeend', `<div class="card wlcard"><span class="ico big">🔢</span><div class="info"><b>${t('sdTitle')}</b><small>${t('sdDesc')}${s.streak > 1 ? ` · 🔥${s.streak}` : ''}</small></div>${btn}</div>`);
   };
   $('minigames-root').addEventListener('click', e => {

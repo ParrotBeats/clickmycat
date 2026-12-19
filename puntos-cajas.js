@@ -191,7 +191,7 @@
     const [p, m] = scores(g, dpHold);
     $('dpScore').innerHTML = `<span class="s1">🐱 ${p}</span><span class="s2">🐭 ${m}</span>`;
     $('dpInfo').textContent = t('wlLeft', { n: Math.min(3, left()), m: 3 });
-    const next = left() > 0 ? `<button id="dpAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="dpMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="dpExit">${t('wlExit')}</button>`;
+    const next = `<button id="dpAgain" class="go">▶ ${t('wlAgain')}</button>`, exit = `<button id="dpExit">${t('wlExit')}</button>`;
     let msg = '', act = '';
     if (!g.done) {
       const thinking = `🐭 ${t('ttThinking')}<i class="dots"></i>`;
@@ -278,7 +278,7 @@
   function start(free) {            // free = revancha ganada con un anuncio: no gasta una de las partidas del día
     sanity();
     if (S.dp && !S.dp.done) { dpSel = -1; check(S.dp, 0); openDP(); return bot(false); }   // continuar la partida donde quedó
-    if (!free && left() <= 0) return toast(t('wlNoGames'));
+    if (!free && left() <= 0) return askNoGames({ more: moreGames, start: start, exit: dpg.hidden ? null : closeDP });
     if (!free) { S.daily.dpgames++; mirror(); }                                                              // la partida cuenta desde que empieza
     S.dp = { e: Array(NE).fill(0), b: Array(NB).fill(0), turn: 1, done: 0, reward: 0, last: -1, again: 0 };
     dpFresh = new Set(); dpHold = new Set(); dpBusy = false; dpAnim = null; dpSel = -1; dpDrag = null; save(true); Snd.init(); openDP();
@@ -290,8 +290,9 @@
   }
   function giveUp() { const g = S.dp; if (!g || g.done) return; askConfirm(t('wlGiveAsk'), ok => { if (!ok) return; g.done = 2; g.gaveUp = 1; g.reward = 0; dpShowAt = 0; dpSel = -1; save(true); render(); }); }
   async function moreGames() {
-    if (left() > 0) return;
-    if (await AdGate.show('dpmore')) { S.daily.dpextra += DP_MORE; mirror(); save(true); toast(t('wlMoreOk', { n: DP_MORE })); renderMinigames(); if (!dpg.hidden) render(); }
+    if (left() > 0) return true;
+    if (await AdGate.show('dpmore')) { S.daily.dpextra += DP_MORE; mirror(); save(true); toast(t('wlMoreOk', { n: DP_MORE })); renderMinigames(); if (!dpg.hidden) render(); return true; }
+    return false;
   }
 
   dpg.addEventListener('click', async e => {
@@ -308,8 +309,7 @@
     sanity(); _renderMinigames();
     const g = S.dp, l = left();
     const btn = g && !g.done ? `<button class="buy can" id="dpPlay">${t('wlResume')}</button>`
-      : l > 0 ? `<button class="buy can" id="dpPlay">${t('wlPlay')}</button>`
-      : `<button class="buy" id="dpMore">🎬 ${t('wlMore')}</button>`;
+      : `<button class="buy can" id="dpPlay">${t('wlPlay')}</button>`;   // sin partidas también dice Jugar: al tocarlo sale el aviso con el anuncio
     $('minigames-root').insertAdjacentHTML('beforeend', `<div class="card wlcard"><span class="ico big">🔲</span><div class="info"><b>${t('dpTitle')}</b><small>${t('dpDesc')}</small></div>${btn}</div>`);
   };
   $('minigames-root').addEventListener('click', e => {

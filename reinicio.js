@@ -50,7 +50,7 @@
     const grad = WSEGS.map((_, i) => `${WCOL[i]} ${i * a}deg ${(i + 1) * a}deg`).join(',');
     const labels = WSEGS.map((id, i) => {
       const p = WPRIZES.find(q => q.id === id);
-      const num = p.k === 'coins' ? fmt(wAmt[p.id] = prizeCoins(p.m)) : p.k === 'dia' ? String(p.v) : 'FREE', ico = p.k === 'coins' ? PC : p.k === 'dia' ? '💎' : '🌿';
+      const num = p.k === 'coins' ? fmt(wAmt[p.id] = prizeCoins(p.m)) : p.k === 'dia' ? String(p.v) : t('free'), ico = p.k === 'coins' ? PC : p.k === 'dia' ? '💎' : '🌿';
       const fs = Math.max(7.5, Math.min(13, arc / (0.66 * num.length)));
       return `<div class="wl" style="--a:${i * a + a / 2}deg"><span style="font-size:${fs.toFixed(1)}px;white-space:nowrap">${ico}<br>${num}</span></div>`;
     }).join('');

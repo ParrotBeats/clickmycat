@@ -266,7 +266,7 @@
     if (dmAnim) mountFlyer();
     $('dmScore').innerHTML = `<span class="s1">🐱 ${count(g.b, 1)}</span><span class="s2">🐭 ${count(g.b, 2)}</span>`;
     $('dmInfo').textContent = t('wlLeft', { n: Math.min(3, left()), m: 3 });
-    const next = left() > 0 ? `<button id="dmAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="dmMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="dmExit">${t('wlExit')}</button>`;
+    const next = `<button id="dmAgain" class="go">▶ ${t('wlAgain')}</button>`, exit = `<button id="dmExit">${t('wlExit')}</button>`;
     let msg = '', act = '';
     if (!g.done) {
       const thinking = `🐭 ${t('ttThinking')}<i class="dots"></i>`, ask = canAskDraw(g);
@@ -382,7 +382,7 @@
   function start(free) {            // free = revancha ganada con un anuncio: no gasta una de las partidas del día
     sanity();
     if (S.dm && !S.dm.done) { dmSel = -1; dmMoves = null; dmAsking = false; openDM(); return bot(); }       // continuar la partida donde quedó
-    if (!free && left() <= 0) return toast(t('wlNoGames'));
+    if (!free && left() <= 0) return askNoGames({ more: moreGames, start: start, exit: dmg.hidden ? null : closeDM });
     if (!free) { S.daily.dmgames++; mirror(); }                                                          // la partida cuenta desde que empieza
     S.dm = { b: startBoard(), turn: 1, done: 0, reward: 0, last: [-1, -1], quiet: 0, ply: 0, n1: 0, hs: [], drawAt: 0 };
     dmSel = -1; dmMoves = null; dmBusy = false; dmAnim = null; dmBotFrom = -1; dmPromo = -1; dmAsking = false;
@@ -395,8 +395,9 @@
   }
   function giveUp() { const g = S.dm; if (!g || g.done) return; askConfirm(t('wlGiveAsk'), ok => { if (!ok || S.dm !== g || g.done) return; g.done = 2; g.gaveUp = 1; g.reward = 0; dmShowAt = 0; dmSel = -1; dmMoves = null; dmAsking = false; clearTimeout(dmAskT); save(true); render(); }); }
   async function moreGames() {
-    if (left() > 0) return;
-    if (await AdGate.show('dmmore')) { S.daily.dmextra += DM_MORE; mirror(); save(true); toast(t('wlMoreOk', { n: DM_MORE })); renderMinigames(); if (!dmg.hidden) render(); }
+    if (left() > 0) return true;
+    if (await AdGate.show('dmmore')) { S.daily.dmextra += DM_MORE; mirror(); save(true); toast(t('wlMoreOk', { n: DM_MORE })); renderMinigames(); if (!dmg.hidden) render(); return true; }
+    return false;
   }
 
   dmg.addEventListener('click', async e => {
@@ -414,8 +415,7 @@
     sanity(); _renderMinigames();
     const g = S.dm, l = left();
     const btn = g && !g.done ? `<button class="buy can" id="dmPlay">${t('wlResume')}</button>`
-      : l > 0 ? `<button class="buy can" id="dmPlay">${t('wlPlay')}</button>`
-      : `<button class="buy" id="dmMore">🎬 ${t('wlMore')}</button>`;
+      : `<button class="buy can" id="dmPlay">${t('wlPlay')}</button>`;   // sin partidas también dice Jugar: al tocarlo sale el aviso con el anuncio
     $('minigames-root').insertAdjacentHTML('beforeend', `<div class="card wlcard"><span class="ico big">👑</span><div class="info"><b>${t('dmTitle')}</b><small>${t('dmDesc')}</small></div>${btn}</div>`);
   };
   $('minigames-root').addEventListener('click', e => {
