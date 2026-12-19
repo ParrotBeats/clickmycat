@@ -243,8 +243,8 @@
       h += `<div class="${cls}" data-i="${i}"${style}>${inner}</div>`;
     }
     $('sdBoard').innerHTML = h;
-    $('sdInfo').textContent = t('wlLeft', { n: left(), m: SD_FREE + S.daily.sdextra });
-    const next = left() > 0 ? `<button id="sdAgain" class="go">▶ ${t('wlAgain')} (${left()})</button>` : `<button id="sdMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="sdExit">${t('wlExit')}</button>`;
+    $('sdInfo').textContent = t('wlLeft', { n: Math.min(3, left()), m: 3 });
+    const next = left() > 0 ? `<button id="sdAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="sdMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="sdExit">${t('wlExit')}</button>`;
     let msg = '', act = '', tools = '', pad = '';
     if (!g.done) {
       msg = statusHTML(g);
@@ -395,7 +395,7 @@
     sanity(); _renderMinigames();
     const g = S.sd, l = left(), s = stats();
     const btn = g && !g.done ? `<button class="buy can" id="sdPlay">${t('wlResume')}</button>`
-      : l > 0 ? `<button class="buy can" id="sdPlay">${t('wlPlay')}<small>${t('wlLeft', { n: l, m: SD_FREE + S.daily.sdextra })}</small></button>`
+      : l > 0 ? `<button class="buy can" id="sdPlay">${t('wlPlay')}</button>`
       : `<button class="buy" id="sdMore">🎬 ${t('wlMore')}</button>`;
     $('minigames-root').insertAdjacentHTML('beforeend', `<div class="card wlcard"><span class="ico big">🔢</span><div class="info"><b>${t('sdTitle')}</b><small>${t('sdDesc')}${s.streak > 1 ? ` · 🔥${s.streak}` : ''}</small></div>${btn}</div>`);
   };

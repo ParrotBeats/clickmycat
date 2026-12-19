@@ -190,8 +190,8 @@
     $('dpBoard').innerHTML = h;
     const [p, m] = scores(g, dpHold);
     $('dpScore').innerHTML = `<span class="s1">🐱 ${p}</span><span class="s2">🐭 ${m}</span>`;
-    $('dpInfo').textContent = t('wlLeft', { n: left(), m: DP_FREE + S.daily.dpextra });
-    const next = left() > 0 ? `<button id="dpAgain" class="go">▶ ${t('wlAgain')} (${left()})</button>` : `<button id="dpMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="dpExit">${t('wlExit')}</button>`;
+    $('dpInfo').textContent = t('wlLeft', { n: Math.min(3, left()), m: 3 });
+    const next = left() > 0 ? `<button id="dpAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="dpMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="dpExit">${t('wlExit')}</button>`;
     let msg = '', act = '';
     if (!g.done) {
       const thinking = `🐭 ${t('ttThinking')}<i class="dots"></i>`;
@@ -202,7 +202,7 @@
     } else if (wait) { msg = ''; act = ''; }
     else {
       msg = g.done === 1 ? `😸 ${t('ttWin')}` : g.done === 2 ? `😿 ${t('ttLose')}` : `😺 ${t('ttDraw')}`;
-      act = g.reward ? `<button id="dpClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="dpX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : next + exit;
+      act = g.reward ? `<button id="dpClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="dpX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : g.done === 2 && !g.gaveUp ? exit + `<button id="dpRematch" class="ad">🎬 ${t('ttRematch')}</button>` : exit + next;
     }
     $('dpMsg').innerHTML = msg; $('dpAct').innerHTML = act;
     paintSel();
@@ -275,11 +275,11 @@
   const openDP = () => { $('dpBg').innerHTML = $('bg').innerHTML; $('dpTitle').textContent = t('dpTitle'); dpg.hidden = false; render(); };
   function closeDP() { dpSel = -1; dpDrag = null; if (S.dp && S.dp.done && S.dp.reward) claim(1); dpg.hidden = true; renderMinigames(); save(); }
 
-  function start() {
+  function start(free) {            // free = revancha ganada con un anuncio: no gasta una de las partidas del día
     sanity();
     if (S.dp && !S.dp.done) { dpSel = -1; check(S.dp, 0); openDP(); return bot(false); }   // continuar la partida donde quedó
-    if (left() <= 0) return toast(t('wlNoGames'));
-    S.daily.dpgames++; mirror();                                                              // la partida cuenta desde que empieza
+    if (!free && left() <= 0) return toast(t('wlNoGames'));
+    if (!free) { S.daily.dpgames++; mirror(); }                                                              // la partida cuenta desde que empieza
     S.dp = { e: Array(NE).fill(0), b: Array(NB).fill(0), turn: 1, done: 0, reward: 0, last: -1, again: 0 };
     dpFresh = new Set(); dpHold = new Set(); dpBusy = false; dpAnim = null; dpSel = -1; dpDrag = null; save(true); Snd.init(); openDP();
   }
@@ -298,7 +298,7 @@
     const b = e.target.closest('button'); if (!b) return;
     switch (b.id) {
       case 'dpClose': case 'dpExit': closeDP(); break; case 'dpGive': giveUp(); break; case 'dpClaim': claim(1); break;
-      case 'dpX2': if (await AdGate.show('dpdbl')) claim(2); break; case 'dpAgain': start(); break; case 'dpMore': moreGames(); break;
+      case 'dpX2': if (await AdGate.show('dpdbl')) claim(2); break; case 'dpAgain': start(); break; case 'dpRematch': if (await AdGate.show('rematch')) start(true); break; case 'dpMore': moreGames(); break;
     }
   });
 
@@ -308,7 +308,7 @@
     sanity(); _renderMinigames();
     const g = S.dp, l = left();
     const btn = g && !g.done ? `<button class="buy can" id="dpPlay">${t('wlResume')}</button>`
-      : l > 0 ? `<button class="buy can" id="dpPlay">${t('wlPlay')}<small>${t('wlLeft', { n: l, m: DP_FREE + S.daily.dpextra })}</small></button>`
+      : l > 0 ? `<button class="buy can" id="dpPlay">${t('wlPlay')}</button>`
       : `<button class="buy" id="dpMore">🎬 ${t('wlMore')}</button>`;
     $('minigames-root').insertAdjacentHTML('beforeend', `<div class="card wlcard"><span class="ico big">🔲</span><div class="info"><b>${t('dpTitle')}</b><small>${t('dpDesc')}</small></div>${btn}</div>`);
   };

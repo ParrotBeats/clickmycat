@@ -265,8 +265,8 @@
     $('dmBoard').innerHTML = h;
     if (dmAnim) mountFlyer();
     $('dmScore').innerHTML = `<span class="s1">🐱 ${count(g.b, 1)}</span><span class="s2">🐭 ${count(g.b, 2)}</span>`;
-    $('dmInfo').textContent = t('wlLeft', { n: left(), m: DM_FREE + S.daily.dmextra });
-    const next = left() > 0 ? `<button id="dmAgain" class="go">▶ ${t('wlAgain')} (${left()})</button>` : `<button id="dmMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="dmExit">${t('wlExit')}</button>`;
+    $('dmInfo').textContent = t('wlLeft', { n: Math.min(3, left()), m: 3 });
+    const next = left() > 0 ? `<button id="dmAgain" class="go">▶ ${t('wlAgain')}</button>` : `<button id="dmMore" class="ad">🎬 ${t('wlMore')}</button>`, exit = `<button id="dmExit">${t('wlExit')}</button>`;
     let msg = '', act = '';
     if (!g.done) {
       const thinking = `🐭 ${t('ttThinking')}<i class="dots"></i>`, ask = canAskDraw(g);
@@ -280,7 +280,7 @@
     else {
       msg = g.done === 1 ? `😸 ${t('ttWin')}` : g.done === 2 ? `😿 ${t('ttLose')}` : `😺 ${t('ttDraw')}`;
       if (g.done === 3 && g.why) msg += `<small class="dmhint">${t('dmWhy_' + g.why)}</small>`;
-      act = g.reward ? `<button id="dmClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="dmX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : next + exit;
+      act = g.reward ? `<button id="dmClaim" class="go">${t('claim')} 💎${g.reward}</button><button id="dmX2" class="ad">🎬 ${t('claimX2')} 💎${g.reward * 2}</button>` : g.done === 2 && !g.gaveUp ? exit + `<button id="dmRematch" class="ad">🎬 ${t('ttRematch')}</button>` : exit + next;
     }
     $('dmMsg').innerHTML = msg; $('dmAct').innerHTML = act;
   }
@@ -379,11 +379,11 @@
   const openDM = () => { $('dmBg').innerHTML = $('bg').innerHTML; $('dmTitle').textContent = t('dmTitle'); dmg.hidden = false; render(); };
   function closeDM() { dmSel = -1; dmMoves = null; dmAsking = false; clearTimeout(dmAskT); if (S.dm && S.dm.done && S.dm.reward) claim(1); dmg.hidden = true; renderMinigames(); save(); }
 
-  function start() {
+  function start(free) {            // free = revancha ganada con un anuncio: no gasta una de las partidas del día
     sanity();
     if (S.dm && !S.dm.done) { dmSel = -1; dmMoves = null; dmAsking = false; openDM(); return bot(); }       // continuar la partida donde quedó
-    if (left() <= 0) return toast(t('wlNoGames'));
-    S.daily.dmgames++; mirror();                                                          // la partida cuenta desde que empieza
+    if (!free && left() <= 0) return toast(t('wlNoGames'));
+    if (!free) { S.daily.dmgames++; mirror(); }                                                          // la partida cuenta desde que empieza
     S.dm = { b: startBoard(), turn: 1, done: 0, reward: 0, last: [-1, -1], quiet: 0, ply: 0, n1: 0, hs: [], drawAt: 0 };
     dmSel = -1; dmMoves = null; dmBusy = false; dmAnim = null; dmBotFrom = -1; dmPromo = -1; dmAsking = false;
     clearTimeout(dmStepT); clearTimeout(dmTimer); clearTimeout(dmAskT); save(true); Snd.init(); openDM();
@@ -404,7 +404,7 @@
     const b = e.target.closest('button'); if (!b) return;
     switch (b.id) {
       case 'dmClose': case 'dmExit': closeDM(); break; case 'dmGive': giveUp(); break; case 'dmDraw': askDraw(); break; case 'dmClaim': claim(1); break;
-      case 'dmX2': if (await AdGate.show('dmdbl')) claim(2); break; case 'dmAgain': start(); break; case 'dmMore': moreGames(); break;
+      case 'dmX2': if (await AdGate.show('dmdbl')) claim(2); break; case 'dmAgain': start(); break; case 'dmRematch': if (await AdGate.show('rematch')) start(true); break; case 'dmMore': moreGames(); break;
     }
   });
 
@@ -414,7 +414,7 @@
     sanity(); _renderMinigames();
     const g = S.dm, l = left();
     const btn = g && !g.done ? `<button class="buy can" id="dmPlay">${t('wlResume')}</button>`
-      : l > 0 ? `<button class="buy can" id="dmPlay">${t('wlPlay')}<small>${t('wlLeft', { n: l, m: DM_FREE + S.daily.dmextra })}</small></button>`
+      : l > 0 ? `<button class="buy can" id="dmPlay">${t('wlPlay')}</button>`
       : `<button class="buy" id="dmMore">🎬 ${t('wlMore')}</button>`;
     $('minigames-root').insertAdjacentHTML('beforeend', `<div class="card wlcard"><span class="ico big">👑</span><div class="info"><b>${t('dmTitle')}</b><small>${t('dmDesc')}</small></div>${btn}</div>`);
   };

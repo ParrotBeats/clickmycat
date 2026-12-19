@@ -41,11 +41,10 @@ body.inmg #tbClose{display:grid}
 /* botón "¿Cómo jugar?" (solo dentro de un minijuego): reemplaza al botoncito "i" de cada minijuego */
 #topbar>#tbM{flex:1 1 auto;min-width:0;display:none;justify-content:center}
 body.inmg #topbar>#tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.4,1) both}
-#tbHow{max-width:none;min-height:36px;padding:4px 12px;border-radius:10px;white-space:nowrap;background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;font:900 13px/1.1 system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 #1a8a66;animation:tbHowPulse 2.4s ease-in-out infinite}
+#tbHow{max-width:94px;padding:2px 4px;background:none;box-shadow:none;border-radius:8px;color:#ffd45e;font:900 13px/1.15 system-ui,sans-serif;text-align:center;white-space:normal;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;animation:tbHowPulse 2.4s ease-in-out infinite}
 #tbHow:active{transform:scale(.94)}
-@media (max-width:380px){#tbHow{font-size:12px;padding:4px 8px}#tbHow .q{display:none}}
 @keyframes tbHowIn{from{opacity:0;transform:translateY(-14px) scale(.7)}to{opacity:1;transform:none}}
-@keyframes tbHowPulse{50%{box-shadow:0 3px 0 #1a8a66,0 0 0 4px #35d6a055}}
+@keyframes tbHowPulse{50%{text-shadow:0 0 10px #ffd45e}}
 .wlg .wlbar .infob{display:none!important}
 /* los minijuegos empiezan debajo de la barra y su contenido se centra (arriba el título; el resto, al centro) */
 .wlg{padding-top:var(--tb)!important;box-sizing:border-box}
@@ -58,7 +57,7 @@ body.inmg #topbar>#tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.
 
   // ---------- La barra (fija) y un espacio del mismo alto en el juego principal para que no tape las monedas
   const bar = doc.createElement('div'); bar.id = 'topbar';
-  bar.innerHTML = '<div id="tbL"><button id="tbClose" class="tbb" type="button" aria-label="Close">✕</button></div><div id="tbM"><button id="tbHow" class="tbb" type="button"></button></div><div id="tbR"><button id="fsBtn" class="tbb" type="button" hidden></button></div>';
+  bar.innerHTML = '<div id="tbL"><button id="tbClose" class="tbb" type="button" aria-label="Close">✕</button></div><div id="tbM"><button id="tbHow" type="button"></button></div><div id="tbR"><button id="fsBtn" class="tbb" type="button" hidden></button></div>';
   doc.body.appendChild(bar);
   const sp = doc.createElement('div'); sp.id = 'tbSpacer'; app.insertBefore(sp, app.firstChild);
 
@@ -77,7 +76,7 @@ body.inmg #topbar>#tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.
     const w = abierto(), k = w && (INFO.find(p => p[0] === w.id) || [])[1];
     if (k) how.dataset.info = k; else delete how.dataset.info;
     const tx = typeof t === 'function' ? t('tutBtn') : '❓';
-    if (how.dataset.tx !== tx) { how.dataset.tx = tx; how.innerHTML = '<span class="q">❓</span> ' + tx.replace(/^❓\s*/, '').replace(/</g, '&lt;'); }
+    if (how.dataset.tx !== tx) { how.dataset.tx = tx; how.textContent = tx.replace(/^❓\s*/, ''); }
   }
   setInterval(pintarHow, 300);
   const marcar = () => doc.body.classList.toggle('inmg', !!abierto());
