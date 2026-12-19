@@ -5,7 +5,7 @@
    - Tiberio: sobre con carta al llegar al 50 %. Cuando el jugador consigue las monedas para ascender, Tiberio aparece JUNTO al gato donde va el jugador
      (los dos con su tamaño completo y simétricos) con la carta del ascenso; hay que ascender sí o sí (no se puede comprar el siguiente gato ni usar Catnip).
      En el lugar de Tiberio (#1) queda un cartel de madera que no da monedas al tocarlo.
-   - Cleo (#5): gata glotona. No se toca: se sostiene la hamburguesa en su boca y come a 8 toques por segundo; si la sueltas se cae. Mesa (sin gafas) en el Catnip.
+   - Cleo (#5): gata glotona. No se toca: se sostiene la hamburguesa en su boca y come a 10 toques por segundo, todos críticos; si la sueltas se cae. Mesa (sin gafas) en el Catnip.
    Este archivo NO cambia la producción, los precios ni la fórmula de los halos: la economía queda igual.
    Cargar al final (después de accesorios.js y catnip-show.js). */
 (function () {
@@ -13,7 +13,7 @@
   const es = () => S.lang === 'es';
   const SPECIAL = i => i % 5 === 4;                         // #5, #10, #15, #20... (Tiberio no)
   const CLEO = 4;                                            // el 5.º gato
-  const FEED_MS = 125;                                       // 8 toques por segundo mientras Cleo come (como tocar con 2 dedos; un jugador activo promedio hace ≈ 4-5)
+  const FEED_MS = 100;                                       // 10 toques por segundo mientras Cleo come, TODOS críticos (un jugador activo promedio hace ≈ 4-5 por segundo y solo 1 de cada 20 es crítico). Para bajar la ventaja: sube FEED_MS (125 = 8 por segundo)
   const stg = $('stage');
 
   /* ---------------- Estado guardado (S.esp): n = ascensiones, l1 = carta 1 leída, l2 = 1 si ya tocó "Ayudar", asc = gatos que ascendieron ---------------- */
@@ -27,8 +27,9 @@
   const stage2 = () => E().n === 0 && haloGain() >= 1;                       // ya puede ascender: Tiberio pide ayuda y hay que ascender
   const stage1 = () => E().n === 0 && !E().l1 && !stage2() && prog0() >= 0.5; // 50 % del primer gato: primera carta
   const atIdx = () => stage2() ? (E().at == null ? frontier() : E().at) : -1; // gato donde el jugador consiguió los requisitos
-  const pairNow = () => stage2() && atIdx() > 0 && viewIdx() === atIdx() && !isPv();   // Tiberio junto a ese gato
-  const signMode = () => stage2() && atIdx() > 0 && viewIdx() === 0 && !isPv();        // Tiberio se fue: cartel en su lugar
+  const pairNow = () => stage2() && atIdx() > 0 && viewIdx() === atIdx() && !isPv() && !nipBusy();   // Tiberio junto a ese gato
+  const nipBusy = () => nipOnNow() || document.body.classList.contains('nipshow') || document.body.classList.contains('nipwait');   // REGLA: el Catnip nunca se interrumpe; cualquier evento espera a que termine
+  const signMode = () => stage2() && atIdx() > 0 && viewIdx() === 0 && !isPv() && !nipBusy();        // Tiberio se fue: cartel en su lugar
   const glotNow = () => S.cats[CLEO] && viewIdx() === CLEO && !isPv() && !pairNow();
   window.esGlotona = glotNow; window.esEspecial = SPECIAL;
   const ga = (n, d) => { try { gtag('event', n, d || {}); } catch (e) {} };
@@ -87,6 +88,9 @@
 #tibGuide .h{position:fixed;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px #000a);animation:tapH .8s infinite}
 #tibGuide .m{position:fixed;left:8%;right:8%;top:30%;padding:10px 12px;border-radius:16px;background:#1a1330ee;border:2px solid #ffd45e;color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:1.35}
 #tibGuide button{pointer-events:auto;display:block;margin:6px auto 0;color:#bbaedd;background:none;font-size:12px}
+#catBtn.sp-specw{position:relative;container-type:inline-size}
+#catBtn .sp-spec{position:absolute;left:0;right:0;top:58%;text-align:center;pointer-events:none;font:900 clamp(15px,12cqw,36px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #b8860b,0 0 14px #ffd45e;animation:spSpec .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes spSpec{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
 /* Cartel de madera (Tiberio se fue a esperar): el texto se adapta al tamaño del gato, con los menús abiertos o cerrados */
 #catBtn.sp-sign{cursor:default;container-type:inline-size}
 .sp-signw{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;animation:spSignIn .5s cubic-bezier(.2,1.4,.4,1)}
@@ -160,6 +164,8 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
     _rc(); const b = $('catBtn'), sg = signMode(); wasSign = sg;
     b.classList.toggle('sp-sign', sg); if (sg) b.innerHTML = SIGN();
     placeSide();
+    b.classList.toggle('sp-specw', isPv() && SPECIAL(prevIdx));
+    if (isPv() && SPECIAL(prevIdx)) b.insertAdjacentHTML('beforeend', `<div class="sp-spec">${es() ? 'Gato Especial' : 'Special Cat'}</div>`);
     const nm = $('catName'), g = glotNow(); nm.classList.toggle('sp-has', g);
     if (g) nm.insertAdjacentHTML('beforeend', `<small class="sp-sub">${es() ? 'Gata Glotona' : 'Glutton Cat'} 🍔</small>`);
   };
@@ -198,7 +204,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   };
   let letterBusy = false;
   function openLetter(n) {
-    if (letterBusy) return; letterBusy = true; guideOff = false; const T = TXT[es() ? 'es' : 'en'], tx = T[n], e = E();
+    if (letterBusy || nipBusy()) return; letterBusy = true; guideOff = false; const T = TXT[es() ? 'es' : 'en'], tx = T[n], e = E();
     e.l1 = 1; save(true); ga('carta_tiberio', { carta: n });
     lt.innerHTML = `<div class="lw"><div class="lenv"><div class="lback"></div><div class="lflap"></div><div class="lseal">❤️</div></div><div class="lpaper"><button class="lx" data-a="x" aria-label="X">✕</button><div class="lav">${catSVG(0)}</div><h3>${tx[0]}</h3>${tx.slice(1).map(p => `<p>${p}</p>`).join('')}<div class="lact">${n === 2 ? `<button data-a="no">${T.no}</button><button class="go" data-a="help">${T.help}</button>` : `<button class="go" data-a="ok">${T.ok}</button>`}</div></div></div>`;
     lt.hidden = false; void lt.offsetWidth; lt.classList.add('on'); Snd.init(); Snd.fx('cofre');
@@ -299,12 +305,11 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   let feedT = null, feedN = 0, feedSum = 0, eating = false;
   function feedClick() {
     const t0 = Date.now(); combo = t0 - lastTap < 700 ? Math.min(combo + 1, COMBO_MAX) : 1; lastTap = t0;
-    const c = Math.random() < CRIT_CHANCE, v = clickVal() * (1 + combo * 0.01) * (c ? CRIT_MULT : 1);
+    const c = true, v = clickVal() * (1 + combo * 0.01) * CRIT_MULT;      // comer = todos los toques son críticos
     gain(v); S.clicks++; feedSum += v; feedN++;
     showCombo(false); $('coins').textContent = fmt(S.coins);
-    if (c) { Snd.crit(); haptic(); } else Snd.pop(1 + combo * 0.012);
-    if (feedN % 2 === 0) haptic();
-    if (feedN % 4 === 0 || c) {                                // un solo número cada medio segundo (no uno por toque)
+    if (feedN % 2 === 0) { Snd.crit(); haptic(); } else Snd.pop(1 + combo * 0.012);
+    if (feedN % 5 === 0) {                                // un solo número cada medio segundo (no uno por toque)
       const g = geo(), sr = sRect(); floatText(sr.left + (g ? g.mouth.x : sr.width / 2), sr.top + (g ? g.mouth.y - 30 * g.s : sr.height / 2), (c ? t('crit') + ' ' : '') + '+' + fmt(feedSum), c ? 'big' : ''); feedSum = 0;
     }
     const svg = $('catBtn').firstElementChild; if (feedN % 3 === 0 && svg && svg.animate) svg.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05,.95)' }, { transform: 'scale(1)' }], { duration: 220 });
@@ -356,7 +361,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   /* ---------------- Vigilante general ---------------- */
   function sync() {
     let m = '';
-    if (!isPv() && lt.hidden && !document.body.classList.contains('nipshow') && viewIdx() === 0 && (stage1() || (stage2() && atIdx() === 0))) m = 'near';
+    if (!isPv() && lt.hidden && !nipBusy() && viewIdx() === 0 && (stage1() || (stage2() && atIdx() === 0))) m = 'near';
     else if (lt.hidden && pairNow()) m = 'mid';
     if (m !== envMode) { envMode = m; env.hidden = !m; env.className = m; env.innerHTML = m ? paintEnv() : ''; env.id = 'tibEnv'; }
     placeEnv();

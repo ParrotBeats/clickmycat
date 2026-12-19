@@ -472,3 +472,14 @@ input[type=range]{width:55%;height:24px;accent-color:#ff6f9c}
 .key.g{background:#2fbf71;color:#fff}
 .key.y{background:#e6b422;color:#2b1a3a}
 .key.x{background:#150f24;color:#ffffff55;box-shadow:none;opacity:.6;text-decoration:line-through;text-decoration-color:#ff6f9c;text-decoration-thickness:2px}
+
+/* Ventana de confirmar (propia del juego, con X) */
+#cfOv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:#000c;opacity:0;transition:opacity .22s}
+#cfOv.on{opacity:1}
+#cfOv .cfb{position:relative;width:min(92vw,380px);box-sizing:border-box;padding:26px 20px 18px;border-radius:20px;background:linear-gradient(#2a1f4a,#1a1330);border:2px solid #ffffff22;box-shadow:0 0 40px #7c5cff55;color:#fff;transform:translateY(24px) scale(.92);transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
+#cfOv.on .cfb{transform:none}
+#cfOv p{margin:6px 4px 16px;font:700 16px/1.4 system-ui,sans-serif;white-space:pre-line;text-align:center}
+#cfOv .cfx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:#ffffff26;color:#fff;font:900 17px/1 system-ui;padding:0}
+#cfOv .cfa{display:flex;gap:10px}
+#cfOv .cfa button{flex:1;padding:12px 8px;border-radius:14px;font:900 15px system-ui,sans-serif;background:#3a2d66;color:#fff}
+#cfOv .cfa .go{background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;box-shadow:0 3px 0 #1a8a66}

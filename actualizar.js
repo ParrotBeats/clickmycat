@@ -8,10 +8,10 @@
   const norm = f => f.replace(/(?:src|href)="/g, 'x="');
   if (/^\?u=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
   const st = document.createElement('style');
-  st.textContent = '#updBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:170;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:99px;background:#2a1f4a;color:#fff;font:800 13.5px system-ui,sans-serif;box-shadow:0 0 0 2px #ffd45e,0 8px 24px #000a;animation:updIn .5s cubic-bezier(.2,1.4,.4,1) both;max-width:94vw}#updBar[hidden]{display:none}#updBar button{border-radius:99px;font-weight:900}#updBar .go{padding:8px 14px;background:linear-gradient(#ffd45e,#f5b301);color:#3b2600}#updBar .x{width:30px;height:30px;background:#ffffff26;color:#fff}@keyframes updIn{from{opacity:0;transform:translate(-50%,40px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}';
+  st.textContent = '#updBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:170;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 22px;border-radius:24px;background:#2a1f4a;color:#fff;font:800 14px/1.3 system-ui,sans-serif;width:max-content;box-shadow:0 0 0 2px #ffd45e,0 8px 24px #000a;animation:updIn .5s cubic-bezier(.2,1.4,.4,1) both;max-width:94vw}#updBar[hidden]{display:none}#updBar button{border-radius:99px;font-weight:900}#updBar span{flex:1 1 auto;min-width:0}#updBar .go{padding:10px 16px;white-space:nowrap;background:linear-gradient(#ffd45e,#f5b301);color:#3b2600}#updBar .x{width:30px;height:30px;background:#ffffff26;color:#fff}@keyframes updIn{from{opacity:0;transform:translate(-50%,40px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}';
   document.head.appendChild(st);
   const bar = document.createElement('div'); bar.id = 'updBar'; bar.hidden = true; document.body.appendChild(bar);
-  const es = () => window.S && S.lang === 'es';
+  const es = () => typeof S !== 'undefined' && S.lang === 'es';
   const recargar = () => { try { save(true); } catch (e) {} location.replace(location.pathname + '?u=' + Date.now()); };
   function aviso() {
     if (!bar.hidden) return;
@@ -22,6 +22,7 @@
     try {
       const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
       const otra = norm(firma(await r.text())), igual = norm(firma(document.documentElement.outerHTML)); if (!otra || otra === igual) return;
+      if (alEntrar && typeof nipOnNow === 'function' && nipOnNow()) return aviso();   // nunca interrumpir el Catnip
       if (alEntrar && !sessionStorage.getItem('updHecho')) { sessionStorage.setItem('updHecho', '1'); recargar(); } else aviso();
     } catch (e) {}
   }

@@ -41,8 +41,9 @@ body.inmg #tbClose{display:grid}
 /* botón "¿Cómo jugar?" (solo dentro de un minijuego): reemplaza al botoncito "i" de cada minijuego */
 #topbar>#tbM{flex:1 1 auto;min-width:0;display:none;justify-content:center}
 body.inmg #topbar>#tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.4,1) both}
-#tbHow{max-width:112px;min-height:34px;padding:3px 10px;border-radius:14px;background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;font:900 12px/1.1 system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 #1a8a66;white-space:normal;animation:tbHowPulse 2.4s ease-in-out infinite}
+#tbHow{max-width:none;min-height:36px;padding:4px 12px;border-radius:10px;white-space:nowrap;background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;font:900 13px/1.1 system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 #1a8a66;animation:tbHowPulse 2.4s ease-in-out infinite}
 #tbHow:active{transform:scale(.94)}
+@media (max-width:380px){#tbHow{font-size:12px;padding:4px 8px}#tbHow .q{display:none}}
 @keyframes tbHowIn{from{opacity:0;transform:translateY(-14px) scale(.7)}to{opacity:1;transform:none}}
 @keyframes tbHowPulse{50%{box-shadow:0 3px 0 #1a8a66,0 0 0 4px #35d6a055}}
 .wlg .wlbar .infob{display:none!important}
@@ -75,7 +76,8 @@ body.inmg #topbar>#tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.
   function pintarHow() {
     const w = abierto(), k = w && (INFO.find(p => p[0] === w.id) || [])[1];
     if (k) how.dataset.info = k; else delete how.dataset.info;
-    how.textContent = typeof t === 'function' ? t('tutBtn') : '❓';
+    const tx = typeof t === 'function' ? t('tutBtn') : '❓';
+    if (how.dataset.tx !== tx) { how.dataset.tx = tx; how.innerHTML = '<span class="q">❓</span> ' + tx.replace(/^❓\s*/, '').replace(/</g, '&lt;'); }
   }
   setInterval(pintarHow, 300);
   const marcar = () => doc.body.classList.toggle('inmg', !!abierto());

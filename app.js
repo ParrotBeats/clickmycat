@@ -190,7 +190,16 @@ function importText(txt) {
     askConfirm(t('confirmImport'), ok => ok && go());
   } catch (e) { toast(t('invalid')); }
 }
-function askConfirm(msg, cb) { try { if (tg && tg.showConfirm && tg.isVersionAtLeast('6.2')) return tg.showConfirm(msg, cb); } catch (e) {} cb(confirm(msg)); }
+function askConfirm(msg, cb) {                       // ventana propia del juego: el confirm() del navegador te sacaba de la pantalla completa
+  try { if (tg && tg.showConfirm && tg.isVersionAtLeast('6.2')) return tg.showConfirm(msg, cb); } catch (e) {}
+  const es = S.lang === 'es', old = document.getElementById('cfOv'); if (old) old.remove();
+  const ov = document.createElement('div'); ov.id = 'cfOv';
+  ov.innerHTML = '<div class="cfb" role="dialog" aria-modal="true"><button class="cfx" type="button" aria-label="X">✕</button><p></p><div class="cfa"><button class="no" type="button">' + (es ? 'Cancelar' : 'Cancel') + '</button><button class="go" type="button">' + (es ? 'Aceptar' : 'Accept') + '</button></div></div>';
+  ov.querySelector('p').textContent = msg; document.body.appendChild(ov);
+  const fin = v => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 220); cb(v); };
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.cfx,.no')) fin(false); else if (e.target.closest('.go')) fin(true); });
+  requestAnimationFrame(() => ov.classList.add('on'));
+}
 
 /* ============================ AUDIO ============================ */
 const Snd = {
