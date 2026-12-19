@@ -39,12 +39,12 @@ body.inmg #tbClose{display:grid}
 /* en los minijuegos el ✕ de siempre se esconde: el de la barra hace lo mismo */
 .wlg .wlbar>button[id$="Close"]{display:none!important}
 /* botón "¿Cómo jugar?" (solo dentro de un minijuego): reemplaza al botoncito "i" de cada minijuego */
-#tbM{flex:1 1 auto;min-width:0;display:none;justify-content:center}
-body.inmg #tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.4,1) both}
-#tbHow{max-width:88px;min-height:34px;padding:3px 10px;border-radius:99px;background:linear-gradient(#ffd45e,#f5b301);color:#3b2600;font:900 11.5px/1.05 system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #b8860b,0 0 0 2px #ffffff40;white-space:normal;animation:tbHowPulse 2.4s ease-in-out infinite}
+#topbar>#tbM{flex:1 1 auto;min-width:0;display:none;justify-content:center}
+body.inmg #topbar>#tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.4,1) both}
+#tbHow{max-width:112px;min-height:34px;padding:3px 10px;border-radius:14px;background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;font:900 12px/1.1 system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 #1a8a66;white-space:normal;animation:tbHowPulse 2.4s ease-in-out infinite}
 #tbHow:active{transform:scale(.94)}
 @keyframes tbHowIn{from{opacity:0;transform:translateY(-14px) scale(.7)}to{opacity:1;transform:none}}
-@keyframes tbHowPulse{50%{box-shadow:0 2px 0 #b8860b,0 0 0 4px #ffd45e55}}
+@keyframes tbHowPulse{50%{box-shadow:0 3px 0 #1a8a66,0 0 0 4px #35d6a055}}
 .wlg .wlbar .infob{display:none!important}
 /* los minijuegos empiezan debajo de la barra y su contenido se centra (arriba el título; el resto, al centro) */
 .wlg{padding-top:var(--tb)!important;box-sizing:border-box}
@@ -75,7 +75,7 @@ body.inmg #tbM{display:flex;animation:tbHowIn .35s cubic-bezier(.2,1.4,.4,1) bot
   function pintarHow() {
     const w = abierto(), k = w && (INFO.find(p => p[0] === w.id) || [])[1];
     if (k) how.dataset.info = k; else delete how.dataset.info;
-    how.innerHTML = (window.S && S.lang === 'es') ? '¿Cómo<br>jugar?' : 'How to<br>play?';
+    how.textContent = typeof t === 'function' ? t('tutBtn') : '❓';
   }
   setInterval(pintarHow, 300);
   const marcar = () => doc.body.classList.toggle('inmg', !!abierto());

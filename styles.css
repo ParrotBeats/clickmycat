@@ -286,7 +286,8 @@ select,textarea{background:#241a3a;color:#f2e9ff;border-color:#4b3a78}
 #toast{z-index:300}
 .btns{flex-wrap:wrap}.btns button{min-width:44%}
 .ms{color:var(--butter);font-weight:800}
-.lucky{position:fixed;left:-70px;z-index:80;font-size:56px;line-height:1;padding:12px;filter:drop-shadow(0 0 14px #ffd45e);animation:luckyfly 9s linear forwards,luckybob .6s ease-in-out infinite alternate}
+.lucky svg{display:block;width:60px;height:68px;overflow:visible;animation:ghostGlow 1.4s ease-in-out infinite alternate}@keyframes ghostGlow{from{opacity:.72;filter:drop-shadow(0 0 6px #9cc4ff)}to{opacity:1;filter:drop-shadow(0 0 16px #d8e8ff)}}
+.lucky{position:fixed;left:-70px;z-index:80;font-size:56px;line-height:1;padding:12px;filter:drop-shadow(0 0 14px #9cc4ff);animation:luckyfly 9s linear forwards,luckybob .6s ease-in-out infinite alternate}
 @keyframes luckyfly{to{left:105vw}}@keyframes luckybob{to{transform:translateY(-22px) rotate(8deg)}}
 
 /* ===== v9: scrollbars, bigger wheel button, chips with production, volume ===== */

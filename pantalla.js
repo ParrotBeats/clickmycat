@@ -165,7 +165,7 @@
 #legOv h2{margin:18px 0 4px;font-size:16px;color:#cbbfff}
 #legOv p{margin:6px 0}
 #legOv a{color:#ffd45e}
-#legOv .lcl{display:block;width:100%;margin-top:16px;padding:11px;border-radius:14px;font:900 15px system-ui,sans-serif;background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;box-shadow:0 3px 0 #1a8a66}
+#legOv .lx{position:sticky;top:0;float:right;margin:-8px -8px 4px 8px;width:42px;height:42px;border-radius:50%;background:#3a2d66;color:#fff;border:2px solid #ffd45e;font:900 20px/1 system-ui,sans-serif;padding:0;z-index:5;box-shadow:0 2px 8px #0008;animation:lxIn .35s .1s cubic-bezier(.2,1.4,.4,1) both}@keyframes lxIn{from{opacity:0;transform:scale(.3) rotate(-90deg)}to{opacity:1;transform:none}}\n#legOv .lcl{display:block;width:100%;margin-top:16px;padding:11px;border-radius:14px;font:900 15px system-ui,sans-serif;background:linear-gradient(90deg,#35d6a0,#7cf0c9);color:#05261c;box-shadow:0 3px 0 #1a8a66}
 `;
   doc.head.appendChild(st);
   const ov = doc.createElement('div'); ov.id = 'legOv'; ov.hidden = true; doc.body.appendChild(ov);
@@ -175,7 +175,7 @@
     fetch(href.split('#')[0]).then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => {
       const main = new DOMParser().parseFromString(h, 'text/html').querySelector('main'); if (!main) throw 0;
       main.querySelectorAll('.back,.lang').forEach(e => e.remove());
-      ov.innerHTML = '<div class="lb" role="dialog" aria-modal="true">' + main.innerHTML + '<button class="lcl" type="button">' + t('legClose') + '</button></div>';
+      ov.innerHTML = '<div class="lb" role="dialog" aria-modal="true"><button class="lx" type="button" aria-label="X">✕</button>' + main.innerHTML + '<button class="lcl" type="button">' + t('legClose') + '</button></div>';
       ov.hidden = false;
       const el = id && ov.querySelector('#' + id); if (el) el.scrollIntoView();
     }).catch(() => { location.href = href; });                           // si no se pudo abrir aquí, abre la página normal
@@ -183,7 +183,7 @@
   doc.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('#lnkPriv,#lnkCont');
     if (a) { e.preventDefault(); abrirLegal(a.getAttribute('href')); return; }
-    if (!ov.hidden && (e.target === ov || (e.target.closest && e.target.closest('.lcl')))) cerrar();
+    if (!ov.hidden && (e.target === ov || (e.target.closest && e.target.closest('.lcl,.lx')))) cerrar();
   }, true);
   doc.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) cerrar(); });
 

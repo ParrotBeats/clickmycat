@@ -52,19 +52,20 @@
 #tibEnv{position:absolute;z-index:3;left:calc(50% - min(44vw,26dvh,210px)/2 - 54px);top:34%;width:56px;height:46px;padding:0;background:none;filter:drop-shadow(0 4px 4px #0008);animation:spEnv 1.6s ease-in-out infinite}
 @media (max-width:330px){#tibEnv{left:4px}}
 #tibEnv[hidden]{display:none}
+#tibEnv.mid{width:62px;height:52px;z-index:5}
 #tibEnv svg.ev{width:100%;height:100%;overflow:visible}
 #tibEnv::after{content:"!";position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e5484d;color:#fff;font:900 14px/20px system-ui;text-align:center;box-shadow:0 0 0 2px #fff;animation:spBadge 1s ease-in-out infinite}
 @keyframes spEnv{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
 @keyframes spBadge{50%{transform:scale(1.25)}}
 /* Tiberio junto al gato que llega al ascenso */
-#catBtn.sp-pair{translate:calc(var(--pw,160px) * -.5 - 6px) 0;transition:translate .55s cubic-bezier(.2,1.2,.4,1)}
+#catBtn.sp-pair{translate:calc(var(--pw,160px) * .5 + 6px) 0;transition:translate .55s cubic-bezier(.2,1.2,.4,1)}
 #tibSide{position:absolute;z-index:3;padding:0;background:none;animation:spSideIn .6s cubic-bezier(.2,1.3,.4,1) both}
 #tibSide[hidden]{display:none}
 #tibSide .ts-cat{position:absolute;inset:0;pointer-events:none}#tibSide .ts-cat svg{width:100%;height:100%;overflow:visible}
 #tibSide .ts-env{position:absolute;right:2%;top:-2%;width:34%;pointer-events:none;filter:drop-shadow(0 4px 4px #0008);animation:spEnv 1.6s ease-in-out infinite}
 #tibSide .ts-env svg{width:100%;display:block;overflow:visible}
 #tibSide .ts-env::after{content:"!";position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e5484d;color:#fff;font:900 14px/20px system-ui;text-align:center;box-shadow:0 0 0 2px #fff;animation:spBadge 1s ease-in-out infinite}
-@keyframes spSideIn{from{opacity:0;transform:translateX(60px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes spSideIn{from{opacity:0;transform:translateX(-70px) scale(.7)}to{opacity:1;transform:none}}
 /* Carta */
 #tibLetter .lx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#e8d6ac;color:#5a3a10;font-weight:900;font-size:16px;line-height:1;padding:0;z-index:2}
 #tibLetter{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:14px;background:#000c;opacity:0;transition:opacity .25s}
@@ -175,10 +176,15 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   function placeSide() {
     const on = pairNow(), b = $('catBtn'), W = b.offsetWidth, H = b.offsetHeight, sr = stg.getBoundingClientRect(), cr = b.getBoundingClientRect();
     b.style.setProperty('--pw', W + 'px'); b.classList.toggle('sp-pair', on);
-    if (on !== sideOn) { sideOn = on; side.hidden = !on; side.innerHTML = on ? `<span class="ts-cat">${catSVG(0)}</span><span class="ts-env">${ENV}</span>` : ''; if (on) Snd.fx('gato-nuevo'); }
-    if (on) { side.style.width = W + 'px'; side.style.height = H + 'px'; side.style.left = (sr.width / 2 + 6) + 'px'; side.style.top = (cr.top - sr.top) + 'px'; }
+    if (on !== sideOn) { sideOn = on; side.hidden = !on; side.innerHTML = on ? `<span class="ts-cat">${catSVG(0)}</span>` : ''; }
+    if (on) { side.style.width = W + 'px'; side.style.height = H + 'px'; side.style.left = (sr.width / 2 - 6 - W) + 'px'; side.style.top = (cr.top - sr.top) + 'px'; }
   }
   side.addEventListener('click', e => { e.stopPropagation(); openLetter(2); });
+  function placeEnv() {                                      // la carta va en medio de los dos gatos, bien visible
+    if (envMode !== 'mid') { env.style.left = ''; env.style.top = ''; return; }
+    const b = $('catBtn'), sr = stg.getBoundingClientRect(), cr = b.getBoundingClientRect();
+    env.style.left = (sr.width / 2 - 31) + 'px'; env.style.top = (cr.top - sr.top + b.offsetHeight * 0.18) + 'px';
+  }
 
   /* ---------------- Carta ---------------- */
   const lt = document.createElement('div'); lt.id = 'tibLetter'; lt.hidden = true; document.body.appendChild(lt);
@@ -192,7 +198,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   };
   let letterBusy = false;
   function openLetter(n) {
-    if (letterBusy) return; letterBusy = true; const T = TXT[es() ? 'es' : 'en'], tx = T[n], e = E();
+    if (letterBusy) return; letterBusy = true; guideOff = false; const T = TXT[es() ? 'es' : 'en'], tx = T[n], e = E();
     e.l1 = 1; save(true); ga('carta_tiberio', { carta: n });
     lt.innerHTML = `<div class="lw"><div class="lenv"><div class="lback"></div><div class="lflap"></div><div class="lseal">❤️</div></div><div class="lpaper"><button class="lx" data-a="x" aria-label="X">✕</button><div class="lav">${catSVG(0)}</div><h3>${tx[0]}</h3>${tx.slice(1).map(p => `<p>${p}</p>`).join('')}<div class="lact">${n === 2 ? `<button data-a="no">${T.no}</button><button class="go" data-a="help">${T.help}</button>` : `<button class="go" data-a="ok">${T.ok}</button>`}</div></div></div>`;
     lt.hidden = false; void lt.offsetWidth; lt.classList.add('on'); Snd.init(); Snd.fx('cofre');
@@ -210,7 +216,7 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   function closeLetter() { lt.classList.remove('on'); setTimeout(() => { lt.hidden = true; lt.innerHTML = ''; }, 250); letterBusy = false; sync(); }
   lt.addEventListener('click', e => {
     const b = e.target.closest('button[data-a]'); if (!b || letterBusy) return;
-    if (b.dataset.a === 'help') { E().l2 = 1; save(true); ga('tiberio_ayudar'); closeLetter(); openTab('heaven'); return; }
+    if (b.dataset.a === 'help') { guideOff = false; E().l2 = 1; save(true); ga('tiberio_ayudar'); closeLetter(); openTab('heaven'); return; }
     closeLetter();
   });
 
@@ -351,7 +357,9 @@ body.nipshow.glot #nipTable{display:block;animation:nipmicin .45s cubic-bezier(.
   function sync() {
     let m = '';
     if (!isPv() && lt.hidden && !document.body.classList.contains('nipshow') && viewIdx() === 0 && (stage1() || (stage2() && atIdx() === 0))) m = 'near';
+    else if (lt.hidden && pairNow()) m = 'mid';
     if (m !== envMode) { envMode = m; env.hidden = !m; env.className = m; env.innerHTML = m ? paintEnv() : ''; env.id = 'tibEnv'; }
+    placeEnv();
     if (stage2() && E().at == null) { E().at = frontier(); save(true); }     // Tiberio se queda con el gato donde se alcanzó el ascenso
     if (signMode() !== wasSign) renderCat();
     if (pairNow() !== sideOn) renderCat(); else placeSide();
